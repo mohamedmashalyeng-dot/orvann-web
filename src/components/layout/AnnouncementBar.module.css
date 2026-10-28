@@ -16,8 +16,8 @@
   height: var(--announce-height);
   overflow: hidden;
   background:
-    radial-gradient(60% 140% at 50% 120%, rgb(60 105 241 / 0.25), transparent 70%),
-    linear-gradient(var(--color-ink), var(--color-navy-900));
+    radial-gradient(60% 140% at 50% -20%, rgb(60 105 241 / 0.25), transparent 70%),
+    linear-gradient(var(--color-navy-900), var(--color-ink));
   border-block-end: 1px solid rgb(255 255 255 / 0.08);
   color: var(--color-white);
 }
