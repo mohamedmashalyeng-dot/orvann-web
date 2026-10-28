@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { TransitionShell } from "@/components/layout/TransitionShell";
 import { LaunchIntro } from "@/components/layout/LaunchIntro";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
 import "lenis/dist/lenis.css";
 import "@/styles/tokens.css";
@@ -66,8 +67,8 @@ export const viewport: Viewport = {
   themeColor: THEME_COLORS[DEFAULT_THEME],
 };
 
-// The header, footer, WhatsApp shortcut, page-transition curtain and launch intro live here,
-// so they stay mounted while pages change underneath them. Each page renders its sections only.
+// The announcement bar, header, footer, WhatsApp shortcut, page-transition curtain and launch
+// intro live here, so they stay mounted while pages change underneath them. Each page renders its sections only.
 // suppressHydrationWarning: the theme script may change data-theme before React hydrates.
 export default async function RootLayout({ children, params }: Readonly<{ children: React.ReactNode }> & LangParams) {
   const content = await contentFor(params);
@@ -93,6 +94,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
         <a id="skip-link" className="skip-link" href="#main">
           {content.a11y.skipToContent}
         </a>
+        <AnnouncementBar text={content.announcement.text} />
         <SiteHeader
           locale={content.locale}
           header={header}

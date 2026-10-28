@@ -59,6 +59,11 @@ export const ar: SiteContent = {
     skip: "تخطَّ المقدمة",
   },
 
+  // [translation] 28 Oct 2026
+  announcement: {
+    text: "قريبًا في الإمارات",
+  },
+
   // [translation] of the site copy supplied by ORVANN (3 Oct 2026), from here to the footer
   serviceNames: {
     strategy: "الاستراتيجية والاستشارات",

@@ -96,6 +96,10 @@
   --grid-columns: 12;
   --grid-gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
   --header-height: 4.5rem;
+  /* The fixed announcement bar above the header (AnnouncementBar). Page content clears
+     both with --header-offset; only the header's own bar uses --header-height alone. */
+  --announce-height: 2.75rem;
+  --header-offset: calc(var(--announce-height) + var(--header-height));
 
   /* ---- Radii ---- */
   --radius-0: 0;

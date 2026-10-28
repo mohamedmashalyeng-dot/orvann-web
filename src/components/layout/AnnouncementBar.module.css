@@ -1,0 +1,259 @@
+/*
+ * The announcement bar: fixed at the very top, above the header (which starts below it, at
+ * --announce-height; page content clears both with --header-offset). Always the night-sky
+ * brand ground, whatever the theme. A pass takes about 13.5 s, then the sky stays empty
+ * for a moment before the plane comes round again.
+ */
+.announce {
+  --pass: 16s;
+  /* Quick to enter and to leave, slow across the middle, where the banner is read. */
+  --cross-ease: cubic-bezier(0.15, 0.55, 0.85, 0.45);
+
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-header);
+  height: var(--announce-height);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 140% at 50% 120%, rgb(60 105 241 / 0.25), transparent 70%),
+    linear-gradient(var(--color-ink), var(--color-navy-900));
+  border-block-end: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--color-white);
+}
+
+/* A few stars. */
+.announce::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 6% 30%, rgb(255 255 255 / 0.55) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 19% 70%, rgb(255 255 255 / 0.4) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 33% 25%, rgb(255 255 255 / 0.5) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 52% 75%, rgb(255 255 255 / 0.35) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 68% 35%, rgb(255 255 255 / 0.5) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 84% 65%, rgb(255 255 255 / 0.4) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 95% 28%, rgb(255 255 255 / 0.55) 0.8px, transparent 1.4px);
+  background-repeat: no-repeat;
+}
+
+/* Crosses from just off the right edge to just off the left: from 100vw to minus its own
+   width, so half-way through it is centred on any screen. */
+.flight {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  animation: announce-cross var(--pass) var(--cross-ease) infinite;
+}
+
+/* Plane, rope and banner always run left to right, nose first, in either language. */
+.bob {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  animation: announce-bob 2400ms ease-in-out infinite alternate;
+}
+
+.plane {
+  flex: none;
+  width: 4.5rem;
+  overflow: visible;
+  fill: var(--color-white);
+}
+
+.prop {
+  fill: rgb(255 255 255 / 0.3);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: announce-spin 90ms linear infinite alternate;
+}
+
+.strut {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.stripe {
+  fill: var(--color-blue-500);
+}
+
+.window {
+  fill: var(--color-blue-700);
+}
+
+.wheel {
+  fill: var(--color-ink);
+  stroke: var(--color-white);
+  stroke-width: 2;
+}
+
+.light {
+  fill: #ff5a5a;
+  animation: announce-blink 900ms steps(1, end) infinite;
+}
+
+.rope {
+  flex: none;
+  width: 1.75rem;
+  height: 1.25rem;
+  overflow: visible;
+}
+
+.rope path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.6);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The banner: an invisible copy gives it its size; the strips over it each show their own
+   slice of the same face and rise and fall a beat after the one before. The lead edge, on
+   its pole by the rope, barely moves; the tail flutters most. --strips matches STRIPS. */
+.banner {
+  --strips: 12;
+  --wave: 2400ms;
+
+  position: relative;
+  flex: none;
+  display: block;
+}
+
+/* The lead pole. */
+.banner::before {
+  content: "";
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: -1.5px;
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--color-mist);
+}
+
+.sizer {
+  display: block;
+  visibility: hidden;
+}
+
+.face {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.9em 0.3em 0.7em;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:global([dir="rtl"]) .face {
+  direction: rtl;
+}
+
+.face .faceMark {
+  height: 1.15em;
+  color: var(--color-blue-500);
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 100% / var(--strips));
+  width: calc(100% / var(--strips) + 0.5px);
+  height: 100%;
+  overflow: hidden;
+  animation: announce-wave calc(var(--wave) / 2) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * var(--wave) / var(--strips) * -1);
+}
+
+.strip > .face {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * (100% - 0.5px) * -1);
+  width: calc(var(--strips) * (100% - 0.5px));
+  height: 100%;
+}
+
+/* The folds: each strip shades through its middle as it dips, its edges left clear so
+   neighbouring strips meet without a seam. */
+.strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent, rgb(10 12 18 / 0.12), transparent);
+  animation: announce-fold calc(var(--wave) / 2) ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+
+/* Reduced motion: the banner simply waits in the middle of the bar. */
+@media (prefers-reduced-motion: reduce) {
+  .flight {
+    left: 50%;
+    translate: -50% -50%;
+    animation: none;
+  }
+}
+
+@media print {
+  .announce {
+    display: none;
+  }
+}
+
+@keyframes announce-cross {
+  0% {
+    transform: translateX(100vw);
+  }
+
+  85%,
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes announce-bob {
+  from {
+    transform: translateY(-1.5px) rotate(-0.8deg);
+  }
+
+  to {
+    transform: translateY(1.5px) rotate(0.8deg);
+  }
+}
+
+@keyframes announce-spin {
+  to {
+    transform: scaleY(0.75);
+  }
+}
+
+@keyframes announce-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes announce-wave {
+  from {
+    transform: translateY(calc(-0.3px - var(--i) * 0.15px));
+  }
+
+  to {
+    transform: translateY(calc(0.3px + var(--i) * 0.15px));
+  }
+}
+
+@keyframes announce-fold {
+  from {
+    opacity: 0;
+  }
+}

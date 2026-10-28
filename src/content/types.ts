@@ -110,6 +110,8 @@ export type SiteContent = {
   review: { proposedCopy: string };
   /** The intro on a visit's first page: a plane flies from Cairo to the UAE (LaunchIntro). */
   launchIntro: { from: string; to: string; eyebrow: string; title: string; place: string; skip: string };
+  /** The banner the plane tows across the bar at the top of every page (AnnouncementBar). */
+  announcement: { text: string };
   /** The five service names, by id. */
   serviceNames: Record<ServiceId, string>;
   /** Shared links: Start a Project (the form) and Talk to Us (direct contact). */

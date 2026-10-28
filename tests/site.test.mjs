@@ -106,6 +106,15 @@ test("every page carries the launch intro in its language, shown only by the scr
   });
 });
 
+test("every page opens with the announcement bar, its banner text readable once by screen readers", () => {
+  const announcement = { en: "Coming soon to the UAE", ar: "قريبًا في الإمارات" };
+  eachPage((html, path, locale) => {
+    const bar = html.indexOf(`<p class="visually-hidden">${announcement[locale]}</p>`);
+    assert.ok(bar > -1, "announcement bar missing or in the wrong language");
+    assert.ok(bar < html.indexOf("data-site-header"), "the bar should come before the header");
+  });
+});
+
 test("every page links to its other-language version and lists hreflang alternates", () => {
   eachPage((html, path) => {
     const other = otherPath(path);

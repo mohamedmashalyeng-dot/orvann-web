@@ -59,6 +59,11 @@ export const en: SiteContent = {
     skip: "Skip intro",
   },
 
+  // [proposed] 28 Oct 2026
+  announcement: {
+    text: "Coming soon to the UAE",
+  },
+
   // [copy] the five service areas
   serviceNames: {
     strategy: "Strategy & Consulting",
