@@ -49,6 +49,16 @@ export const en: SiteContent = {
     proposedCopy: "Proposed copy",
   },
 
+  // [proposed] 28 Oct 2026: ORVANN is coming to the UAE
+  launchIntro: {
+    from: "Cairo",
+    to: "UAE",
+    eyebrow: "Next destination",
+    title: "Coming soon",
+    place: "ORVANN in the United Arab Emirates",
+    skip: "Skip intro",
+  },
+
   // [copy] the five service areas
   serviceNames: {
     strategy: "Strategy & Consulting",

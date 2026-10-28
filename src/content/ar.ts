@@ -49,6 +49,16 @@ export const ar: SiteContent = {
     proposedCopy: "نص مقترح",
   },
 
+  // [translation] 28 Oct 2026: ORVANN is coming to the UAE
+  launchIntro: {
+    from: "القاهرة",
+    to: "الإمارات",
+    eyebrow: "وجهتنا القادمة",
+    title: "قريبًا",
+    place: "أورفان في الإمارات العربية المتحدة",
+    skip: "تخطَّ المقدمة",
+  },
+
   // [translation] of the site copy supplied by ORVANN (3 Oct 2026), from here to the footer
   serviceNames: {
     strategy: "الاستراتيجية والاستشارات",

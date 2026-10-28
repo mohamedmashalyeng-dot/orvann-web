@@ -89,7 +89,8 @@ main:focus {
   outline: none;
 }
 
-html.menu-open {
+html.menu-open,
+html[data-intro="play"] {
   overflow: hidden;
 }
 
@@ -292,6 +293,13 @@ html.menu-open {
   [data-enter="action"] {
     animation-delay: calc(var(--page-enter-delay) + var(--entrance-actions) + var(--i, 0) * 70ms);
   }
+}
+
+/* While the launch intro plays (see LaunchIntro), everything behind it holds still, its
+   entrances on their first frame; they start from there as it lifts or is skipped. */
+html[data-intro="play"] body > :not([data-launch-intro]),
+html[data-intro="play"] body > :not([data-launch-intro]) * {
+  animation-play-state: paused !important;
 }
 
 /* A control that receives keyboard focus mid-entrance is shown at once. */

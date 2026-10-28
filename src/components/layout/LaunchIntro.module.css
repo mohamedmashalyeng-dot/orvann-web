@@ -1,0 +1,409 @@
+/*
+ * Launch intro. Shown only while <html data-intro> is set (src/lib/intro.ts), so never
+ * without JavaScript, with reduced motion, or twice in one visit. Everything runs on CSS
+ * timings from first paint; the times below are measured from then:
+ *   0.5 s  take-off from Cairo   ·   3.1 s  landing in the UAE, "Coming soon"
+ *   5.8 s  the intro lifts away  ·   6.6 s  gone
+ * Always the dark brand ground, whatever the theme, like the transition curtain's blue.
+ */
+.intro {
+  --takeoff: 500ms;
+  --flight: 2600ms;
+  --arrive: calc(var(--takeoff) + var(--flight));
+  --lift-at: 5800ms;
+  --lift: 800ms;
+  /* Pulls away gently and settles: shared by the plane and its trail so they stay together. */
+  --fly-ease: cubic-bezier(0.5, 0, 0.3, 1);
+  --focus: var(--color-white);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: none;
+  grid-template-rows: auto 1fr;
+  padding: var(--space-4) var(--gutter) var(--space-6);
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at 50% 45%, rgb(60 105 241 / 0.14), transparent 70%),
+    var(--color-ink);
+  color: var(--color-white);
+  touch-action: none;
+}
+
+:global(:root[data-intro]) .intro {
+  display: grid;
+  animation: intro-lift var(--lift) var(--ease-in-out) var(--lift-at) both;
+}
+
+/* Skipped: lift at once. A new animation name, so it starts afresh rather than jumping. */
+:global(:root[data-intro="skip"]) .intro {
+  animation: intro-skip 600ms var(--ease-in-out) both;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+  animation: intro-fade 700ms var(--ease-standard) 100ms both;
+}
+
+.logo {
+  height: 2rem;
+}
+
+.skip {
+  min-height: 2.75rem;
+  padding-inline: var(--space-5);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.skip:hover,
+.skip:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.scene {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(var(--space-5), 5svh, var(--space-8));
+  min-height: 0;
+}
+
+/* ---------- The map ---------- */
+
+/* Capped by the screen's height too, so the whole scene fits a phone held sideways. */
+.map {
+  position: relative;
+  width: min(100%, 62rem, 100svh);
+  aspect-ratio: 1000 / 320;
+}
+
+/* A dot grid fading out from the route: a hint of a map, nothing to read. */
+.map::before {
+  content: "";
+  position: absolute;
+  inset: -25% -8%;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  animation: intro-fade 1200ms var(--ease-standard) both;
+}
+
+.map svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.route,
+.trail {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* The whole route, faint from the start: where the plane is going. */
+.route {
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 11;
+  animation: intro-fade 900ms var(--ease-standard) 150ms both;
+}
+
+/* The flown part, drawn behind the plane: a dashed line revealed by the mask below. */
+.trail {
+  stroke: var(--color-blue-400);
+  stroke-width: 3.5;
+  stroke-dasharray: 12 10;
+}
+
+.reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 20;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw var(--flight) var(--fly-ease) var(--takeoff) both;
+}
+
+.origin {
+  fill: var(--color-white);
+  animation: intro-fade 600ms var(--ease-standard) 200ms both;
+}
+
+.ring,
+.target {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 2;
+}
+
+.target {
+  animation: intro-fade 600ms var(--ease-standard) 300ms both;
+}
+
+.origin,
+.target,
+.pin,
+.pulse,
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pin {
+  fill: var(--color-blue-400);
+  animation: intro-pop 700ms var(--ease-out-expo) var(--arrive) both;
+}
+
+/* Hidden at rest: the rings only exist while they ripple out from the pin. */
+.pulse {
+  fill: none;
+  stroke: var(--color-blue-400);
+  stroke-width: 2;
+  opacity: 0;
+  animation: intro-pulse 1600ms var(--ease-out-expo) calc(var(--arrive) + var(--i, 0) * 450ms);
+}
+
+.glow {
+  animation: intro-glow 1200ms var(--ease-out-expo) var(--arrive) both;
+}
+
+/* The plane turns about the route's centre (500, 560 in map units), from Cairo to the UAE. */
+.flight {
+  transform-box: view-box;
+  transform-origin: 500px 560px;
+  fill: var(--color-white);
+  animation: intro-fly var(--flight) var(--fly-ease) var(--takeoff) both;
+}
+
+/* Climbs (grows) to the top of the arc, then descends and touches down on the pin.
+   --size enlarges it on phones, where the map is drawn small. */
+.plane {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-altitude var(--flight) ease-in-out var(--takeoff) both;
+}
+
+/* City names: HTML over the map, so they keep a readable size on a phone. Placed on the
+   map's points by percentage (x / 1000 and y / 320), in screen terms in either direction. */
+.city {
+  position: absolute;
+  inset-block-start: 85.375%;
+  margin-block-start: var(--space-3);
+  transform: translateX(-50%);
+  color: rgb(255 255 255 / 0.7);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.city[data-city="from"] {
+  left: 9.04%;
+  animation: intro-fade 600ms var(--ease-standard) 250ms both;
+}
+
+.city[data-city="to"] {
+  left: 90.96%;
+  animation:
+    intro-fade 600ms var(--ease-standard) 350ms both,
+    intro-landed 600ms var(--ease-standard) var(--arrive) both;
+}
+
+@media (min-width: 48em) {
+  .city {
+    font-size: var(--text-sm);
+  }
+}
+
+/* On a phone the map is drawn at about a third of its size: thicker lines, bigger marks. */
+@media (max-width: 40em) {
+  .route {
+    stroke-width: 5;
+    stroke-dasharray: 1 16;
+  }
+
+  .trail {
+    stroke-width: 6;
+    stroke-dasharray: 16 14;
+  }
+
+  .reveal {
+    stroke-width: 30;
+  }
+
+  .origin,
+  .target,
+  .pin,
+  .pulse {
+    scale: 1.6;
+  }
+
+  .plane {
+    --size: 1.6;
+  }
+}
+
+/* ---------- Coming soon ---------- */
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  color: var(--color-blue-400);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  animation: intro-rise 900ms var(--ease-out-expo) calc(var(--arrive) + 150ms) both;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: min(clamp(3rem, 0.5rem + 8vw, 7.5rem), 12vw, 16svh);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  animation: intro-focus 1100ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--arrive) + 250ms) both;
+}
+
+.place {
+  max-width: 34rem;
+  color: rgb(255 255 255 / 0.72);
+  font-size: var(--text-lg);
+  animation: intro-rise 900ms var(--ease-out-expo) calc(var(--arrive) + 500ms) both;
+}
+
+@media print {
+  .intro {
+    display: none !important;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* As the homepage headline: the words come into focus, settling from just above. */
+@keyframes intro-focus {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-0.15em);
+  }
+}
+
+@keyframes intro-fly {
+  from {
+    transform: rotate(-55deg);
+  }
+
+  to {
+    transform: rotate(55deg);
+  }
+}
+
+@keyframes intro-altitude {
+  0% {
+    opacity: 0;
+    transform: scale(calc(var(--size, 1) * 0.6));
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(calc(var(--size, 1) * 1.15));
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(calc(var(--size, 1) * 0.5));
+  }
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes intro-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes intro-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes intro-landed {
+  to {
+    color: var(--color-white);
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes intro-skip {
+  to {
+    transform: translateY(-100%);
+  }
+}

@@ -93,6 +93,19 @@ test("every page declares its language and direction", () => {
   });
 });
 
+test("every page carries the launch intro in its language, shown only by the script in <head>", () => {
+  eachPage((html, path, locale) => {
+    const intro = html.search(/<div\b[^>]*\sdata-launch-intro=""/);
+    assert.ok(intro > -1, "launch intro missing");
+    assert.ok(intro < html.indexOf('id="skip-link"'), "the intro should come first in the body, so its skip button is the first Tab stop");
+    const skip = html.match(/data-intro-skip="">([^<]+)<\/button>/)?.[1];
+    assert.ok(skip, "skip button missing");
+    if (locale === "en") assert.equal(skip, "Skip intro");
+    else assert.notEqual(skip, "Skip intro", "skip button not translated");
+    assert.ok(/<head>[\s\S]*d\.dataset\.intro="play"[\s\S]*<\/head>/.test(html), "the script that starts the intro is not in <head>");
+  });
+});
+
 test("every page links to its other-language version and lists hreflang alternates", () => {
   eachPage((html, path) => {
     const other = otherPath(path);

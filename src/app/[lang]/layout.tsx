@@ -5,11 +5,13 @@ import Script from "next/script";
 import { contentFor, type LangParams } from "@/content/server";
 import { analyticsId, flags, googleSiteVerification, isPublishedHref, publishedLocales, site, siteUrl } from "@/config/site";
 import { analyticsScript } from "@/lib/analytics";
+import { introScript } from "@/lib/intro";
 import { DEFAULT_THEME, THEME_COLORS, themeScript } from "@/theme/theme";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { TransitionShell } from "@/components/layout/TransitionShell";
+import { LaunchIntro } from "@/components/layout/LaunchIntro";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
 import "lenis/dist/lenis.css";
 import "@/styles/tokens.css";
@@ -64,8 +66,8 @@ export const viewport: Viewport = {
   themeColor: THEME_COLORS[DEFAULT_THEME],
 };
 
-// The header, footer, WhatsApp shortcut and page-transition curtain live here, so they
-// stay mounted while pages change underneath them. Each page renders its sections only.
+// The header, footer, WhatsApp shortcut, page-transition curtain and launch intro live here,
+// so they stay mounted while pages change underneath them. Each page renders its sections only.
 // suppressHydrationWarning: the theme script may change data-theme before React hydrates.
 export default async function RootLayout({ children, params }: Readonly<{ children: React.ReactNode }> & LangParams) {
   const content = await contentFor(params);
@@ -83,8 +85,11 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body id="top" className="tone-base">
+        {/* First in the body, so its skip button is the first stop for Tab while it plays. */}
+        <LaunchIntro content={content.launchIntro} />
         <a id="skip-link" className="skip-link" href="#main">
           {content.a11y.skipToContent}
         </a>
