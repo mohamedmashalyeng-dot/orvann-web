@@ -11,14 +11,15 @@ const tiles: { photo: DirectionPhotoId; key: keyof SiteContent["direction"] }[] 
   { photo: "connected", key: "connected" },
 ];
 
-/** A band of the direction's photography between the solutions and the work. Decorative. */
+/** A band of the direction's photography between the solutions and the work, four even
+ * pictures in a row. Decorative. */
 export function DirectionMosaic({ labels }: { labels: SiteContent["direction"] }) {
   return (
     <div className="tone-base" aria-hidden="true">
       <Reveal className={`container ${styles.mosaic}`}>
         {tiles.map((tile) => (
           <div key={tile.photo} className={styles.tile} data-tile={tile.photo} data-reveal="">
-            <DirectionPhoto photo={tile.photo} className={styles.photo} sizes="(min-width: 64em) 55vw, 92vw" />
+            <DirectionPhoto photo={tile.photo} className={styles.photo} sizes="(min-width: 90rem) 330px, (min-width: 48em) 23vw, 46vw" />
             <span className={styles.label}>{labels[tile.key]}</span>
           </div>
         ))}
