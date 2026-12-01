@@ -9,7 +9,9 @@
   min-height: 3.25rem;
   padding-inline: var(--space-4) var(--space-5);
   border-radius: var(--radius-sm);
-  /* Black, so it stays clear over the blue bands too. */
+  /* Black, so it stays clear over the blue bands too; a faint cream edge keeps its frame on
+     the black ones. */
+  border: 1px solid rgb(243 235 221 / 0.22);
   background-color: var(--color-ink);
   color: var(--color-cream);
   font-weight: var(--weight-medium);
@@ -47,13 +49,12 @@
   height: 1.5rem;
 }
 
-/* A soft ring that breathes behind the icon to draw the eye, without moving the target. */
+/* A soft ring that breathes round the button to draw the eye, without moving the target.
+   Square like the button, and close to it, so it never spills off its frame or the screen. */
 .pulse {
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 3.25rem;
-  border-radius: 50%;
+  inset: 0;
+  border-radius: inherit;
   pointer-events: none;
 }
 
@@ -65,11 +66,11 @@
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(88 153 255 / 0.55);
+    box-shadow: 0 0 0 0 rgb(20 92 255 / 0.5);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 1.25rem rgb(88 153 255 / 0);
+    box-shadow: 0 0 0 0.625rem rgb(20 92 255 / 0);
   }
 }
 

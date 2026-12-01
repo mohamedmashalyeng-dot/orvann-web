@@ -40,7 +40,6 @@ export default async function ProjectsPage({ params }: LangParams) {
           <ProjectsIndex
             locale={content.locale}
             projects={content.projects}
-            serviceNames={content.serviceNames}
             filters={projectFilters(content)}
             filterLabel={page.filterLabel}
             empty={page.empty}

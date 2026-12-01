@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { localePath, type Locale, type Project, type ServiceId, type SiteContent } from "@/content";
+import { localePath, type Locale, type Project, type SiteContent } from "@/content";
 import { cn } from "@/lib/cn";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -14,7 +14,6 @@ import { withDot } from "@/components/ui/Dot";
 type Props = {
   locale: Locale;
   work: SiteContent["work"];
-  serviceNames: Record<ServiceId, string>;
   /** The featured projects, in display order. */
   projects: Project[];
 };
@@ -27,12 +26,12 @@ const layouts = [
 ];
 
 /**
- * Verified ORVANN projects. Images are shown whole (the frame takes each image's own
- * proportions). The title links to the case study; an overlay on the picture repeats that
+ * Verified ORVANN projects, each its picture and its name only. Images are shown whole (the
+ * frame takes each image's own proportions). The title links to the case study; an overlay on the picture repeats that
  * link for pointer users only, so keyboard and screen-reader users meet one link per
  * project and the image's alt text stays readable.
  */
-export function Work({ locale, work, serviceNames, projects }: Props) {
+export function Work({ locale, work, projects }: Props) {
   return (
     <section id="work" className="tone-base section" aria-labelledby="work-title">
       <div className="container">
@@ -86,12 +85,6 @@ export function Work({ locale, work, serviceNames, projects }: Props) {
                         {project.title}
                       </Link>
                     </h3>
-                    <p className={cn("type-label", styles.disciplines)} data-reveal="">
-                      {project.categories.map((id) => serviceNames[id]).join(" · ")}
-                    </p>
-                    <p className={cn("type-body", styles.summary)} data-reveal="">
-                      {project.summary}
-                    </p>
                   </Reveal>
                 </article>
               </li>

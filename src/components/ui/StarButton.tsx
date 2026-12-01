@@ -15,8 +15,8 @@ type Props = {
 } & Record<`data-${string}`, string>;
 
 /**
- * The primary call to action's light: React Bits' Star Border as a thin ring just outside
- * the button, with one slow star travelling round it (a lap on hover). The button inside
+ * The primary call to action's light: React Bits' Star Border as a thin square ring just
+ * outside the button, with one slow star travelling round it (a lap on hover). The button inside
  * keeps its own colours, hover and focus. Without JavaScript, or for reduced motion, there
  * is no light at all, only the same 2px of room, so nothing moves when the light joins.
  */
@@ -41,7 +41,9 @@ export function StarButton({ children, tone = "base", className, style, ...data 
       style={style}
       theme={onBlue ? "dark" : theme}
       color={color}
-      radius={999}
+      // Square, like the button inside (--radius-sm is 0): a pill drawn round a square button
+      // ran inside its corners and showed only as two stray curves.
+      radius={0}
       thickness={1.5}
       duration={7}
       trailLength={0.35}

@@ -51,10 +51,14 @@ export default async function HomePage({ params }: LangParams) {
         secondary={flags.showWork ? content.hero.secondaryCta : undefined}
         projects={content.projects.slice(0, 3).map((project) => project.image)}
       />
-      <Services services={content.services} />
+      <Services
+        services={content.services}
+        locale={content.locale}
+        exploreLabel={content.pages.services.exploreService}
+      />
       <DirectionMosaic labels={content.direction} />
       {flags.showWork && (
-        <Work locale={content.locale} work={content.work} serviceNames={content.serviceNames} projects={featured} />
+        <Work locale={content.locale} work={content.work} projects={featured} />
       )}
       <VisionMission vision={content.vision} mission={content.mission} tone="tone-tint" />
       <Philosophy philosophy={content.philosophy} />
