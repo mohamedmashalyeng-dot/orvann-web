@@ -22,8 +22,10 @@ English keeps the URLs it has on orvann.com today; Arabic is the same page under
 The nine integrated solutions are the single list of services everywhere (`serviceIds` and
 each language's `serviceNames`; their page slugs are `serviceSlugs`, and the contact form
 topic each page chooses is `serviceTopics`): solutions page, solution pages and project
-categories. The homepage shows them as panels side by side, one open at a time, each linking to
-its page (`services.items`, in ORVANN's homepage wording; `ServicePanels`).
+categories. The homepage shows them one chosen at a time, after ORVANN's mockups of 1 Dec 2026: a
+numbered list beside the chosen one's picture, text and buttons on desktop, a grid of boxes with
+the details under the chosen row below it (`services.items`, each with its picture from
+`service-images.ts`; `ServicePanels`).
 The old five service pages and `/exhibitions-conferences/` redirect to their new pages
 (`public/.htaccess`).
 

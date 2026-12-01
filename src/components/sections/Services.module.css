@@ -1,10 +1,31 @@
-/* ---------- Head: one line of title, two or three of introduction ---------- */
+/* ---------- Head: label between rules, a short title, one line under it ----------
+   Centred over the grid of boxes below desktop; on desktop it starts the row, with the
+   label's rule running on to the far side. The line under the title is the introduction on
+   desktop and the hint ("Choose a service…") below it. */
 
 .head {
   display: grid;
   gap: var(--space-4);
-  justify-items: start;
+  justify-items: center;
   margin-block-end: var(--space-7);
+  text-align: center;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-text);
+}
+
+.label::before,
+.label::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background-color: currentColor;
 }
 
 /* Specific enough to size down .type-h2 whatever order the stylesheets load in. */
@@ -13,9 +34,47 @@
   text-wrap: balance;
 }
 
-/* Wide enough that the introduction runs to two or three lines on a desktop screen. */
-.head .intro {
-  max-width: 70rem;
+.intro,
+.hint {
+  max-width: 44rem;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.intro {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  .head {
+    justify-items: start;
+    gap: var(--space-3);
+    text-align: start;
+  }
+
+  .label {
+    justify-self: stretch;
+    margin-block-end: var(--space-3);
+  }
+
+  .label::before {
+    width: 1.75rem;
+  }
+
+  .label::after {
+    flex: 1;
+    width: auto;
+    background-color: var(--line);
+  }
+
+  .intro {
+    display: block;
+  }
+
+  .hint {
+    display: none;
+  }
 }
 
 /* ---------- How we work: four steps in one row ---------- */

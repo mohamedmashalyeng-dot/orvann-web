@@ -1,5 +1,6 @@
 import { enPages } from "./en-pages";
 import { enProjects } from "./en-projects";
+import { serviceImage } from "./service-images";
 import type { SiteContent } from "./types";
 
 /**
@@ -112,58 +113,67 @@ export const en: SiteContent = {
     projectsLabel: "Featured projects",
   },
 
+  // The section's heading follows ORVANN's mockups of 1 Dec 2026 (English needs sign-off).
   services: {
-    label: "Our Integrated Solutions",
-    title: "Integrated solutions that start from what your business needs",
-    paragraphs: [
-      "At ORVANN, we bring together consulting expertise and management and execution capabilities to deliver solutions designed around the nature of your business and its goals.",
-      "Whether you are looking for one specialised service or connected solutions, we help you choose what fits your needs, and we link planning to execution to create real value for your business.",
-    ],
+    label: "Our Capabilities & Services",
+    title: "Integrated solutions that start from your needs.",
+    intro: "Consulting, management and execution services, shaped around your business priorities.",
+    hint: "Choose a service to see its details.",
+    imageCaption: "Illustrative image",
     items: [
       {
         title: "Business Strategy & Development",
         tagline: "We see the full picture to uncover growth opportunities.",
         text: "We study your business, your market and your competitors, and analyse the challenges and opportunities ahead, to help you weigh the alternatives and choose the directions and strategies that strengthen your competitiveness and support your growth.",
+        image: serviceImage("strategy", "A working meeting over plans, charts and an architectural model."),
       },
       {
         // ORVANN asked for this one's description only, without its short line.
         title: "Project Management",
         text: "We start by understanding your project’s idea, goals and requirements, then develop the right solutions and coordinate the stages of their execution, following with you how the different works and disciplines connect, so every effort comes together to achieve the project’s goals.",
+        image: serviceImage("projects", "Intro’s red arch and buildings, from its launch campaign."),
       },
       {
         title: "Marketing & Advertising Management",
         tagline: "We don’t start with the ad, but with what the market needs.",
         text: "We study the market, the audience and the competitors, and uncover what sets your brand apart, then develop marketing strategies and campaigns, putting content, creativity and the right channels to work to strengthen your presence and reach your target customers.",
+        image: serviceImage("marketing", "A woman choosing glasses at Al Nour Optics, from the brand’s campaign."),
       },
       {
         title: "Software & Digital Solutions",
         tagline: "Technology is a means to solve your business challenges.",
         text: "We understand your business’s needs and the challenges your customers face, then define the right digital solutions and develop the websites, applications, systems and software that simplify operations, improve the user experience and support your business’s growth.",
+        image: serviceImage("digital", "Eagles Developments’ website on a laptop."),
       },
       {
         title: "Commercial Representation & Brokerage",
         tagline: "We connect your business with the right opportunities and partnerships.",
         text: "We study your products, your services and your target markets, and help you discover new business opportunities, reach potential partners and customers, and ease the relationships and negotiations that support your expansion.",
+        image: serviceImage("representation", "Tucano Aviation’s company profile, open at its cargo service."),
       },
       {
         title: "Import, Export & Supply",
         tagline: "We look for the right solution, not just the available product.",
         text: "We understand your needs and the specifications of the products you require, search markets and sources of supply, and compare the alternatives to help you choose the best fit, then coordinate purchasing and supply and follow their execution against the agreed requirements.",
+        image: serviceImage("supply", "Tucano-branded luggage tags on a blue suitcase."),
       },
       {
         title: "E-commerce",
         tagline: "We connect digital market opportunities with a complete buying experience.",
         text: "We study your products, your customers’ behaviour and the market’s opportunities, then help you choose the right sales channels and develop the online shopping experience, from product display to order completion, to support the growth of your sales.",
+        image: serviceImage("ecommerce", "Eagles Developments’ Instagram on a phone."),
       },
       {
         title: "Conferences, Exhibitions & Events",
         tagline: "We turn every participation into an opportunity that serves your business goals.",
         text: "We understand the goals of your participation and your target audience, then develop the right idea and experience, bringing design, fit-out, promotion and execution together in one complete experience that reflects your brand’s identity and supports its presence.",
+        image: serviceImage("events", "A conference stage with blue screens and lights."),
       },
       {
         title: "Design & Craft Production",
         tagline: "We turn ideas into exclusive pieces that carry your brand’s value.",
         text: "We create and produce artworks, keepsakes and exclusive products designed especially for our clients, combining creativity, handcraft and precise detail, from developing the idea and choosing the materials to manufacturing and finishing, to deliver distinctive products that reflect the client’s identity and purpose.",
+        image: serviceImage("craft", "Three oval boxes inlaid with mother-of-pearl, on stone."),
       },
     ],
     process: {
