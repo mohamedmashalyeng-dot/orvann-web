@@ -55,6 +55,7 @@ export default async function HomePage({ params }: LangParams) {
         services={content.services}
         locale={content.locale}
         exploreLabel={content.pages.services.exploreService}
+        discussLabel={content.pages.services.discuss.label}
       />
       <DirectionMosaic labels={content.direction} />
       {flags.showWork && (

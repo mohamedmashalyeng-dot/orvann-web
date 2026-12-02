@@ -182,14 +182,19 @@ export type SiteContent = {
     projectsLabel: string;
   };
   /**
-   * ORVANN's integrated solutions, as numbered rows. A solution's `tagline` is the short line
-   * under its title; it is left out where ORVANN asked for the description only.
+   * ORVANN's integrated solutions, chosen one at a time (the layout of ORVANN's mockups,
+   * 1 Dec 2026). `intro` is the line under the title on desktop; `hint` takes its place on
+   * phones and tablets, over the grid of solutions. Each solution shows its title, its text
+   * and its picture, captioned `imageCaption`. A solution's `tagline` (ORVANN's short line
+   * under its title) is kept but not shown in this layout.
    */
   services: {
     label: string;
     title: string;
-    paragraphs: string[];
-    items: { title: string; tagline?: string; text: string }[];
+    intro: string;
+    hint: string;
+    imageCaption: string;
+    items: { title: string; tagline?: string; text: string; image: ImageAsset }[];
     /** How ORVANN works, in steps read one after another. */
     process: { label: string; steps: string[] };
   };

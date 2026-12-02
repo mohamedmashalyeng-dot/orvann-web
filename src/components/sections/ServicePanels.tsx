@@ -1,67 +1,109 @@
 "use client";
 
-import { useId, useState } from "react";
-import Link from "next/link";
+import { Fragment, useId, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import type { ImageAsset } from "@/content";
 import { cn } from "@/lib/cn";
-import { ArrowIcon } from "@/components/ui/Icons";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import styles from "./ServicePanels.module.css";
 
-type Item = { title: string; tagline?: string; text: string; href: string };
+type Item = {
+  title: string;
+  text: string;
+  image: ImageAsset;
+  /** The solution's own page. */
+  href: string;
+  /** The contact form, with this solution's topic chosen. */
+  discussHref: string;
+};
+
+type Labels = { discuss: string; explore: string; caption: string };
+
+/** The last index in an item's row, for a grid of `columns` boxes. */
+const rowEnd = (index: number, columns: number, count: number) =>
+  Math.min(Math.floor(index / columns) * columns + columns - 1, count - 1);
 
 /**
- * ORVANN's solutions side by side as panels, one open at a time. Choosing a panel (click,
- * tap, Enter or Space) opens it wide and folds the others into narrow strips beside it;
- * below desktop the same panels stack as an accordion. Each heading holds a button
- * (aria-expanded); a closed panel's text is inert, so only the open one is read or tabbed.
+ * ORVANN's solutions, one chosen at a time (click, tap, Enter or Space). Each heading holds a
+ * button (aria-expanded) and is followed by its details; only the chosen one's are shown.
+ *
+ * Desktop: the solutions run down one side as a numbered list and the chosen one's picture,
+ * text and buttons fill the other. Below desktop: the solutions are a grid of boxes (three
+ * across, two on the narrowest phones) and the details open full width under the chosen
+ * box's row. The markup is the same; CSS places it: each item carries its list row and,
+ * for the grid, the order of its box and of its details (after the last box of its row).
  */
-export function ServicePanels({ items, exploreLabel }: { items: Item[]; exploreLabel: string }) {
+export function ServicePanels({ items, labels }: { items: Item[]; labels: Labels }) {
   const [active, setActive] = useState(0);
   const id = useId();
 
   return (
-    <ol className={styles.panels}>
+    <div className={styles.grid}>
       {items.map((item, index) => {
         const open = index === active;
-        const number = String(index + 1).padStart(2, "0");
+        const triggerId = `${id}-trigger-${index}`;
+        const detailId = `${id}-detail-${index}`;
+        const place = {
+          "--row": index + 1,
+          "--box": index * 2,
+          "--after-2": rowEnd(index, 2, items.length) * 2 + 1,
+          "--after-3": rowEnd(index, 3, items.length) * 2 + 1,
+        } as CSSProperties;
+
         return (
-          <li key={item.title} className={styles.panel} data-open={open ? "" : undefined} data-reveal="">
-            <h3 className={cn("type-h3", styles.heading)}>
+          <Fragment key={item.title}>
+            <h3 className={cn("type-h3", styles.item)} style={place} data-open={open ? "" : undefined}>
               <button
                 type="button"
-                id={`${id}-tab-${index}`}
+                id={triggerId}
                 className={styles.trigger}
                 aria-expanded={open}
-                aria-controls={`${id}-body-${index}`}
+                aria-controls={detailId}
                 onClick={() => setActive(index)}
               >
                 <span className={styles.number} aria-hidden="true">
-                  {number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className={styles.name}>{item.title}</span>
                 <span className={styles.plus} aria-hidden="true" />
               </button>
             </h3>
-            <div className={styles.bodyWrap}>
-              <div
-                id={`${id}-body-${index}`}
-                role="region"
-                aria-labelledby={`${id}-tab-${index}`}
-                className={styles.body}
-                inert={!open}
-              >
-                <div className={styles.bodyInner}>
-                  {item.tagline && <p className={styles.tagline}>{item.tagline}</p>}
-                  <p className={styles.text}>{item.text}</p>
-                  <Link href={item.href} className={styles.link}>
-                    {exploreLabel}
-                    <ArrowIcon className={styles.linkIcon} />
-                  </Link>
+
+            <div
+              id={detailId}
+              role="region"
+              aria-labelledby={triggerId}
+              className={styles.detail}
+              style={place}
+              hidden={!open}
+            >
+              <figure className={styles.figure}>
+                <div className={styles.media}>
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(min-width: 90rem) 760px, (min-width: 64em) 55vw, (min-width: 40em) 46vw, 92vw"
+                    className={styles.image}
+                  />
+                </div>
+                <figcaption className={styles.caption}>{labels.caption}</figcaption>
+              </figure>
+
+              <div className={styles.copy}>
+                <p className={styles.title}>{item.title}</p>
+                <p className={styles.text}>{item.text}</p>
+                <div className={styles.actions}>
+                  <ButtonLink href={item.discussHref}>{labels.discuss}</ButtonLink>
+                  <ButtonLink href={item.href} variant="secondary" className={styles.outline}>
+                    {labels.explore}
+                  </ButtonLink>
                 </div>
               </div>
             </div>
-          </li>
+          </Fragment>
         );
       })}
-    </ol>
+    </div>
   );
 }
