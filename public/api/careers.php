@@ -15,6 +15,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/mailer.php';
+require __DIR__ . '/guard.php';
 
 const RECIPIENT = 'info@orvann.com';
 const SENDER = 'info@orvann.com';
@@ -253,6 +254,15 @@ if (trim((string) ($_POST['website'] ?? '')) !== '') {
     finish(true, 200, $wantsJson, $lang);
 }
 
+// The page's script adds how long the form was open (guard.php). Without it the post did not
+// come through the page: a bot posting straight here, or a person without JavaScript, who is
+// told it could not be sent (that message gives info@orvann.com).
+$seconds = formSeconds();
+if ($seconds === null) {
+    spamLog('careers', 'sent without the page\'s script', line('name', 120), line('email', 200));
+    finish(false, 422, $wantsJson, $lang);
+}
+
 $name = line('name', 120);
 $phone = line('phone', 60);
 $email = line('email', 200);
@@ -290,6 +300,16 @@ $portfolio = upload('portfolio', ['pdf'], MAX_PORTFOLIO_MB);
 if ($name === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false || $interest === ''
     || $cv === false || $portfolio === false) {
     finish(false, 422, $wantsJson, $lang);
+}
+
+// Junk gets the same quiet "thank you" as the honeypot, and goes no further (guard.php).
+$junk = $seconds < MIN_SECONDS ? 'filled in ' . $seconds . ' s' : junkReason([$name, $city, $specialization], '', $email);
+if ($junk === '') {
+    $junk = floodReason('careers', '');
+}
+if ($junk !== '') {
+    spamLog('careers', $junk, $name, $email);
+    finish(true, 200, $wantsJson, $lang);
 }
 
 $files = (is_array($cv) ? ['cv' => $cv] : []) + (is_array($portfolio) ? ['portfolio' => $portfolio] : []);
@@ -381,5 +401,9 @@ if ($sent) {
         crmAlert('application', $name, $email, $crmUrl === '' ? 'the CRM is not connected on this server (no crm-config.php)' : 'the CRM did not accept it');
     }
     exit;
+}
+if (!$recorded) {
+    // Not sent at all: the applicant is told so, and a second try must not count as a repeat.
+    floodForget('careers', '');
 }
 finish($recorded, $recorded ? 200 : 500, $wantsJson, $lang);

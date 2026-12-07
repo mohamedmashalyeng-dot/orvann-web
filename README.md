@@ -79,6 +79,20 @@ the secret, a `mail-config.php` made by hand on the server (see `mail-config.exa
 is used as it is. A failed send is written to `api/mail.log` on the server (never served),
 one line saying why: for example a refused sign-in.
 
+**Spam.** Both handlers run their submissions through `public/api/guard.php` before anything
+is emailed or sent to the CRM. Besides the hidden honeypot field, a submission must come
+through the page's script, which adds `form_time` (how long the form was open; a bot posting
+straight to the handler sends none, and a person without JavaScript is told the form could
+not be sent, with info@orvann.com to write to instead), must have taken at least a few
+seconds, and must read like a person: no links in the short fields and at most one in the
+message, no HTML links, no Russian or Chinese text, no random-letter names, not ORVANN's own
+address as the sender, none of the phrases cold sales pitches and junk mail are made of. The
+same message twice in a day, or more than 3 submissions in ten minutes (10 in a day) from one
+address, is refused too. Junk gets the same "thank you" a person gets and goes no further;
+each one is written to `api/spam.log` on the server (when, which form, why, the name and
+email it gave; never served), so a real enquiry caught by mistake can be found there. The
+counts live in `api/form-guard.json` (hashed addresses, never the addresses or messages).
+
 **CRM.** The same handler records each enquiry as a lead in ORVANN's CRM (`POST /api/leads`
 there), and the form asks what the CRM sorts leads by: job title, governorate or country,
 city, service, timeline and budget. Those lists send the CRM's own ids. They are written in

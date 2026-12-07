@@ -23,6 +23,7 @@ import {
 } from "@/content";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { useFormTime } from "@/lib/form-time";
 import { SentDialog } from "./SentDialog";
 import styles from "./ProjectForm.module.css";
 
@@ -47,7 +48,10 @@ type Props = {
 /**
  * The contact form (a free discovery session). With JavaScript it posts in the background and reports the result in a
  * live region; without it, the handler redirects back here with ?sent=1 or ?failed=1. The
- * "website" field is a honeypot: hidden from people, filled in by bots, and ignored.
+ * "website" field is a honeypot: hidden from people, filled in by bots, and ignored. The
+ * script also sends how long the form was open (`form_time`), which the handler's spam
+ * checks need: without JavaScript the handler answers ?failed=1, whose message gives
+ * ORVANN's email.
  *
  * Only the name, email and need are required. The lists (topic, then the optional job title,
  * region, timeline and budget) send the CRM's own ids (content/lead-options.ts), so each lead
@@ -56,6 +60,7 @@ type Props = {
  */
 export function ProjectForm({ locale, copy }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
+  const formTime = useFormTime();
   const [submitted, setStatus] = useState<Status>("idle");
   const redirected = useSyncExternalStore(noSubscription, redirectResult, noRedirectResult);
   const status = submitted === "idle" ? redirected : submitted;
@@ -72,6 +77,7 @@ export function ProjectForm({ locale, copy }: Props) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    data.set("form_time", formTime());
     setDismissed(false);
     setStatus("sending");
     try {
