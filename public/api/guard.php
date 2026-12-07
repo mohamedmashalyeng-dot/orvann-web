@@ -9,7 +9,8 @@
  *    was open). Bots that post straight to the handler send none. A person without
  *    JavaScript is told the form could not be sent; that message gives info@orvann.com;
  *  - have taken a person's time to fill in (MIN_SECONDS or more);
- *  - read like a person wrote it (junkReason below);
+ *  - read like a person wrote it (junkReason below, which also knows the bot that sent
+ *    "Jeremygat (google)" enquiries in December 2026);
  *  - not repeat a message already sent in the last day, nor come from an address that has
  *    sent RATE_BURST in ten minutes or RATE_DAY in a day.
  * Junk is answered with the same "thank you" a person gets, so a bot learns nothing, and is
@@ -38,22 +39,28 @@ function formSeconds(): ?int
 }
 
 /**
- * Why a submission reads as junk, or '' when it reads like a person. $short holds the
- * one-line fields people type (name, company, city…; not the link fields), $message the free
- * text, if the form has one.
+ * Why a submission reads as junk, or '' when it reads like a person. $fields holds what was
+ * typed in the one-line fields, by name: 'name', 'email', 'phone', 'company', 'city',
+ * 'specialization' (whichever the form has; not the link fields). $message is the free text,
+ * if the form has one.
  */
-function junkReason(array $short, string $message, string $email): string
+function junkReason(array $fields, string $message): string
 {
+    $name = (string) ($fields['name'] ?? '');
+    $email = (string) ($fields['email'] ?? '');
+    $phone = (string) ($fields['phone'] ?? '');
+    $company = (string) ($fields['company'] ?? '');
+    $short = array_diff_key($fields, ['email' => 0, 'phone' => 0]);
     $all = implode("\n", $short) . "\n" . $message;
 
     if (preg_match('/@orvann\.com$/i', $email)) {
         return 'gave ORVANN\'s own address as theirs';
     }
     foreach ($short as $value) {
-        if (preg_match('~https?://|www\.~i', $value)) {
+        if (preg_match('~https?://|www\.~i', (string) $value)) {
             return 'a link in a short field';
         }
-        if (randomLetters($value)) {
+        if (randomLetters((string) $value)) {
             return 'random letters for a name';
         }
     }
@@ -66,10 +73,41 @@ function junkReason(array $short, string $message, string $email): string
     if ($message !== '' && randomLetters($message)) {
         return 'random letters for a message';
     }
-    // ORVANN works in Arabic and English; junk often comes in Russian or Chinese.
-    if (preg_match('/[\p{Cyrillic}\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]/u', $all)) {
-        return 'Cyrillic or East Asian text';
+    // ORVANN's clients write in Arabic or English; junk comes in Russian, Chinese, Greek,
+    // Georgian, Armenian… Letters of any script but Arabic and Latin give it away.
+    if (preg_match('/[^\P{L}\p{Latin}\p{Arabic}]/u', $all)) {
+        return 'text in a script other than Arabic or Latin';
     }
+
+    // The bot behind "Jeremygat" (December 2026: a first name with letters stuck on, "google"
+    // for a company, a made-up phone number, Dakahlia with Wimbledon for a city).
+    // Its numbers are Russian style: an 8 and ten more digits, which no number in Egypt or the
+    // Gulf looks like.
+    if (preg_match('/^8[0-9]{10}$/D', (string) preg_replace('/[\s().-]+/', '', $phone))) {
+        return 'a made-up phone number (8 and ten digits)';
+    }
+    if (preg_match('/^[A-Za-z]+$/D', $name)
+        && in_array(mb_strtolower(trim($company)), ['google', 'yandex', 'facebook', 'gmail', 'yahoo', 'microsoft', 'apple', 'amazon'], true)) {
+        return 'a one-word name with "' . $company . '" for a company';
+    }
+    // Its message: "Hi, I wanted to know your price.", in English or in one of dozens of
+    // other languages, each one asking for "your price" and nothing else.
+    if (preg_match('/^\W*((hi|hello|hey)\W+)?i (wanted|want) to know your price\W*$/iuD', $message)) {
+        return 'the "I wanted to know your price" bot';
+    }
+    $price = [
+        'writing about your the price', 'price for reseller',
+        'quer[ií]a saber (tu|su) precio', 'queria saber o seu preço', 'volevo sapere il (tuo|vostro) prezzo',
+        'je voulais conna[iî]tre (votre|ton) prix', 'ich wollte (ihren|deinen) preis', 'wollt (är|äre) präis',
+        'wilde (uw|je) prijs', 'ønskede at kende din pris', 'ville veta ditt pris', 'ønsket å vite prisen',
+        'halusin tietää hintasi', 'ingin tahu harga', 'nilitaka kujua bei', 'gusto kong malaman ang iyong presyo',
+        'muốn biết giá', 'qiymətinizi', 'çmimin tuaj', 'prețul (dvs|tău)', 'intengo yakho', 'do phraghas',
+        'eich pris', 'poznać (twoją |waszą )?cenę', 'zjistit vaši cenu', 'tudni az árát', 'fiyatınızı',
+    ];
+    if (preg_match('/(' . implode('|', $price) . ')/iu', $message, $match)) {
+        return 'the "your price" bot ("' . $match[0] . '")';
+    }
+
     // What cold sales pitches and junk mail are made of. Each reads as an offer to ORVANN, or
     // as a mailing list, never as a client's need.
     $phrases = [

@@ -303,7 +303,7 @@ if ($name === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false || $inte
 }
 
 // Junk gets the same quiet "thank you" as the honeypot, and goes no further (guard.php).
-$junk = $seconds < MIN_SECONDS ? 'filled in ' . $seconds . ' s' : junkReason([$name, $city, $specialization], '', $email);
+$junk = $seconds < MIN_SECONDS ? 'filled in ' . $seconds . ' s' : junkReason(['name' => $name, 'email' => $email, 'phone' => $phone, 'city' => $city, 'specialization' => $specialization], '');
 if ($junk === '') {
     $junk = floodReason('careers', '');
 }

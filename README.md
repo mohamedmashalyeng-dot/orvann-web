@@ -85,8 +85,11 @@ through the page's script, which adds `form_time` (how long the form was open; a
 straight to the handler sends none, and a person without JavaScript is told the form could
 not be sent, with info@orvann.com to write to instead), must have taken at least a few
 seconds, and must read like a person: no links in the short fields and at most one in the
-message, no HTML links, no Russian or Chinese text, no random-letter names, not ORVANN's own
-address as the sender, none of the phrases cold sales pitches and junk mail are made of. The
+message, no HTML links, no letters of scripts other than Arabic and Latin (Russian, Chinese,
+Greek…), no random-letter names, not ORVANN's own address as the sender, none of the phrases
+cold sales pitches and junk mail are made of, and none of the signs of the bot that sent the
+"Jeremygat (google)" enquiries in December 2026 (Russian-style phone numbers, a one-word
+name with "google" for a company, "I wanted to know your price" in any language). The
 same message twice in a day, or more than 3 submissions in ten minutes (10 in a day) from one
 address, is refused too. Junk gets the same "thank you" a person gets and goes no further;
 each one is written to `api/spam.log` on the server (when, which form, why, the name and

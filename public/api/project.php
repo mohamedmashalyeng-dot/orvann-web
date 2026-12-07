@@ -237,7 +237,7 @@ if ($name === '' || $goal === '' || !isset($services[$need]) || filter_var($emai
 }
 
 // Junk gets the same quiet "thank you" as the honeypot, and goes no further (guard.php).
-$junk = $seconds < MIN_SECONDS ? 'filled in ' . $seconds . ' s' : junkReason([$name, $company, $city], $goal, $email);
+$junk = $seconds < MIN_SECONDS ? 'filled in ' . $seconds . ' s' : junkReason(['name' => $name, 'email' => $email, 'phone' => $phone, 'company' => $company, 'city' => $city], $goal);
 if ($junk === '') {
     $junk = floodReason('project', $goal);
 }
