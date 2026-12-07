@@ -19,6 +19,7 @@ import {
 import { site } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { useFormTime } from "@/lib/form-time";
 import { Field, Select } from "./ProjectForm";
 import { SentDialog } from "./SentDialog";
 import base from "./ProjectForm.module.css";
@@ -49,13 +50,16 @@ type Props = {
 /**
  * Careers & Internships application. Works like the project form: with JavaScript it posts
  * in the background (files included) and reports the result in a live region; without it,
- * the handler redirects back with ?sent=1 or ?failed=1. "website" is the honeypot.
+ * the handler redirects back with ?sent=1 or ?failed=1. "website" is the honeypot, and the
+ * script sends how long the form was open (`form_time`) for the handler's spam checks, as
+ * the project form does.
  *
  * Its lists send the CRM's own ids (content/career-options.ts), so each application arrives
  * there already sorted. Analytics records an accepted application as `apply_job`.
  */
 export function CareersForm({ locale, copy, places }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
+  const formTime = useFormTime();
   const [submitted, setStatus] = useState<Status>("idle");
   const redirected = useSyncExternalStore(noSubscription, redirectResult, noRedirectResult);
   const status = submitted === "idle" ? redirected : submitted;
@@ -103,6 +107,7 @@ export function CareersForm({ locale, copy, places }: Props) {
       return;
     }
     const data = new FormData(form);
+    data.set("form_time", formTime());
     setDismissed(false);
     setStatus("sending");
     try {

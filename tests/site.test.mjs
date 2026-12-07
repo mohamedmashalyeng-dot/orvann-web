@@ -190,6 +190,18 @@ test("the only forms are the project and careers forms, each posting to the hand
   assert.equal(forms, builtLocales.length * 2, "expected the project and careers forms on each language's pages");
 });
 
+test("both form handlers run the spam checks, whose store and log are never served", () => {
+  assert.ok(existsSync(new URL("api/guard.php", OUT)), "api/guard.php is missing from the export");
+  for (const handler of ["api/project.php", "api/careers.php"]) {
+    const code = read(handler);
+    assert.ok(code.includes("require __DIR__ . '/guard.php';"), `${handler} does not load the spam checks`);
+    assert.ok(/formSeconds\(\)[\s\S]*junkReason\([\s\S]*floodReason\([\s\S]*sendMail\(/.test(code), `${handler}: the spam checks must come before sending`);
+  }
+  const htaccess = read(".htaccess");
+  assert.ok(htaccess.includes("|guard)\\.php$ - [F,L]"), ".htaccess must refuse api/guard.php");
+  assert.ok(htaccess.includes("RewriteRule ^api/(mail\\.log|spam\\.log|form-guard\\.json) - [F,L]"), ".htaccess must refuse the spam log and store");
+});
+
 test("every choice the project form offers is one its handler names", () => {
   const handler = read("api/project.php");
   for (const path of inBuiltLocales(["/contact-us/", "/ar/contact-us/"])) {
