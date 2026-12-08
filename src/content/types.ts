@@ -171,8 +171,9 @@ export type SiteContent = {
   };
   // ---- Homepage ----
   hero: {
-    /** The small line above the headline ("Your Growth Partner"). */
-    label: string;
+    /** The small line above the headline ("Your Growth Partner"); Arabic has none, as its
+     *  headline already says it. */
+    label?: string;
     headline: RichLine[];
     /** The line under the headline; English has none. */
     subheadline?: string;

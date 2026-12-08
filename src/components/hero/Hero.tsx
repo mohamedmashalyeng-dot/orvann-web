@@ -39,9 +39,11 @@ export function Hero({ hero, announcement, primary, secondary }: Props) {
       <HeroFlight message={announcement} />
       <div className={cn("container", styles.inner)}>
         <div className={styles.composition}>
-          <p className={cn("type-label", styles.label)} data-enter="lede">
-            {hero.label}
-          </p>
+          {hero.label && (
+            <p className={cn("type-label", styles.label)} data-enter="lede">
+              {hero.label}
+            </p>
+          )}
 
           <h1 id="hero-title" className={cn("type-display", styles.title)}>
             {hero.headline.map((line, index) => (
