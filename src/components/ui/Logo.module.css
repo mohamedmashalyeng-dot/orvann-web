@@ -3,18 +3,19 @@
   flex: none;
 }
 
-/* The full logo, stacked: monogram, ORVANN and YOUR GROWTH PARTNER. ORVANN's own files,
-   black on the cream (light) theme, as on the brand boards, and white on the dark
-   (public/brand/orvann-logo-black.png and orvann-logo-white.png, cropped to the drawing,
-   884 × 565). The blue file (orvann-logo-blue.png) is kept for other uses. */
+/* The logo, stacked: the monogram over ORVANN, without the YOUR GROWTH PARTNER line (ORVANN,
+   Dec 2026). ORVANN's own files, black on the cream (light) theme, as on the brand boards,
+   and white on the dark, cut above the tagline (public/brand/orvann-logo-name-black.png and
+   orvann-logo-name-white.png, 884 × 448). The full files with the tagline
+   (orvann-logo-black.png, -white.png, -blue.png) are kept for other uses. */
 .full {
-  aspect-ratio: 884 / 565;
-  height: 3rem;
-  background: url("/brand/orvann-logo-white.png") center / contain no-repeat;
+  aspect-ratio: 884 / 448;
+  height: 2.375rem;
+  background: url("/brand/orvann-logo-name-white.png") center / contain no-repeat;
 }
 
 :global(:root[data-theme="light"]) .full {
-  background-image: url("/brand/orvann-logo-black.png");
+  background-image: url("/brand/orvann-logo-name-black.png");
 }
 
 /* The monogram alone, drawn as a CSS mask so it takes the current text colour.
@@ -30,7 +31,7 @@
 /* Printers often drop backgrounds; keep the logo visible, in black, on paper. */
 @media print {
   .full {
-    background-image: url("/brand/orvann-logo-black.png");
+    background-image: url("/brand/orvann-logo-name-black.png");
     print-color-adjust: exact;
   }
 

@@ -11,8 +11,8 @@ type Props = {
 };
 
 /**
- * The full logo on its own, with no name or tagline beside it (ORVANN, Dec 2026), then
- * Explore, Contact and Follow, then the privacy policy and copyright.
+ * The logo (monogram and ORVANN) on its own, with no name or tagline beside it (ORVANN,
+ * Dec 2026), then Explore, Contact and Follow, then the privacy policy and copyright.
  */
 export function SiteFooter({ content }: Props) {
   const { footer, a11y } = content;
