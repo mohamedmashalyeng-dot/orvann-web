@@ -11,8 +11,8 @@ type Props = {
 };
 
 /**
- * The logo on its own (it carries ORVANN and its tagline: ORVANN asked for no words beside
- * it, Dec 2026), then Explore, Contact and Follow, then the privacy policy and copyright.
+ * The monogram on its own (ORVANN asked for the logo without words, Dec 2026), then Explore,
+ * Contact and Follow, then the privacy policy and copyright.
  */
 export function SiteFooter({ content }: Props) {
   const { footer, a11y } = content;
@@ -24,7 +24,7 @@ export function SiteFooter({ content }: Props) {
         <div className={styles.columns}>
           <div className={styles.brand}>
             <Link href={localePath(content.locale, "/")} className={styles.brandLink} aria-label={a11y.home}>
-              <Logo className={styles.brandLogo} />
+              <Logo variant="mark" className={styles.brandLogo} />
             </Link>
           </div>
 

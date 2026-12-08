@@ -1,5 +1,5 @@
 /**
- * ORVANN motion settings for everything GSAP drives: pointer depth, the hero → next-section
+ * ORVANN motion settings for everything GSAP drives: the hero → next-section
  * scroll transition, section and heading reveals, scroll-highlighted text, marquees,
  * magnetic buttons, project imagery and filtering, the Approach progress line and the mobile
  * menu, smooth scrolling and counting numbers. (Page transitions: TransitionShell. Entrances,
@@ -18,15 +18,6 @@ export const motion = {
 
   // The hero entrance is CSS (it must start at first paint, before any script runs):
   // its timings are the --entrance-* tokens in src/styles/tokens.css.
-
-  /** Pointer-responsive depth on the hero's project covers (fine pointers only). */
-  pointer: {
-    /** Maximum tilt of the covers, in degrees. */
-    tilt: 7,
-    /** Follow time; longer feels heavier. Also used for the return to rest. */
-    duration: 1.1,
-    perspective: 1100,
-  },
 
   /** Hero → next-section scroll transition (scrubbed to scroll position, never pinned). */
   heroExit: {

@@ -37,10 +37,9 @@
   opacity: 0.75;
 }
 
-/* The logo is stacked (monogram over ORVANN over its tagline), so it takes most of the
-   bar's height to stay readable; it is narrow, so it still fits beside the controls. */
+/* The monogram alone, without words (ORVANN, Dec 2026). */
 .brand .logo {
-  height: 3rem;
+  height: 2.5rem;
 }
 
 .nav {
@@ -264,7 +263,7 @@
   }
 
   .brand .logo {
-    height: 2.5rem;
+    height: 2.25rem;
   }
 }
 
@@ -276,7 +275,7 @@
   }
 
   .brand .logo {
-    height: 2.25rem;
+    height: 2rem;
   }
 }
 
@@ -286,9 +285,8 @@
     display: flex;
   }
 
-  /* Larger on desktop, so ORVANN and its tagline read clearly (website update report). */
   .brand .logo {
-    height: 4.25rem;
+    height: 2.75rem;
   }
 
   /* Talk to Us joins Start a Project once the bar has room for both. */
