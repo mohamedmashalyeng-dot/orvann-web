@@ -13,6 +13,8 @@ type Props = {
   aside?: ReactNode;
   /** Decorative illustration: beside the title on desktop, under the intro on smaller screens. */
   visual?: ReactNode;
+  /** Classes for the illustration's frame, for a page that places it differently. */
+  visualClassName?: string;
   className?: string;
 };
 
@@ -20,7 +22,7 @@ type Props = {
  * Opening block for inner pages. The title's words rise out of their own masks with a
  * CSS entrance (it paints on the first frame, and plays as a transition curtain lifts).
  */
-export function PageIntro({ intro, children, aside, visual, className }: Props) {
+export function PageIntro({ intro, children, aside, visual, visualClassName, className }: Props) {
   return (
     <section className={cn("tone-base", styles.intro, className)} aria-labelledby="page-title">
       <div className={styles.backdrop} aria-hidden="true" />
@@ -48,7 +50,7 @@ export function PageIntro({ intro, children, aside, visual, className }: Props) 
         </div>
         {aside && <div className={styles.aside}>{aside}</div>}
         {visual && (
-          <div className={styles.visual} aria-hidden="true">
+          <div className={cn(styles.visual, visualClassName)} aria-hidden="true">
             {visual}
           </div>
         )}

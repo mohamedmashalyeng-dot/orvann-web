@@ -229,9 +229,49 @@
   }
 }
 
-/* The intro's photo, kept to about its own size (it is cut from the brand boards). */
-/* Egypt and the UAE in one wide skyline. */
-span.introPhoto {
-  max-width: 40rem;
-  margin-inline-start: auto;
+/* ---------- Intro: Egypt and the UAE in one skyline ----------
+   As the homepage hero: on phones the picture opens the page, right under the header; on
+   desktop it sits beside the text, centred on it. Its file is a wide strip (1152 × 480); the
+   frame is taller and keeps the left of the picture (Cairo Tower, the felucca on the Nile and
+   the Burj Khalifa). Doubled classes beat PageIntro's own frame rules. */
+.introVisual.introVisual {
+  order: -1;
+  justify-self: stretch;
+  width: 100%;
+  margin-block: 0 var(--space-2);
+}
+
+.introPhoto {
+  aspect-ratio: 16 / 9;
+}
+
+.introPhoto img {
+  object-position: 0% 50%;
+}
+
+@media (min-width: 64em) {
+  .introVisual.introVisual {
+    order: 0;
+    grid-column: 9 / -1;
+    width: auto;
+    margin: 0;
+  }
+
+  .introVisual.introVisual > * {
+    max-width: none;
+  }
+
+  .introPhoto {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* Five columns once the text, which stops at 38rem, is sure to end before the eighth. The
+   frame stays in columns 9–12 (the text claims 1–8, and sharing a cell would push the text
+   below it) and reaches one column further by a negative margin: a grid item's percentages
+   are of its area, four columns, so one column and a gap is 25% plus a quarter gap. */
+@media (min-width: 80em) {
+  .introVisual.introVisual {
+    margin-inline-start: calc(-25% - var(--grid-gap) / 4);
+  }
 }

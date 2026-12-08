@@ -32,6 +32,7 @@ export default async function AboutPage({ params }: LangParams) {
       <PageIntro
         intro={page.intro}
         visual={<DirectionPhoto photo="egyptUae" priority className={styles.introPhoto} sizes="(min-width: 64em) 40vw, 92vw" />}
+        visualClassName={styles.introVisual}
       />
 
       {/* We start where you are. */}
