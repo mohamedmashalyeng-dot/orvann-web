@@ -94,10 +94,9 @@ export const ar: SiteContent = {
 
   // ---- Homepage ----
   // The homepage copy supplied by ORVANN (20 Nov 2026), word for word, to the end of the footer.
+  // No small line above the headline: "شريكك في النمو" repeated the headline, and the
+  // company's name repeated the first paragraph (ORVANN, Dec 2026).
   hero: {
-    // The company's name, as under the logo in ORVANN's website update report (Dec 2026): it
-    // was "شريكك في النمو", which repeated the headline.
-    label: "أورفان للحلول المتكاملة",
     headline: [[{ text: "شريكك في" }], [{ text: "النمو والنجاح", accent: true }]],
     subheadline: "استراتيجيات أعمال وحلول متكاملة تصنع الفارق.",
     paragraphs: [

@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 import styles from "./Logo.module.css";
 
 type Props = {
-  /** "full" is the stacked logo (monogram, ORVANN, YOUR GROWTH PARTNER); "mark" is the monogram alone. */
+  /** "full" is the stacked logo (the monogram over ORVANN); "mark" is the monogram alone. */
   variant?: "full" | "mark";
   /** Accessible name. Omit when the logo sits inside a link that already names it. */
   label?: string;

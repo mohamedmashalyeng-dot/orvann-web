@@ -167,6 +167,8 @@
 @media (min-width: 64em) {
   :root {
     --text-display: min(clamp(3rem, 1rem + 3.2vw, 4.25rem), 5.25vw);
+    /* A taller bar on desktop, for a larger logo (ORVANN's website update report, Dec 2026). */
+    --header-height: 5rem;
   }
 }
 

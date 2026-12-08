@@ -86,7 +86,8 @@ export const enPages: SiteContent["pages"] = {
       title: "Every Stage Brings New Opportunities",
       text: "Whether you are starting a business, developing an existing one or exploring a new market, ORVANN helps you see the bigger picture and find the right path towards your ambitions.",
       emphasis: "Let’s talk about your business and explore what we can build together in its next chapter.",
-      primary: { label: "Let’s Talk About Your Business", href: "/contact-us/#project-form" },
+      // Not "Let’s Talk About Your Business": the line above already says it.
+      primary: { label: "Book Your Free Discovery Session", href: "/contact-us/#project-form" },
     },
   },
 
