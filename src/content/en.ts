@@ -110,11 +110,10 @@ export const en: SiteContent = {
     ],
     primaryCta: { label: "Let’s Talk", href: "/contact-us/" },
     secondaryCta: { label: "Explore Our Work", href: "/our-projects/" },
-    projectsLabel: "Featured projects",
   },
 
   // The section keeps the layout of ORVANN's mockups of 1 Dec 2026; its label, title and
-  // introduction are ORVANN's English copy. The hint and caption are the layout's own.
+  // introduction are ORVANN's English copy. The hint is the layout's own.
   services: {
     label: "Our Integrated Solutions",
     title: "Solutions Built Around Your Business",
@@ -123,31 +122,30 @@ export const en: SiteContent = {
       "Whether you need a specialised service or a connected set of solutions, we help you identify what matters, align strategy with execution and create real value for your business.",
     ],
     hint: "Choose a service to see its details.",
-    imageCaption: "Illustrative image",
     items: [
       {
         title: "Business Strategy & Development",
         tagline: "See the bigger picture. Unlock new opportunities.",
         text: "We study your business, market and competitors to identify challenges and opportunities, evaluate your options and develop strategies that strengthen your competitive position and support growth.",
-        image: serviceImage("strategy", "A working meeting over plans, charts and an architectural model."),
+        image: serviceImage("strategy", "A Tucano business jet on the apron, a passenger stepping down, beside the Tucano logo."),
       },
       {
         title: "Project Management & Launch",
         tagline: "Connecting the dots. Delivering the vision.",
         text: "From understanding your concept, objectives and requirements to developing the right solutions, we coordinate the different stages of execution and keep every discipline aligned with your project goals.",
-        image: serviceImage("projects", "Intro’s red arch and buildings, from its launch campaign."),
+        image: serviceImage("projects", "Two men reviewing plans in front of INTRO’s red arch and buildings."),
       },
       {
         title: "Marketing & Advertising Management",
         tagline: "Marketing starts with understanding, not advertising.",
         text: "We study your market, audience and competitors to uncover what makes your brand distinct. Then we build strategies and campaigns that connect creative content with the right channels to strengthen your presence and reach your audience.",
-        image: serviceImage("marketing", "A woman choosing glasses at Al Nour Optics, from the brand’s campaign."),
+        image: serviceImage("marketing", "Al Nour Optical’s website and brand on a laptop, a phone and glasses cases."),
       },
       {
         title: "Programming & Digital Solutions",
         tagline: "Technology that solves real business challenges.",
         text: "We identify your operational and customer needs, then develop the right websites, applications and systems to simplify processes, enhance user experience and support business growth.",
-        image: serviceImage("digital", "Eagles Developments’ website on a laptop."),
+        image: serviceImage("digital", "Eagles Developments’ app and dashboard on a phone and a laptop."),
       },
       {
         title: "Business Representation & Commercial Brokerage",
@@ -237,8 +235,6 @@ export const en: SiteContent = {
     text: "Whether you are planning a new project or developing an existing business, share your ambitions and challenges with us. Together, we can explore opportunities and identify the right next step for your growth.",
     primary: { label: "Let’s Talk About Your Business", href: "/contact-us/#project-form" },
   },
-
-  direction: { perspective: "Perspective", people: "People", detail: "Detail", connected: "Connected work" },
 
   footer: {
     name: "ORVANN Integrated Solutions",

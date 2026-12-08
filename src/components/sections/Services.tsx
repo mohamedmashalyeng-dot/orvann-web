@@ -54,7 +54,7 @@ export function Services({ services, locale, exploreLabel, discussLabel }: Props
           <div data-reveal="">
             <ServicePanels
               items={items}
-              labels={{ discuss: discussLabel, explore: exploreLabel, caption: services.imageCaption }}
+              labels={{ discuss: discussLabel, explore: exploreLabel }}
             />
           </div>
         </Reveal>

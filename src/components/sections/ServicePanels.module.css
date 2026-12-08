@@ -130,12 +130,7 @@
   display: none;
 }
 
-.figure {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-}
-
+/* Its proportions are the picture's own (set inline), so every picture is shown whole. */
 .media {
   position: relative;
   overflow: hidden;
@@ -145,16 +140,6 @@
 
 .image {
   object-fit: cover;
-}
-
-.caption {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  text-align: end;
-}
-
-[lang="ar"] .caption {
-  font-size: var(--text-sm);
 }
 
 .copy {
@@ -226,17 +211,13 @@
     padding: var(--space-5);
   }
 
-  .figure {
+  .media {
     grid-area: figure;
   }
 
   .copy {
     grid-area: copy;
     padding-block-start: var(--space-2);
-  }
-
-  .media {
-    aspect-ratio: 4 / 3;
   }
 }
 
@@ -318,10 +299,6 @@
 
   .copy {
     padding: 0;
-  }
-
-  .media {
-    aspect-ratio: 12 / 5;
   }
 
   .title {

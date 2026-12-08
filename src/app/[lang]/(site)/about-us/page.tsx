@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: LangParams) {
     <>
       <PageIntro
         intro={page.intro}
-        visual={<DirectionPhoto photo="arch" priority className={styles.introPhoto} />}
+        visual={<DirectionPhoto photo="egyptUae" priority className={styles.introPhoto} sizes="(min-width: 64em) 40vw, 92vw" />}
       />
 
       {/* We start where you are. */}
@@ -52,15 +52,18 @@ export default async function AboutPage({ params }: LangParams) {
         </div>
       </section>
 
-      {/* Worth more than the sum of the services: where ORVANN adds value. */}
+      {/* Worth more than the sum of the services: where ORVANN adds value. After ORVANN's
+          website update report (Dec 2026): the title on a blue panel over the monogram, the
+          text beside it, and on desktop a second blue panel holding the monogram alone. */}
       <section className="section" aria-labelledby="value-title">
-        <div className={cn("container", styles.split)}>
-          <Reveal className={styles.splitHead}>
-            <h2 id="value-title" className="type-h2" data-reveal="">
+        <div className={cn("container", styles.valueRow)}>
+          <Reveal className={cn("tone-accent", styles.valuePanel)}>
+            <h2 id="value-title" className={cn("type-h2", styles.panelTitle)} data-reveal="">
               {withDot(page.value.title)}
             </h2>
+            <span className={styles.monogram} aria-hidden="true" />
           </Reveal>
-          <Reveal className={styles.splitBody}>
+          <Reveal className={cn(styles.splitBody, styles.valueBody)}>
             {page.value.paragraphs.map((paragraph) => (
               <p key={paragraph} className="type-lede" data-reveal="">
                 {paragraph}
@@ -80,6 +83,9 @@ export default async function AboutPage({ params }: LangParams) {
               </ButtonLink>
             </div>
           </Reveal>
+          <div className={cn("tone-accent", styles.valuePanel, styles.monogramPanel)} aria-hidden="true">
+            <span className={styles.monogram} />
+          </div>
         </div>
       </section>
 

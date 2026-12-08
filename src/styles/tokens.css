@@ -167,6 +167,8 @@
 @media (min-width: 64em) {
   :root {
     --text-display: min(clamp(3rem, 1rem + 3.2vw, 4.25rem), 5.25vw);
+    /* A taller bar on desktop, for a larger logo (ORVANN's website update report, Dec 2026). */
+    --header-height: 5.5rem;
   }
 }
 
@@ -314,7 +316,9 @@
 
 /* ORVANN blue ground in both themes: white text 5.2:1. */
 .tone-accent {
-  --dot: var(--color-ink);
+  /* A headline's full stop stays the text's white here: in black it read as a stray diamond
+     (ORVANN's website update report, Dec 2026). */
+  --dot: currentColor;
   --surface: var(--color-blue);
   --surface-raised: var(--color-blue-ink);
   --text: var(--color-white);

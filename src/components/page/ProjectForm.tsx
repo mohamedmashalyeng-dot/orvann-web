@@ -54,7 +54,7 @@ type Props = {
  * ORVANN's email.
  *
  * Only the name, email and need are required. The lists (topic, then the optional job title,
- * region, timeline and budget) send the CRM's own ids (content/lead-options.ts), so each lead
+ * region, timeline and budget, folded away under "more details") send the CRM's own ids (content/lead-options.ts), so each lead
  * arrives there already sorted. A solution page's link (?need=<topic>) chooses that topic. Analytics records a form the
  * handler accepted as generate_lead: a click on the button alone is not a lead.
  */
@@ -109,6 +109,8 @@ export function ProjectForm({ locale, copy }: Props) {
         </label>
       </div>
 
+      {/* After ORVANN's website update report (Dec 2026): the required name and email first,
+          then the optional company and phone, then the need; the rest folds away. */}
       <div className={styles.row}>
         <Field label={copy.name} required>
           <input
@@ -121,19 +123,6 @@ export function ProjectForm({ locale, copy }: Props) {
             className={styles.input}
           />
         </Field>
-        <Field label={copy.company}>
-          <input
-            type="text"
-            name="company"
-            maxLength={160}
-            autoComplete="organization"
-            placeholder={copy.companyPlaceholder}
-            className={styles.input}
-          />
-        </Field>
-      </div>
-
-      <div className={styles.row}>
         <Field label={copy.email} required>
           <input
             type="email"
@@ -146,7 +135,20 @@ export function ProjectForm({ locale, copy }: Props) {
             className={styles.input}
           />
         </Field>
-        <Field label={copy.phone}>
+      </div>
+
+      <div className={styles.row}>
+        <Field label={copy.company} optional={copy.optional}>
+          <input
+            type="text"
+            name="company"
+            maxLength={160}
+            autoComplete="organization"
+            placeholder={copy.companyPlaceholder}
+            className={styles.input}
+          />
+        </Field>
+        <Field label={copy.phone} optional={copy.optional}>
           <input
             type="tel"
             name="phone"
@@ -159,16 +161,6 @@ export function ProjectForm({ locale, copy }: Props) {
         </Field>
       </div>
 
-      <Field label={copy.topic}>
-        <Select name="need" placeholder={copy.topicPlaceholder}>
-          {topicIds.map((id) => (
-            <option key={id} value={id}>
-              {copy.topics[id]}
-            </option>
-          ))}
-        </Select>
-      </Field>
-
       <Field label={copy.need} required>
         <textarea
           name="goal"
@@ -180,10 +172,20 @@ export function ProjectForm({ locale, copy }: Props) {
         />
       </Field>
 
-      {/* What the CRM sorts leads by: optional, so they never stand between a visitor and the button. */}
-      <fieldset className={styles.choices}>
-        <legend className={styles.label}>{copy.more}</legend>
+      {/* The topic and what the CRM sorts leads by: optional, folded away so they never stand
+          between a visitor and the button. A solution page's link opens it on its topic. */}
+      <details className={styles.details}>
+        <summary className={styles.summary}>{copy.more}</summary>
         <div className={styles.more}>
+          <Field label={copy.topic}>
+            <Select name="need" placeholder={copy.topicPlaceholder}>
+              {topicIds.map((id) => (
+                <option key={id} value={id}>
+                  {copy.topics[id]}
+                </option>
+              ))}
+            </Select>
+          </Field>
           <div className={styles.row}>
             <Field label={copy.jobTitle}>
               <Select name="job_title" placeholder={copy.select}>
@@ -232,10 +234,10 @@ export function ProjectForm({ locale, copy }: Props) {
             </Select>
           </Field>
         </div>
-      </fieldset>
+      </details>
 
-      <div className={styles.footer}>
-        <button type="submit" className={styles.submit} disabled={status === "sending"}>
+      <div className={cn(styles.footer, styles.footerFull)}>
+        <button type="submit" className={cn(styles.submit, styles.submitFull)} disabled={status === "sending"}>
           {status === "sending" ? copy.sending : copy.submit}
         </button>
         <p className={styles.note}>{copy.note}</p>
@@ -255,7 +257,9 @@ function NeedFromLink({ form, values }: { form: RefObject<HTMLFormElement | null
   useEffect(() => {
     if (!known) return;
     const select = form.current?.querySelector<HTMLSelectElement>('select[name="need"]');
-    if (select) select.value = known;
+    if (!select) return;
+    select.value = known;
+    select.closest("details")?.setAttribute("open", "");
   }, [form, known]);
   return null;
 }
@@ -264,18 +268,22 @@ export function Field({
   label,
   hint,
   required,
+  optional,
   children,
 }: {
   label: string;
   hint?: string;
   required?: boolean;
+  /** Set beside the label in a lighter weight, e.g. "(optional)". */
+  optional?: string;
   children: ReactNode;
 }) {
   return (
     <label className={styles.field}>
       <span className={styles.label}>
         {label}
-        {required && <span aria-hidden="true"> *</span>}
+        {required && <span className={styles.required} aria-hidden="true"> *</span>}
+        {optional && <span className={styles.optional}> {optional}</span>}
       </span>
       {hint && <span className={styles.hint}>{hint}</span>}
       {children}

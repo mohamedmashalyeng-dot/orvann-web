@@ -286,6 +286,11 @@
     display: flex;
   }
 
+  /* Larger on desktop, so ORVANN and its tagline read clearly (website update report). */
+  .brand .logo {
+    height: 4.25rem;
+  }
+
   /* Talk to Us joins Start a Project once the bar has room for both. */
   @media (min-width: 80em) {
     .tools .secondaryCta {

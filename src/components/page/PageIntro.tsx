@@ -21,8 +21,6 @@ type Props = {
  * CSS entrance (it paints on the first frame, and plays as a transition curtain lifts).
  */
 export function PageIntro({ intro, children, aside, visual, className }: Props) {
-  const words = intro.title.split(" ");
-
   return (
     <section className={cn("tone-base", styles.intro, className)} aria-labelledby="page-title">
       <div className={styles.backdrop} aria-hidden="true" />
@@ -30,18 +28,7 @@ export function PageIntro({ intro, children, aside, visual, className }: Props) 
         <SectionLabel data-enter="meta" style={{ "--i": 0 } as CSSProperties}>
           {intro.label}
         </SectionLabel>
-        <h1 id="page-title" className={cn("type-display", styles.title)}>
-          {words.map((word, index) => (
-            <Fragment key={index}>
-              <span className={styles.word}>
-                <span className={styles.wordInner} data-enter="word" style={{ "--i": index } as CSSProperties}>
-                  {index === words.length - 1 ? withDot(word) : word}
-                </span>
-              </span>
-              {index < words.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-        </h1>
+        <PageTitle title={intro.title} />
         <div className={styles.foot}>
           {intro.lede && (
             <p className="type-lede" data-enter="lede">
@@ -67,5 +54,25 @@ export function PageIntro({ intro, children, aside, visual, className }: Props) 
         )}
       </div>
     </section>
+  );
+}
+
+/** A page's title (#page-title), its words rising out of their own masks. */
+export function PageTitle({ title, className }: { title: string; className?: string }) {
+  const words = title.split(" ");
+
+  return (
+    <h1 id="page-title" className={cn("type-display", styles.title, className)}>
+      {words.map((word, index) => (
+        <Fragment key={index}>
+          <span className={styles.word}>
+            <span className={styles.wordInner} data-enter="word" style={{ "--i": index } as CSSProperties}>
+              {index === words.length - 1 ? withDot(word) : word}
+            </span>
+          </span>
+          {index < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </h1>
   );
 }

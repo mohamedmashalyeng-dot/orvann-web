@@ -1,5 +1,6 @@
 import type { SiteContent } from "./types";
 import { craftImage } from "./craft-images";
+import { supplyImage } from "./supply-images";
 
 /**
  * Inner pages. About, Integrated Solutions (and each solution's page), Contact and the
@@ -516,6 +517,13 @@ export const enPages: SiteContent["pages"] = {
               ],
               closing:
                 "Our approach combines creativity, sourcing expertise and the ability to deliver requirements that go beyond conventional products available in the market.",
+              // Supplies for the El Alamein International Airshow (ORVANN's update report, Dec 2026).
+              images: [
+                supplyImage("airshow-bags-1", "White and black gift bags printed with the El Alamein International Airshow 2026 identity."),
+                supplyImage("airshow-bags-2", "A white and a black El Alamein International Airshow 2026 bag with rope handles."),
+                supplyImage("airshow-lanyards-1", "White and black lanyards printed with the El Alamein International Airshow identity."),
+                supplyImage("airshow-lanyards-2", "A white and a black printed lanyard for the El Alamein International Airshow."),
+              ],
               galleryLabel: "Our Work",
               tags: ["Custom Marketing Products", "Exhibition & Event Materials", "Bespoke Manufacturing", "Corporate Supplies"],
             },
@@ -867,7 +875,7 @@ export const enPages: SiteContent["pages"] = {
         unknown: "Not Decided Yet",
       },
       select: "Select…",
-      optional: "Optional.",
+      optional: "(optional)",
       submit: "Book Your Free Discovery Session",
       note: "Your discovery session is free and designed to understand your needs and explore potential collaboration, with no obligation to proceed.",
       sending: "Sending…",
@@ -1073,7 +1081,7 @@ export const enPages: SiteContent["pages"] = {
           "Withdrawing consent does not affect the lawfulness of processing carried out before withdrawal. We may need to verify your identity before fulfilling a request to protect your data against unauthorised access.",
           "For privacy enquiries or requests, contact us at:",
         ],
-        list: ["Email: info@orvann.com", "Phone: +20 108 078 4465"],
+        list: ["Email: info@orvann.com", "Phone: +20 109 777 2331"],
       },
       {
         heading: "Updates to This Policy",

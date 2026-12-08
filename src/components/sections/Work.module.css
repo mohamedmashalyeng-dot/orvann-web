@@ -27,11 +27,12 @@
   gap: var(--space-5);
 }
 
-/* The frame takes the image's own proportions, so every project is shown whole. */
+/* Every project card in one proportion, the covers' own 12:5 (ORVANN's website update
+   report, Dec 2026), so the cards line up. */
 .media {
   position: relative;
   overflow: hidden;
-  aspect-ratio: var(--ratio, 2 / 1);
+  aspect-ratio: 12 / 5;
   background-color: var(--surface-raised);
 }
 

@@ -181,14 +181,12 @@ export type SiteContent = {
     /** The first call to action (Let's Talk). */
     primaryCta: Link;
     secondaryCta: Link;
-    /** Accessible name of the three project covers beside the headline. */
-    projectsLabel: string;
   };
   /**
    * ORVANN's integrated solutions, chosen one at a time (the layout of ORVANN's mockups,
    * 1 Dec 2026). `intro` is the paragraphs under the title on desktop; `hint` takes their
    * place on phones and tablets, over the grid of solutions. Each solution shows its title, its text
-   * and its picture, captioned `imageCaption`. A solution's `tagline` (ORVANN's short line
+   * and its picture. A solution's `tagline` (ORVANN's short line
    * under its title) is kept but not shown in this layout.
    */
   services: {
@@ -196,7 +194,6 @@ export type SiteContent = {
     title: string;
     intro: string[];
     hint: string;
-    imageCaption: string;
     items: { title: string; tagline?: string; text: string; image: ImageAsset }[];
     /** How ORVANN works, in steps read one after another. */
     process: { label: string; steps: string[] };
@@ -208,8 +205,6 @@ export type SiteContent = {
   philosophy: { title: string; points: Step[] };
   /** The homepage's closing band. */
   closing: Cta;
-  /** The four themes of the homepage photo band, in this language. */
-  direction: { perspective: string; people: string; detail: string; connected: string };
 
   footer: {
     /** The company's full name, beside the logo. */

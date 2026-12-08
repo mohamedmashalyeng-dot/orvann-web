@@ -8,8 +8,8 @@ import type { Locale } from "@/content";
 export const site = {
   name: "ORVANN",
   email: "info@orvann.com",
-  phone: { display: "+20 108 078 4465", href: "tel:+201080784465" },
-  whatsapp: { display: "+20 108 078 4465", href: "https://wa.me/201080784465" },
+  phone: { display: "+20 109 777 2331", href: "tel:+201097772331" },
+  whatsapp: { display: "+20 109 777 2331", href: "https://wa.me/201097772331" },
   social: [
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/orvann/" },
     { id: "instagram", label: "Instagram", href: "https://www.instagram.com/orvann.eg/" },
