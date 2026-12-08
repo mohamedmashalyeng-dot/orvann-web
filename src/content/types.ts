@@ -77,6 +77,8 @@ export type ServiceCase = {
   list?: { label: string; items: string[] };
   /** The story's closing line, set in bold. */
   closing?: string;
+  /** Short highlights shown above the gallery ("6 Months of Rebuilding"). */
+  highlights?: string[];
   /** Case studies whose pictures make the gallery (and are linked from it). */
   projects?: string[];
   /** Pictures of the work itself, shown as the gallery when there is no case study. */
@@ -169,31 +171,29 @@ export type SiteContent = {
   };
   // ---- Homepage ----
   hero: {
-    /** The small line above the headline: ORVANN's English line in both languages. */
+    /** The small line above the headline ("Your Growth Partner"). */
     label: string;
     headline: RichLine[];
-    subheadline: string;
-    /** The paragraphs under the subheadline. */
+    /** The line under the headline; English has none. */
+    subheadline?: string;
+    /** The paragraphs under the headline (and subheadline). */
     paragraphs: string[];
     /** The first call to action (Let's Talk). */
     primaryCta: Link;
     secondaryCta: Link;
-    /** Accessible name of the three project covers beside the headline. */
-    projectsLabel: string;
   };
   /**
    * ORVANN's integrated solutions, chosen one at a time (the layout of ORVANN's mockups,
-   * 1 Dec 2026). `intro` is the line under the title on desktop; `hint` takes its place on
-   * phones and tablets, over the grid of solutions. Each solution shows its title, its text
-   * and its picture, captioned `imageCaption`. A solution's `tagline` (ORVANN's short line
+   * 1 Dec 2026). `intro` is the paragraphs under the title on desktop; `hint` takes their
+   * place on phones and tablets, over the grid of solutions. Each solution shows its title, its text
+   * and its picture. A solution's `tagline` (ORVANN's short line
    * under its title) is kept but not shown in this layout.
    */
   services: {
     label: string;
     title: string;
-    intro: string;
+    intro: string[];
     hint: string;
-    imageCaption: string;
     items: { title: string; tagline?: string; text: string; image: ImageAsset }[];
     /** How ORVANN works, in steps read one after another. */
     process: { label: string; steps: string[] };
@@ -205,8 +205,6 @@ export type SiteContent = {
   philosophy: { title: string; points: Step[] };
   /** The homepage's closing band. */
   closing: Cta;
-  /** The four themes of the homepage photo band, in this language. */
-  direction: { perspective: string; people: string; detail: string; connected: string };
 
   footer: {
     /** The company's full name, beside the logo. */

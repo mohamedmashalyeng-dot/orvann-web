@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { localePath, type Locale, type Project, type ProjectCategory } from "@/content";
@@ -106,10 +106,7 @@ export function ProjectsIndex({ locale, projects, filters, filterLabel, empty }:
             return (
               <li key={project.slug} className={styles.card} data-project="" data-reveal="">
                 <article className={styles.article} aria-labelledby={`project-${project.slug}`}>
-                  <div
-                    className={styles.media}
-                    style={{ "--ratio": `${project.image.width} / ${project.image.height}` } as CSSProperties}
-                  >
+                  <div className={styles.media}>
                     <Image
                       src={project.image.src}
                       alt={project.image.alt}

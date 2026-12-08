@@ -17,7 +17,7 @@ type Item = {
   discussHref: string;
 };
 
-type Labels = { discuss: string; explore: string; caption: string };
+type Labels = { discuss: string; explore: string };
 
 /** The last index in an item's row, for a grid of `columns` boxes. */
 const rowEnd = (index: number, columns: number, count: number) =>
@@ -77,18 +77,19 @@ export function ServicePanels({ items, labels }: { items: Item[]; labels: Labels
               style={place}
               hidden={!open}
             >
-              <figure className={styles.figure}>
-                <div className={styles.media}>
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(min-width: 90rem) 760px, (min-width: 64em) 55vw, (min-width: 40em) 46vw, 92vw"
-                    className={styles.image}
-                  />
-                </div>
-                <figcaption className={styles.caption}>{labels.caption}</figcaption>
-              </figure>
+              {/* Each picture in its own proportions, shown whole. */}
+              <div
+                className={styles.media}
+                style={{ aspectRatio: `${item.image.width} / ${item.image.height}` }}
+              >
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(min-width: 90rem) 760px, (min-width: 64em) 55vw, (min-width: 40em) 46vw, 92vw"
+                  className={styles.image}
+                />
+              </div>
 
               <div className={styles.copy}>
                 <p className={styles.title}>{item.title}</p>

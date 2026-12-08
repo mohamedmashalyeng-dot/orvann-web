@@ -30,3 +30,13 @@ export function ArrowUpRightIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** An envelope, for email. */
+export function MailIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect x="2.75" y="4.25" width="14.5" height="11.5" rx="1.75" />
+      <path d="M3.25 5.5 10 10.75l6.75-5.25" />
+    </svg>
+  );
+}

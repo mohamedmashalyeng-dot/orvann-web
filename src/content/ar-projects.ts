@@ -2,20 +2,19 @@ import { enProjects } from "./en-projects";
 import type { Project } from "./types";
 
 /**
- * [translation] The 18 projects in Arabic, translated from en-projects.ts — review with a
+ * [translation] The projects in Arabic, translated from en-projects.ts — review with a
  * native copywriter. Only the words live here: slugs, names, services, images and `featured`
  * come from the English file, so the two languages can never disagree about the work itself.
- * Client and project names are written in Arabic letters too, so no English shows on the
- * Arabic site.
+ * Project names stay in English on the Arabic site too (ORVANN's website update report,
+ * Dec 2026), so each project has one name everywhere.
  */
-type ProjectText = Pick<Project, "title" | "summary" | "challenge" | "role" | "solution" | "results"> & {
+type ProjectText = Pick<Project, "summary" | "challenge" | "role" | "solution" | "results"> & {
   imageAlt: string;
   galleryAlts?: string[];
 };
 
 const text: Record<string, ProjectText> = {
   "al-nour-optics": {
-    title: "النور للبصريات",
     summary:
       "بناء علامة وحضور رقمي أكثر اتساقًا عبر الهوية، والموقع الإلكتروني، وتحسين محركات البحث، والمحتوى، ووسائل التواصل الاجتماعي.",
     challenge:
@@ -32,10 +31,10 @@ const text: Record<string, ProjectText> = {
       "زيادة ملحوظة في التفاعل الرقمي.",
       "صورة راسخة وعصرية واحترافية في أذهان العملاء.",
     ],
-    imageAlt: "صورة حملة النور للبصريات: عميلة تجرّب نظارة بجوار حقيبة تسوّق من النور للبصريات داخل المتجر.",
+    imageAlt: "حملة النور للبصريات: سيدة بملابس سوداء تجلس على نظارة شمسية ضخمة بجوار شعار النور للبصريات، على خلفية برتقالية.",
+    galleryAlts: ["صورة حملة النور للبصريات: عميلة تجرّب نظارة بجوار حقيبة تسوّق من النور للبصريات داخل المتجر."],
   },
   "tucano-2": {
-    title: "توكانو",
     summary:
       "بناء حضور متماسك لعلامة فاخرة عبر الهوية، وملف الشركة، والقنوات الرقمية، والحملات، والتنفيذ المرتبط بالفعاليات.",
     challenge:
@@ -54,14 +53,14 @@ const text: Record<string, ProjectText> = {
       "حضور واحد للعلامة عبر الموقع الإلكتروني ووسائل التواصل ولينكدإن، جاهز لإطلاق مصر والتوسع في دبي.",
       "حضور في القطاع بُني من خلال النسخة الأولى من معرض مصر للطيران والتجهيز لـ إيديكس 2025.",
     ],
-    imageAlt: "غلاف توكانو للطيران: طائرة خاصة على المدرج وأحد أفراد الطاقم عند بابها، مع عبارة «من الأساس الرقمي إلى الحضور في القطاع».",
+    imageAlt: "طائرة رجال أعمال من توكانو على المدرج ومسافرة تنزل منها، بجوار شعار توكانو.",
     galleryAlts: [
+      "غلاف توكانو للطيران: طائرة خاصة على المدرج وأحد أفراد الطاقم عند بابها، مع عبارة «من الأساس الرقمي إلى الحضور في القطاع».",
       "ملفات توكانو التعريفية مفتوحة على صفحتي القيم وخدمة الشحن، بجوار أغلفة زرقاء عليها طائرات خاصة.",
       "بطاقات أمتعة توكانو على حقيبة سفر زرقاء، مطبوعة لرحلة من باريس إلى لوس أنجلوس.",
     ],
   },
   "plaza-garden-real-estate-development": {
-    title: "بلازا جاردنز",
     summary:
       "جمع العلامة العقارية وحضورها الرقمي ثنائي اللغة تحت اتجاه بصري واحد متسق.",
     challenge:
@@ -75,10 +74,10 @@ const text: Record<string, ProjectText> = {
       "موقع يعكس الاحترافية ويبرز المشروعات الرئيسية.",
       "أساس متين للتوسع والتسويق الرقمي.",
     ],
-    imageAlt: "غلاف بلازا جاردنز: مجمع سكني عند الغروب مع شعار بلازا جاردنز.",
+    imageAlt: "نزيلة في رداء بلازا جاردنز تقرأ صحيفة بلازا جاردنز أمام السماء.",
+    galleryAlts: ["غلاف بلازا جاردنز: مجمع سكني عند الغروب مع شعار بلازا جاردنز."],
   },
   "eagles-real-estate-development": {
-    title: "إيجلز للتطوير",
     summary:
       "دعم علامة عقارية عبر التوجه الاستراتيجي، وإعادة بناء العلامة، وتواصل الشركة، والموقع الإلكتروني، والحملات.",
     challenge:
@@ -105,7 +104,6 @@ const text: Record<string, ProjectText> = {
     ],
   },
   intro: {
-    title: "إنترو",
     summary:
       "إطلاق إنترو، الوجهة الجديدة لـ روشن مصر في غرب القاهرة، عبر الهوية والمطبوعات والموقع الإلكتروني وحملات الطرق.",
     challenge:
@@ -131,7 +129,6 @@ const text: Record<string, ProjectText> = {
     ],
   },
   "roshan-masr": {
-    title: "روشن مصر",
     summary:
       "بناء علامة عقارية تُعرف من النظرة الأولى، عبر الهوية، وملف الشركة، والموقع الإلكتروني، وحملات الطرق.",
     solution: [
@@ -140,13 +137,13 @@ const text: Record<string, ProjectText> = {
       "صممنا الموقع الإلكتروني بلغة العلامة البصرية.",
       "أنشأنا حملات الطرق، من لوحات أسطح المباني إلى حملة «+25 مشروعًا».",
     ],
-    imageAlt: "غلاف روشن مصر: امرأة بفستان منسدل أمام المدينة ليلًا، مع عبارة «صُممت لتُعرف قبل أن تُقرأ» وشعار روشن مصر.",
+    imageAlt: "يد على كتاب عنابي يحمل شعار روشن مصر بارزًا، في ضوء دافئ.",
     galleryAlts: [
+      "غلاف روشن مصر: امرأة بفستان منسدل أمام المدينة ليلًا، مع عبارة «صُممت لتُعرف قبل أن تُقرأ» وشعار روشن مصر.",
       "لوحة إعلانية عالية لـ روشن مصر أمام السحب، تعلن عن أكثر من 25 مشروعًا.",
       "لوحة إعلانية لـ روشن مصر فوق سطح مبنى في شمس المساء، تحمل الخط الساخن 15541.",
       "موقع روشن مصر على شاشة لابتوب فوق سيارة كلاسيكية حمراء.",
       "ملف روشن مصر التعريفي مفتوحًا على صفحتي الرؤية والرسالة.",
-      "يد تمسك كتابًا عنابيًا يحمل شعار روشن مصر بارزًا.",
     ],
   },
 };

@@ -8,7 +8,8 @@ import type { SiteContent } from "./types";
  *
  * Provenance key used in the comments below:
  *   [copy]     the site copy supplied by ORVANN (3 Oct 2026): global brand definition, every
- *              page, navigation and footer
+ *              page, navigation and footer. Superseded for the homepage, footer and inner
+ *              pages by ORVANN's own English copy of 8 Dec 2026, which they follow word for word
  *   [site]     taken or lightly edited from orvann.com (inspected 22 Sep 2026)
  *   [proposed] new copy written for this redesign — needs ORVANN sign-off
  */
@@ -16,12 +17,12 @@ export const en: SiteContent = {
   locale: "en",
   dir: "ltr",
 
-  // [translation] homepage SEO title and description, from ORVANN's copy (20 Nov 2026); also
-  // the site-wide defaults
+  // Homepage SEO title and description, from ORVANN's English copy (8 Dec 2026); also the
+  // site-wide defaults
   meta: {
     title: "ORVANN Integrated Solutions | Your Growth Partner",
     description:
-      "At ORVANN Integrated Solutions, we understand your business, analyse your challenges and uncover your growth opportunities, to offer the strategies and solutions that fit your goals.",
+      "At ORVANN Integrated Solutions, we understand your business, identify its challenges and uncover opportunities for growth, then we develop strategies and solutions built around your goals.",
     siteName: "ORVANN",
     ogLocale: "en_US",
   },
@@ -62,7 +63,7 @@ export const en: SiteContent = {
     proposedCopy: "Proposed copy",
   },
 
-  // The nine solutions, by the English names in ORVANN's copy (25 Nov 2026).
+  // The nine solutions, by their names on the solutions page of ORVANN's English copy (8 Dec 2026).
   serviceNames: {
     strategy: "Business Strategy & Development",
     projects: "Project Management & Launch",
@@ -71,7 +72,7 @@ export const en: SiteContent = {
     representation: "Business Representation & Commercial Brokerage",
     supply: "Import, Export & Supply Solutions",
     ecommerce: "E-Commerce Solutions",
-    events: "Exhibitions, Conferences & Events",
+    events: "Exhibitions, Conferences & Events Management",
     craft: "Bespoke Artistry & Heritage Craftsmanship",
   },
 
@@ -97,101 +98,102 @@ export const en: SiteContent = {
   },
 
   // ---- Homepage ----
-  // [translation] of the Arabic homepage copy supplied by ORVANN (20 Nov 2026), to the end of
-  // the footer — needs ORVANN sign-off. The hero label and the footer's name and first
-  // tagline are ORVANN's own English.
+  // ORVANN's own English copy (8 Dec 2026), word for word, to the end of the footer. The
+  // homepage has no subheadline in English: the label and the two-line headline are its
+  // first two lines.
   hero: {
     label: "Your Growth Partner",
-    headline: [[{ text: "Your partner in" }], [{ text: "growth and success.", accent: true }]],
-    subheadline: "Business strategies and integrated solutions that make the difference.",
+    headline: [[{ text: "Strategic Thinking." }], [{ text: "Integrated Solutions.", accent: true }]],
     paragraphs: [
-      "At ORVANN Integrated Solutions, we understand your business, analyse your challenges and uncover your growth opportunities, to bring you the strategies and solutions that fit your goals.",
-      "We combine consulting expertise with the capacity to execute, helping you turn opportunities into practical steps that support your business’s success.",
+      "At ORVANN Integrated Solutions, we understand your business, identify its challenges and uncover opportunities for growth, then we develop strategies and solutions built around your goals.",
+      "By combining strategic expertise with hands-on execution, we turn opportunities into practical steps that move your business forward.",
     ],
     primaryCta: { label: "Let’s Talk", href: "/contact-us/" },
     secondaryCta: { label: "Explore Our Work", href: "/our-projects/" },
-    projectsLabel: "Featured projects",
   },
 
-  // The section's heading follows ORVANN's mockups of 1 Dec 2026 (English needs sign-off).
+  // The section keeps the layout of ORVANN's mockups of 1 Dec 2026; its label, title and
+  // introduction are ORVANN's English copy. The hint is the layout's own.
   services: {
-    label: "Our Capabilities & Services",
-    title: "Integrated solutions that start from your needs.",
-    intro: "Consulting, management and execution services, shaped around your business priorities.",
+    label: "Our Integrated Solutions",
+    title: "Solutions Built Around Your Business",
+    intro: [
+      "At ORVANN, we bring together advisory expertise, management capabilities and hands-on execution to develop solutions tailored to your business and its goals.",
+      "Whether you need a specialised service or a connected set of solutions, we help you identify what matters, align strategy with execution and create real value for your business.",
+    ],
     hint: "Choose a service to see its details.",
-    imageCaption: "Illustrative image",
     items: [
       {
         title: "Business Strategy & Development",
-        tagline: "We see the full picture to uncover growth opportunities.",
-        text: "We study your business, your market and your competitors, and analyse the challenges and opportunities ahead, to help you weigh the alternatives and choose the directions and strategies that strengthen your competitiveness and support your growth.",
-        image: serviceImage("strategy", "A working meeting over plans, charts and an architectural model."),
+        tagline: "See the bigger picture. Unlock new opportunities.",
+        text: "We study your business, market and competitors to identify challenges and opportunities, evaluate your options and develop strategies that strengthen your competitive position and support growth.",
+        image: serviceImage("strategy", "A Tucano business jet on the apron, a passenger stepping down, beside the Tucano logo."),
       },
       {
-        // ORVANN asked for this one's description only, without its short line.
-        title: "Project Management",
-        text: "We start by understanding your project’s idea, goals and requirements, then develop the right solutions and coordinate the stages of their execution, following with you how the different works and disciplines connect, so every effort comes together to achieve the project’s goals.",
-        image: serviceImage("projects", "Intro’s red arch and buildings, from its launch campaign."),
+        title: "Project Management & Launch",
+        tagline: "Connecting the dots. Delivering the vision.",
+        text: "From understanding your concept, objectives and requirements to developing the right solutions, we coordinate the different stages of execution and keep every discipline aligned with your project goals.",
+        image: serviceImage("projects", "Two men reviewing plans in front of INTRO’s red arch and buildings."),
       },
       {
         title: "Marketing & Advertising Management",
-        tagline: "We don’t start with the ad, but with what the market needs.",
-        text: "We study the market, the audience and the competitors, and uncover what sets your brand apart, then develop marketing strategies and campaigns, putting content, creativity and the right channels to work to strengthen your presence and reach your target customers.",
-        image: serviceImage("marketing", "A woman choosing glasses at Al Nour Optics, from the brand’s campaign."),
+        tagline: "Marketing starts with understanding, not advertising.",
+        text: "We study your market, audience and competitors to uncover what makes your brand distinct. Then we build strategies and campaigns that connect creative content with the right channels to strengthen your presence and reach your audience.",
+        image: serviceImage("marketing", "Al Nour Optical’s website and brand on a laptop, a phone and glasses cases."),
       },
       {
-        title: "Software & Digital Solutions",
-        tagline: "Technology is a means to solve your business challenges.",
-        text: "We understand your business’s needs and the challenges your customers face, then define the right digital solutions and develop the websites, applications, systems and software that simplify operations, improve the user experience and support your business’s growth.",
-        image: serviceImage("digital", "Eagles Developments’ website on a laptop."),
+        title: "Programming & Digital Solutions",
+        tagline: "Technology that solves real business challenges.",
+        text: "We identify your operational and customer needs, then develop the right websites, applications and systems to simplify processes, enhance user experience and support business growth.",
+        image: serviceImage("digital", "Eagles Developments’ app and dashboard on a phone and a laptop."),
       },
       {
-        title: "Commercial Representation & Brokerage",
-        tagline: "We connect your business with the right opportunities and partnerships.",
-        text: "We study your products, your services and your target markets, and help you discover new business opportunities, reach potential partners and customers, and ease the relationships and negotiations that support your expansion.",
+        title: "Business Representation & Commercial Brokerage",
+        tagline: "Connecting your business to the right opportunities.",
+        text: "We explore your products, services and target markets to identify commercial opportunities, connect you with potential partners and customers, and facilitate relationships and negotiations that support expansion.",
         image: serviceImage("representation", "Tucano Aviation’s company profile, open at its cargo service."),
       },
       {
-        title: "Import, Export & Supply",
-        tagline: "We look for the right solution, not just the available product.",
-        text: "We understand your needs and the specifications of the products you require, search markets and sources of supply, and compare the alternatives to help you choose the best fit, then coordinate purchasing and supply and follow their execution against the agreed requirements.",
+        title: "Import, Export & Supply Solutions",
+        tagline: "The right solution, not just what’s available.",
+        text: "We understand your requirements, explore sourcing options and compare alternatives to help you make informed choices. We then coordinate procurement and supply in line with the agreed specifications.",
         image: serviceImage("supply", "Tucano-branded luggage tags on a blue suitcase."),
       },
       {
-        title: "E-commerce",
-        tagline: "We connect digital market opportunities with a complete buying experience.",
-        text: "We study your products, your customers’ behaviour and the market’s opportunities, then help you choose the right sales channels and develop the online shopping experience, from product display to order completion, to support the growth of your sales.",
+        title: "E-Commerce Solutions",
+        tagline: "Connecting digital opportunity with a seamless shopping experience.",
+        text: "We study your products, customer behaviour and market opportunities to identify the right sales channels and develop an online shopping experience, from product discovery to checkout, that supports sales growth.",
         image: serviceImage("ecommerce", "Eagles Developments’ Instagram on a phone."),
       },
       {
-        title: "Conferences, Exhibitions & Events",
-        tagline: "We turn every participation into an opportunity that serves your business goals.",
-        text: "We understand the goals of your participation and your target audience, then develop the right idea and experience, bringing design, fit-out, promotion and execution together in one complete experience that reflects your brand’s identity and supports its presence.",
+        title: "Exhibitions, Conferences & Events Management",
+        tagline: "Make every event count.",
+        text: "We understand your objectives and audience, then develop a concept and experience that bring design, preparation, promotion and execution together to reflect your brand and strengthen its presence.",
         image: serviceImage("events", "A conference stage with blue screens and lights."),
       },
       {
-        title: "Design & Craft Production",
-        tagline: "We turn ideas into exclusive pieces that carry your brand’s value.",
-        text: "We create and produce artworks, keepsakes and exclusive products designed especially for our clients, combining creativity, handcraft and precise detail, from developing the idea and choosing the materials to manufacturing and finishing, to deliver distinctive products that reflect the client’s identity and purpose.",
+        title: "Bespoke Artistry & Heritage Craftsmanship",
+        tagline: "Original ideas. One-of-a-kind creations.",
+        text: "We design and produce exclusive artworks, decorative pieces and custom products. From concept and material selection to craftsmanship and finishing, every detail reflects your identity and the purpose behind the piece.",
         image: serviceImage("craft", "Three oval boxes inlaid with mother-of-pearl, on stone."),
       },
     ],
     process: {
-      label: "How we work",
+      label: "Our Approach",
       steps: [
-        "We understand the need",
-        "We uncover the opportunity or challenge",
-        "We define the right solution",
-        "We help carry it out and follow it through",
+        "Understand your needs",
+        "Identify the opportunity or challenge",
+        "Define the right solution",
+        "Support execution and follow-up",
       ],
     },
   },
 
   work: {
     label: "Our Work",
-    title: "Different projects, and solutions designed for every challenge.",
+    title: "Different challenges. Tailored solutions.",
     paragraphs: [
-      "Discover how we have put our integrated expertise to work for our clients’ needs, turning their ideas and challenges into practical projects and solutions.",
+      "Discover how we bring our expertise together to meet client needs and turn ideas and challenges into practical projects and solutions.",
     ],
     viewProject: "View project",
     link: { label: "View All Work", href: "/our-projects/" },
@@ -199,42 +201,40 @@ export const en: SiteContent = {
 
   vision: {
     title: "Our Vision",
-    text: "For ORVANN to become a leading model of strategic partnership in business growth, where expertise and solutions come together in one complete vision that creates new opportunities for success, and for our impact to reach from the Arab world to global markets, as a trusted partner in every client’s growth journey.",
+    text: "To become a leading model for strategic growth partnerships, bringing expertise and integrated solutions together to unlock new opportunities for success. We aspire to extend our impact from the Arab region to global markets and become a trusted partner in every client’s growth journey.",
   },
   mission: {
     title: "Our Mission",
-    text: "To be a true partner in our clients’ business growth: understanding their challenges and uncovering their opportunities with a complete vision, delivering innovative solutions that bring our expertise and specialisms together around each client’s needs, and supporting them as they turn strategies into practical steps that create lasting value for their business.",
+    text: "To be a genuine partner in our clients’ growth by understanding their challenges, identifying opportunities from a broader perspective and developing innovative, integrated solutions tailored to their needs. We work alongside them to turn strategy into action and create lasting business value.",
   },
 
   philosophy: {
     title: "Our Philosophy",
     points: [
       {
-        title: "We see the full picture.",
-        text: "We don’t look at challenges in isolation. We understand your business and what shapes it, to uncover opportunities and solutions that may not appear when each side is seen on its own.",
+        title: "We See the Bigger Picture",
+        text: "We look beyond individual challenges to understand how your business and the factors shaping it connect, uncovering opportunities and solutions that might otherwise go unnoticed.",
       },
       {
-        title: "We put your interest first.",
-        text: "We don’t offer services just because we have them. We recommend what your business actually needs, and help you set priorities and choose the solutions that best fit your goals.",
+        title: "Your Business Comes First",
+        text: "We recommend what your business genuinely needs, not simply what we offer. We help you prioritise and choose the solutions best suited to your objectives.",
       },
       {
-        title: "We bring disciplines together.",
-        text: "We connect consulting, commercial, creative and digital expertise, so different solutions work in harmony, each completing the others in service of your business goals.",
+        title: "Expertise Works Better Together",
+        text: "We connect advisory, commercial, creative and digital expertise so that each solution complements the others and serves the same business goals.",
       },
       {
-        title: "We stay partners in execution.",
-        text: "Our role doesn’t end with ideas and recommendations. We work beside you to put the agreed solutions in place, follow their progress and develop them as the business needs.",
+        title: "Partners Beyond the Plan",
+        text: "Our role goes beyond ideas and recommendations. We work alongside you to implement the agreed solutions, monitor progress and refine them as your needs evolve.",
       },
     ],
   },
 
   closing: {
-    title: "Let’s start with what’s next.",
-    text: "Whether you are planning a new project or looking to grow your business, share your ambitions and challenges with us, and together we’ll uncover the opportunities and choose the right next step for your growth.",
+    title: "Let’s Build What’s Next",
+    text: "Whether you are planning a new project or developing an existing business, share your ambitions and challenges with us. Together, we can explore opportunities and identify the right next step for your growth.",
     primary: { label: "Let’s Talk About Your Business", href: "/contact-us/#project-form" },
   },
-
-  direction: { perspective: "Perspective", people: "People", detail: "Detail", connected: "Connected work" },
 
   footer: {
     name: "ORVANN Integrated Solutions",
@@ -242,13 +242,13 @@ export const en: SiteContent = {
     explore: {
       title: "Explore ORVANN",
       links: [
-        { label: "About ORVANN", href: "/about-us/" },
-        { label: "Our Integrated Solutions", href: "/services/" },
+        { label: "About Us", href: "/about-us/" },
+        { label: "Integrated Solutions", href: "/services/" },
         { label: "Our Work", href: "/our-projects/" },
         { label: "Contact Us", href: "/contact-us/" },
       ],
     },
-    contact: { title: "Contact Us", address: "Egypt & UAE" },
+    contact: { title: "Get in Touch", address: "Egypt & UAE" },
     follow: "Follow ORVANN",
     social: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp" },
     rights: "All rights reserved.",

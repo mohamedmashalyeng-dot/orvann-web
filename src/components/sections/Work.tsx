@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { localePath, type Locale, type Project, type SiteContent } from "@/content";
 import { cn } from "@/lib/cn";
 import { ArrowIcon } from "@/components/ui/Icons";
@@ -59,11 +58,7 @@ export function Work({ locale, work, projects }: Props) {
               <li key={project.slug} className={cn(styles.item, layout.className)}>
                 <article className={styles.article} aria-labelledby={`work-${project.slug}`}>
                   <div className={styles.mediaWrap}>
-                    <MediaFrame
-                      className={styles.media}
-                      innerClassName={styles.mediaInner}
-                      style={{ "--ratio": `${project.image.width} / ${project.image.height}` } as CSSProperties}
-                    >
+                    <MediaFrame className={styles.media} innerClassName={styles.mediaInner}>
                       <Image
                         src={project.image.src}
                         alt={project.image.alt}

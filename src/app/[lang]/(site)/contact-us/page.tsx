@@ -1,13 +1,13 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { contentFor, type LangParams } from "@/content/server";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Reveal } from "@/components/motion/Reveal";
-import { DirectionPhoto } from "@/components/visuals/DirectionPhoto";
-import { PageIntro } from "@/components/page/PageIntro";
-import { SectionHead } from "@/components/page/SectionHead";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { MailIcon } from "@/components/ui/Icons";
+import { PageTitle } from "@/components/page/PageIntro";
 import { ProjectForm } from "@/components/page/ProjectForm";
 import styles from "./page.module.css";
 
@@ -17,59 +17,79 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 /**
- * The contact form (#project-form, a free discovery session) and the direct channels
- * (#direct-contact) are both here.
+ * Laid out as ORVANN's website update report asks (Dec 2026): the introduction and the
+ * direct channels (#direct-contact) on one side, the form (#project-form, a free discovery
+ * session) on a card on the other. On phones: introduction, form, then the direct channels.
  * The form posts to a small PHP handler on the host that records the lead in the CRM and
  * emails ORVANN.
  */
 export default async function ContactPage({ params }: LangParams) {
   const content = await contentFor(params);
   const page = content.pages.contact;
-  const { direct } = page;
+  const { intro, direct } = page;
 
   const channels = [
-    { label: direct.email, value: site.email, href: `mailto:${site.email}` },
-    { label: direct.phone, value: site.phone.display, href: site.phone.href },
-  ];
+    { id: "whatsapp", label: direct.phone, value: site.whatsapp.display, href: site.whatsapp.href, external: true },
+    { id: "email", label: direct.email, value: site.email, href: `mailto:${site.email}`, external: false },
+  ] as const;
 
   return (
-    <>
-      <PageIntro intro={page.intro} visual={<DirectionPhoto photo="people" priority className={styles.introPhoto} />}>
-        <ButtonLink href="#project-form" icon="arrow">
-          {page.form.submit}
-        </ButtonLink>
-      </PageIntro>
-
-      <section id="project-form" className={cn("section", styles.formSection)} aria-labelledby="form-title">
-        <div className="container">
-          <SectionHead id="form-title" title={page.form.title} />
-          <Reveal>
-            <div data-reveal="">
-              <ProjectForm locale={content.locale} copy={page.form} />
-            </div>
-          </Reveal>
+    <section className={cn("tone-base", styles.contact)} aria-labelledby="page-title">
+      <div className={cn("container", styles.layout)}>
+        <div className={styles.intro}>
+          <SectionLabel data-enter="meta" style={{ "--i": 0 } as CSSProperties}>
+            {intro.label}
+          </SectionLabel>
+          <PageTitle title={intro.title} className={styles.title} />
+          <div className={styles.text}>
+            {intro.lede && (
+              <p className="type-lede" data-enter="lede">
+                {intro.lede}
+              </p>
+            )}
+            {intro.body?.map((paragraph) => (
+              <p key={paragraph} data-enter="lede">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
-      </section>
 
-      <section id="direct-contact" className={cn("tone-alt section", styles.formSection)} aria-labelledby="direct-title">
-        <div className="container">
-          <SectionHead id="direct-title" title={direct.title} />
-          <Reveal>
-            <dl className={styles.channels}>
-              {channels.map((channel) => (
-                <div key={channel.label} className={styles.channel} data-reveal="">
-                  <dt className={cn("type-label", styles.channelLabel)}>{channel.label}</dt>
-                  <dd className={styles.channelValue}>
-                    <a href={channel.href} className={styles.channelLink} dir="ltr">
+        <section id="project-form" className={styles.card} aria-labelledby="form-title">
+          <h2 id="form-title" className={cn("type-h2", styles.cardTitle)}>
+            {page.form.title}
+          </h2>
+          <ProjectForm locale={content.locale} copy={page.form} />
+        </section>
+
+        <section id="direct-contact" className={styles.direct} aria-labelledby="direct-title">
+          <h2 id="direct-title" className={cn("type-h3", styles.directTitle)}>
+            {direct.title}
+          </h2>
+          <ul className={styles.channels}>
+            {channels.map((channel) => (
+              <li key={channel.id}>
+                <a
+                  href={channel.href}
+                  className={styles.channel}
+                  {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <span className={styles.channelIcon} aria-hidden="true">
+                    {channel.id === "whatsapp" ? <SocialIcon id="whatsapp" /> : <MailIcon />}
+                  </span>
+                  <span className={styles.channelText}>
+                    <span className={styles.channelLabel}>{channel.label}</span>
+                    <span className={styles.channelValue} dir="ltr">
                       {channel.value}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-    </>
+                    </span>
+                  </span>
+                  {channel.external && <span className="visually-hidden">{content.a11y.newTab}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
   );
 }

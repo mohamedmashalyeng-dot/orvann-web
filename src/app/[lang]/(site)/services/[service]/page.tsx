@@ -172,8 +172,17 @@ function CaseStory({
         )}
       </Reveal>
 
-      {(images.length > 0 || story.tags) && (
+      {(images.length > 0 || story.tags || story.highlights) && (
         <Reveal className={styles.gallery}>
+          {story.highlights && (
+            <ul className={styles.caseHighlights} data-reveal="">
+              {story.highlights.map((highlight) => (
+                <li key={highlight} className={styles.caseHighlight}>
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
           {story.galleryLabel && images.length > 0 && (
             <p className={cn("type-label", styles.caseLabel)} data-reveal="">
               {story.galleryLabel}

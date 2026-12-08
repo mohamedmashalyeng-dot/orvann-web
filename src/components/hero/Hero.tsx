@@ -1,10 +1,10 @@
 import { Fragment, type CSSProperties } from "react";
-import type { ImageAsset, Link, SiteContent } from "@/content";
+import type { Link, SiteContent } from "@/content";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StarButton } from "@/components/ui/StarButton";
 import { BlurText, wordCount } from "@/components/motion/BlurText";
-import { ProjectFan } from "@/components/visuals/ProjectFan";
+import { DirectionPhoto } from "@/components/visuals/DirectionPhoto";
 import { HeroRays } from "./HeroRays";
 import { HeroStage } from "./HeroStage";
 import { HeroFlight } from "./HeroFlight";
@@ -20,8 +20,6 @@ type Props = {
   primary: Link;
   /** Explore Our Work; left out while Our Work is hidden. */
   secondary?: Link;
-  /** Covers of ORVANN's three most important projects, shown beside the headline. */
-  projects: ImageAsset[];
 };
 
 /**
@@ -29,7 +27,7 @@ type Props = {
  * after another (Blur Text), then the rest follows. Behind it, Light Rays; around the
  * primary call to action, Star Border. Pointer depth and scroll live in HeroStage.
  */
-export function Hero({ hero, announcement, primary, secondary, projects }: Props) {
+export function Hero({ hero, announcement, primary, secondary }: Props) {
   // Each line's words continue the stagger from the line before.
   const starts = hero.headline.map((_, index) =>
     hero.headline.slice(0, index).reduce((total, line) => total + wordCount(line), 0),
@@ -55,9 +53,11 @@ export function Hero({ hero, announcement, primary, secondary, projects }: Props
             ))}
           </h1>
 
-          <p className={cn("type-h3", styles.subheadline)} data-enter="lede">
-            {hero.subheadline}
-          </p>
+          {hero.subheadline && (
+            <p className={cn("type-h3", styles.subheadline)} data-enter="lede">
+              {hero.subheadline}
+            </p>
+          )}
 
           <div className={styles.lede} data-enter="lede">
             {hero.paragraphs.map((paragraph) => (
@@ -81,8 +81,9 @@ export function Hero({ hero, announcement, primary, secondary, projects }: Props
           </div>
         </div>
 
-        <div className={styles.projects} data-hero-graphic="">
-          <ProjectFan images={projects} label={hero.projectsLabel} />
+        {/* The spiral staircase from ORVANN's website update report (Dec 2026). */}
+        <div className={styles.visual} data-hero-graphic="">
+          <DirectionPhoto photo="spiral" priority className={styles.photo} sizes="(min-width: 64em) 46vw, 92vw" />
         </div>
       </div>
     </HeroStage>

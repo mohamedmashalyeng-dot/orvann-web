@@ -118,7 +118,7 @@ test("every page links to its other-language version and lists hreflang alternat
 test("every page has exactly one h1; the homepages carry the approved headline", () => {
   eachPage((html) => assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "expected one h1"));
   const headline = (path) => text(pages.get(path).html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]);
-  assert.equal(headline("/"), "Your partner in growth and success.");
+  assert.equal(headline("/"), "Strategic Thinking. Integrated Solutions.");
   if (arabic) assert.equal(headline("/ar/"), "شريكك في النمو والنجاح");
 });
 
@@ -167,8 +167,8 @@ test("contact channels are real, working link formats", () => {
   for (const path of inBuiltLocales(["/", "/contact-us/", "/ar/", "/ar/contact-us/"])) {
     const { html } = pages.get(path);
     assert.ok(/href="mailto:info@orvann\.com"/.test(html), `${path}: email link missing`);
-    assert.ok(/href="tel:\+201080784465"/.test(html), `${path}: phone link missing`);
-    assert.ok(/href="https:\/\/wa\.me\/201080784465"/.test(html), `${path}: WhatsApp link missing`);
+    assert.ok(/href="tel:\+201097772331"/.test(html), `${path}: phone link missing`);
+    assert.ok(/href="https:\/\/wa\.me\/201097772331"/.test(html), `${path}: WhatsApp link missing`);
   }
 });
 
@@ -269,7 +269,7 @@ test("structured data is valid JSON with verified facts only", () => {
     assert.equal(data["@type"], "Organization");
     assert.equal(data.name, "ORVANN");
     assert.equal(data.email, "info@orvann.com");
-    assert.equal(data.telephone, "+201080784465");
+    assert.equal(data.telephone, "+201097772331");
     assert.equal(data.address.addressLocality, "Giza");
     assert.equal(data.address.addressCountry, "EG");
     assert.deepEqual(data.sameAs, [

@@ -181,6 +181,22 @@
   gap: var(--space-5);
 }
 
+/* A story's highlights, above its pictures: short lines in a row, each under an accent rule. */
+.caseHighlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4) var(--grid-gap);
+  margin-block-end: var(--space-3);
+}
+
+.caseHighlight {
+  padding-block-start: var(--space-3);
+  border-block-start: 3px solid var(--accent-text);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
 .images {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

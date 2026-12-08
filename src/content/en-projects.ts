@@ -50,13 +50,20 @@ export const enProjects: Project[] = [
       "One brand presence across the website, social media and LinkedIn, in place for the Egypt launch and the Dubai expansion.",
       "An industry presence built through the first Egypt Aviation Expo and the preparation for EDEX 2025.",
     ],
+    // Cover from ORVANN's website update report (Dec 2026); the earlier cover opens the gallery.
     image: {
-      src: "/work/tucano-2.webp",
-      alt: "Tucano Aviation cover: a private jet on the runway with a crew member at its door, and “From digital foundations to industry presence”.",
-      width: 1600,
-      height: 583,
+      src: "/work/tucano-2-jet.webp",
+      alt: "A Tucano business jet on the apron, a passenger stepping down, beside the Tucano logo and “To fly, to serve, to enjoy”.",
+      width: 1728,
+      height: 720,
     },
     gallery: [
+      {
+        src: "/work/tucano-2.webp",
+        alt: "Tucano Aviation cover: a private jet on the runway with a crew member at its door, and “From digital foundations to industry presence”.",
+        width: 1600,
+        height: 583,
+      },
       {
         src: "/work/tucano-2-company-profile.webp",
         alt: "Tucano company profiles open at its values and cargo service pages, beside blue covers with private jets.",
@@ -196,13 +203,20 @@ export const enProjects: Project[] = [
       "Designed the website in the brand’s visual language.",
       "Created the outdoor campaigns, from rooftop billboards to the “+25 projects” campaign.",
     ],
+    // Cover from ORVANN's website update report (Dec 2026); the earlier cover opens the gallery.
     image: {
-      src: "/work/roshan-masr.webp",
-      alt: "Roshan Masr cover: a woman in a flowing gown against the city at night, with “Built to be recognized before it’s read” and the Roshan Masr logo.",
-      width: 1600,
-      height: 583,
+      src: "/work/roshan-masr-cover.webp",
+      alt: "A hand resting on a burgundy book embossed with the Roshan Masr logo, in warm light.",
+      width: 1166,
+      height: 486,
     },
     gallery: [
+      {
+        src: "/work/roshan-masr.webp",
+        alt: "Roshan Masr cover: a woman in a flowing gown against the city at night, with “Built to be recognized before it’s read” and the Roshan Masr logo.",
+        width: 1600,
+        height: 583,
+      },
       {
         src: "/work/roshan-masr-billboard.webp",
         alt: "A tall Roshan Masr billboard against the clouds, announcing more than 25 projects.",
@@ -227,18 +241,12 @@ export const enProjects: Project[] = [
         width: 330,
         height: 180,
       },
-      {
-        src: "/work/roshan-masr-book.webp",
-        alt: "A hand holding a burgundy book embossed with the Roshan Masr logo.",
-        width: 330,
-        height: 180,
-      },
     ],
     featured: true,
   },
   {
     slug: "al-nour-optics",
-    title: "Al Nour Optics",
+    title: "Al Nour Optical",
     categories: ["marketing", "digital", "ecommerce"],
     summary:
       "Building a more consistent brand and digital presence across identity, website, SEO, content and social media.",
@@ -256,12 +264,21 @@ export const enProjects: Project[] = [
       "A marked increase in digital engagement.",
       "A solid, modern, professional image in customers’ minds.",
     ],
+    // Cover from ORVANN's website update report (Dec 2026); the earlier cover is the gallery.
     image: {
-      src: "/work/al-nour-optics.jpg",
-      alt: "Al Nour Optics campaign visual: a customer trying on glasses beside an Al Nour Optical shopping bag in the store.",
-      width: 1344,
-      height: 616,
+      src: "/work/al-nour-optics-cover.webp",
+      alt: "Al Nour Optical campaign: a woman in black seated on giant sunglasses beside the Al Nour Optical logo, on orange.",
+      width: 1166,
+      height: 486,
     },
+    gallery: [
+      {
+        src: "/work/al-nour-optics.jpg",
+        alt: "Al Nour Optics campaign visual: a customer trying on glasses beside an Al Nour Optical shopping bag in the store.",
+        width: 1344,
+        height: 616,
+      },
+    ],
   },
   {
     slug: "plaza-garden-real-estate-development",
@@ -280,12 +297,21 @@ export const enProjects: Project[] = [
       "A website that reflects professionalism and highlights key projects.",
       "A solid foundation for digital expansion and marketing.",
     ],
+    // Cover from ORVANN's website update report (Dec 2026); the earlier cover is the gallery.
     image: {
-      src: "/work/plaza-garden-real-estate-development.jpg",
-      alt: "Plaza Gardens cover: a residential compound at dusk with the Plaza Gardens logo.",
-      width: 1344,
-      height: 616,
+      src: "/work/plaza-garden-cover.webp",
+      alt: "A guest in a Plaza Gardens robe reading the Plaza Gardens newspaper against the sky.",
+      width: 1120,
+      height: 420,
     },
+    gallery: [
+      {
+        src: "/work/plaza-garden-real-estate-development.jpg",
+        alt: "Plaza Gardens cover: a residential compound at dusk with the Plaza Gardens logo.",
+        width: 1344,
+        height: 616,
+      },
+    ],
     featured: true,
   },
 ];

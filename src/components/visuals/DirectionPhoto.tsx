@@ -10,12 +10,11 @@ import styles from "./DirectionPhoto.module.css";
  * sharp, and a fine grain gives them a photographic finish.
  */
 export const directionPhotos = {
-  arch: { src: "/images/direction/arch.webp", width: 350, height: 358 },
-  people: { src: "/images/direction/people.webp", width: 348, height: 300 },
-  perspective: { src: "/images/direction/perspective.webp", width: 624, height: 245 },
-  detail: { src: "/images/direction/detail.webp", width: 427, height: 191 },
-  connected: { src: "/images/direction/connected.webp", width: 545, height: 192 },
   curve: { src: "/images/direction/curve.webp", width: 472, height: 252 },
+  // From ORVANN's website update report (Dec 2026): the homepage hero's spiral staircase, and
+  // Egypt and the UAE in one skyline for the About intro.
+  spiral: { src: "/images/hero/spiral.webp", width: 1152, height: 480 },
+  egyptUae: { src: "/images/about/egypt-uae.webp", width: 1152, height: 480 },
 } as const;
 
 export type DirectionPhotoId = keyof typeof directionPhotos;
