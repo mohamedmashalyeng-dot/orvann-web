@@ -22,7 +22,9 @@
   gap: var(--space-6);
 }
 
-/* The spiral staircase (ORVANN's website update report, Dec 2026). */
+/* The spiral staircase (ORVANN's website update report, Dec 2026). Its file is a wide
+   strip (1152 × 480); the frame is taller and keeps the spiral and the man, which fill the
+   left of the picture (the crop is the same in both languages). */
 .visual {
   order: -1;
   align-self: flex-end;
@@ -32,7 +34,11 @@
 }
 
 .photo {
-  aspect-ratio: 1152 / 480;
+  aspect-ratio: 16 / 9;
+}
+
+.photo img {
+  object-position: 0% 50%;
 }
 
 /* Each headline line is its own block (the desktop layout steps the second one in). Its
@@ -74,26 +80,32 @@
 }
 
 @media (min-width: 64em) {
-  /* Beside the text, clear of it: the text keeps the left of the screen, at its foot, and the
-     picture the right, centred in the height between the header and the foot. Both share
-     the one grid cell. */
+  /* Beside the text and clear of it in both languages: the text keeps columns 1–7, at the
+     foot of the screen (the free space is the first row); the picture takes columns 8–12,
+     centred on the text. */
   .inner {
     display: grid;
-    grid-template-areas: "stack";
-    align-items: end;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    column-gap: var(--grid-gap);
   }
 
-  .composition,
-  .visual {
-    grid-area: stack;
+  .composition {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .visual {
+    grid-column: 8 / -1;
+    grid-row: 2;
     align-self: center;
-    justify-self: end;
-    width: min(42vw, 44rem);
+    width: auto;
     margin: 0;
     padding: 0;
+  }
+
+  .photo {
+    aspect-ratio: 3 / 2;
   }
 
   /* Editorial composition: the second headline line steps in on a 12-column subgrid. */

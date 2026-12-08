@@ -165,7 +165,7 @@ export function SiteHeader({ locale, header, actions, nav, languageSwitch, a11y 
       <header data-site-header="" className={cn("tone-base", styles.header, (scrolled || panelShown) && styles.solid)}>
         <div className={cn("container", styles.bar)}>
           <Link href={home} className={styles.brand} aria-label={a11y.home} data-enter="header" style={stagger(0)}>
-            <Logo className={styles.logo} />
+            <Logo variant="mark" className={styles.logo} />
           </Link>
 
           <nav className={styles.nav} aria-label={a11y.primaryNav}>

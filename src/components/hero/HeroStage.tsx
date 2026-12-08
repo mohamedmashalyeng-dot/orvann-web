@@ -3,18 +3,17 @@
 import { useRef, type ComponentPropsWithoutRef } from "react";
 import { useMotion, type MotionSetup } from "@/motion/useMotion";
 
-/** Pointer depth (fine pointers only) and the scroll transition; off for reduced motion. */
-const setupHero: MotionSetup<HTMLElement> = ({ gsap, conditions, attachPointerDepth, createHeroExit }, stage) => {
+/** The scroll transition; off for reduced motion. The picture no longer tilts with the
+ *  pointer: that suited the old project covers, not a photograph. */
+const setupHero: MotionSetup<HTMLElement> = ({ gsap, conditions, createHeroExit }, stage) => {
   const graphicWrap = stage.querySelector<HTMLElement>("[data-hero-graphic]");
   if (!graphicWrap) return;
 
   const mm = gsap.matchMedia();
-  mm.add({ motion: conditions.motion, fine: conditions.finePointer }, (context) => {
-    const { motion, fine } = context.conditions as { motion: boolean; fine: boolean };
+  mm.add({ motion: conditions.motion }, (context) => {
+    const { motion } = context.conditions as { motion: boolean };
     if (!motion) return;
     createHeroExit(stage, graphicWrap);
-    const detach = fine ? attachPointerDepth(stage, graphicWrap) : undefined;
-    return () => detach?.();
   });
   return () => mm.revert();
 };

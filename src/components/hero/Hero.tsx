@@ -83,7 +83,7 @@ export function Hero({ hero, announcement, primary, secondary }: Props) {
 
         {/* The spiral staircase from ORVANN's website update report (Dec 2026). */}
         <div className={styles.visual} data-hero-graphic="">
-          <DirectionPhoto photo="spiral" priority className={styles.photo} sizes="(min-width: 64em) 46vw, 92vw" />
+          <DirectionPhoto photo="spiral" priority className={styles.photo} sizes="(min-width: 64em) 40vw, 92vw" />
         </div>
       </div>
     </HeroStage>
