@@ -244,6 +244,11 @@ motion reads a `--dir` multiplier, and drawings keep left-to-right coordinates. 
 tokens (`:root[lang="ar"]` in `tokens.css`) set Thmanyah Sans for every role, no letter-spacing (it
 breaks joined letters) and taller lines.
 
+The English homepage, footer, About, Integrated Solutions (and the nine solution pages),
+Contact and privacy policy are ORVANN's own English copy of 8 Dec 2026, word for word; the
+Arabic pages are ORVANN's Arabic copy. Each language's text is its own, not a translation
+of the other.
+
 Copy provenance is marked inline in the content files: `[brief]`, `[site]` (orvann.com or
 orvann.com/ar), `[proposed]` (needs sign-off) or `[translation]` (Arabic translated from the
 English — needs a native copywriter's review). The Arabic project files take only words;

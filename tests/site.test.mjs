@@ -118,7 +118,7 @@ test("every page links to its other-language version and lists hreflang alternat
 test("every page has exactly one h1; the homepages carry the approved headline", () => {
   eachPage((html) => assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "expected one h1"));
   const headline = (path) => text(pages.get(path).html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]);
-  assert.equal(headline("/"), "Your partner in growth and success.");
+  assert.equal(headline("/"), "Strategic Thinking. Integrated Solutions.");
   if (arabic) assert.equal(headline("/ar/"), "شريكك في النمو والنجاح");
 });
 

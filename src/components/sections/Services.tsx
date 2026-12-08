@@ -40,9 +40,11 @@ export function Services({ services, locale, exploreLabel, discussLabel }: Props
           <h2 id="services-title" className={cn("type-h2", styles.title)} data-reveal="">
             {withDot(services.title)}
           </h2>
-          <p className={styles.intro} data-reveal="">
-            {services.intro}
-          </p>
+          <div className={styles.intro} data-reveal="">
+            {services.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <p className={styles.hint} data-reveal="">
             {services.hint}
           </p>

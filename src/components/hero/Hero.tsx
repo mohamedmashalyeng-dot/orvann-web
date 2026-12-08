@@ -55,9 +55,11 @@ export function Hero({ hero, announcement, primary, secondary, projects }: Props
             ))}
           </h1>
 
-          <p className={cn("type-h3", styles.subheadline)} data-enter="lede">
-            {hero.subheadline}
-          </p>
+          {hero.subheadline && (
+            <p className={cn("type-h3", styles.subheadline)} data-enter="lede">
+              {hero.subheadline}
+            </p>
+          )}
 
           <div className={styles.lede} data-enter="lede">
             {hero.paragraphs.map((paragraph) => (

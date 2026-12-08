@@ -132,6 +132,11 @@
     margin-block-start: var(--space-4);
   }
 
+  /* With no subheadline (English), the lede keeps the subheadline's distance from the headline. */
+  .title + .lede {
+    margin-block-start: var(--space-5);
+  }
+
   .actions {
     grid-column: 1 / span 7;
     grid-row: 6;

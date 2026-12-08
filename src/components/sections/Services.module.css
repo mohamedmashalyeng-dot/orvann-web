@@ -1,7 +1,7 @@
-/* ---------- Head: label between rules, a short title, one line under it ----------
+/* ---------- Head: label between rules, a short title, a few lines under it ----------
    Centred over the grid of boxes below desktop; on desktop it starts the row, with the
-   label's rule running on to the far side. The line under the title is the introduction on
-   desktop and the hint ("Choose a service…") below it. */
+   label's rule running on to the far side. Under the title: the introduction's paragraphs on
+   desktop, the hint ("Choose a service…") below it. */
 
 .head {
   display: grid;
@@ -69,7 +69,8 @@
   }
 
   .intro {
-    display: block;
+    display: grid;
+    gap: var(--space-3);
   }
 
   .hint {

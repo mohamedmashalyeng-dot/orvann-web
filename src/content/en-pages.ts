@@ -3,642 +3,640 @@ import { craftImage } from "./craft-images";
 
 /**
  * Inner pages. About, Integrated Solutions (and each solution's page), Contact and the
- * privacy policy are [translation]s of ORVANN's Arabic copy of 25 Nov 2026 ("Website ORVANN
- * Content"), awaiting sign-off. Elsewhere, [copy] = the site copy supplied by ORVANN
+ * privacy policy are ORVANN's own English copy of 8 Dec 2026, word for word. Elsewhere, [copy] = the site copy supplied by ORVANN
  * (3 Oct 2026); [site] = restated from the matching orvann.com page (inspected 22–23 Sep
  * 2026), grammar lightly tidied; [proposed] = new wording that needs sign-off.
  */
 export const enPages: SiteContent["pages"] = {
-  // [translation] of ORVANN's Arabic copy (25 Nov 2026), from here to the privacy policy —
-  // needs ORVANN sign-off.
+  // ORVANN's own English copy (8 Dec 2026), word for word, from here to the privacy policy.
   about: {
     meta: {
       title: "About ORVANN | Business Strategy & Development",
       description:
-        "ORVANN is a business strategy and development company offering integrated solutions that combine consulting expertise with commercial, creative and digital capabilities.",
+        "ORVANN is a business strategy and development company offering integrated solutions that combine advisory, commercial, creative and digital expertise.",
     },
     intro: {
       label: "About ORVANN",
-      title: "We see your business from a wider perspective.",
-      lede: "Every business holds opportunities for growth, but finding them and making the most of them takes more than expertise in a single field.",
+      title: "A Broader Perspective on Your Business",
+      lede: "Every business has room to grow. Recognising and realising that potential takes more than expertise in a single field.",
       body: [
-        "ORVANN is a company specialised in business strategy and development. We offer integrated solutions that combine consulting expertise with commercial, creative and digital capabilities, helping companies meet their challenges and seize their opportunities.",
-        "We believe your success does not rest on separate solutions, but on how well they work together and with your goals. That is why we offer a partnership that pairs strategic thinking with practical solutions, and keeps pace with your business at every stage.",
+        "ORVANN is a business strategy and development company offering integrated solutions that combine advisory, commercial, creative and digital expertise to help businesses overcome challenges and make the most of new opportunities.",
+        "We believe business success comes not from isolated solutions, but from how those solutions work together towards your goals. That is why we offer a partnership that connects strategic thinking with practical execution and evolves with your business.",
       ],
     },
     approach: {
-      title: "We start where you are, and look ahead to where you want to be.",
+      title: "We Start Where You Are. We Focus on Where You Want to Go.",
       paragraphs: [
-        "We don’t assume that what suits another company is necessarily right for you.",
-        "We start by listening to you, studying your business and your market, and understanding what sets your business apart and what holds it back. Then we connect challenges with opportunities to set priorities with you and choose the solutions worth investing in.",
-        "You may need to develop one specific area, or a set of connected solutions. Either way, we start from what you actually need, not from a list of services we want to sell.",
+        "What works for another business is not necessarily right for yours.",
+        "We begin by listening, exploring your market and understanding what sets your business apart and what holds it back. We connect challenges with opportunities to help you define priorities and identify the solutions worth investing in.",
+        "Whether you need to develop one area or bring several solutions together, our starting point is your actual need, not a list of services we want to sell.",
       ],
     },
     value: {
-      title: "Worth more than the sum of the services.",
+      title: "More Than the Sum of Our Services",
       paragraphs: [
-        "The challenge you face may look like a marketing one, while its solution lies in the customer experience, in technology, or in commercial opportunities not yet taken up.",
+        "What appears to be a marketing challenge may have its roots in customer experience, technology or untapped commercial opportunities.",
       ],
-      highlight: "This is where ORVANN adds value.",
+      highlight: "That is where ORVANN makes a difference.",
       after: [
-        "We look at how the different parts of your business relate, and bring together the right disciplines to deliver solutions that complement one another, instead of treating each challenge in isolation.",
-        "And our role doesn’t end with a recommendation: we help you put the agreed solutions into practice and follow their progress, giving you a partnership that combines a clear vision with the ability to act.",
+        "We look at how the different parts of your business connect and bring the right disciplines together to develop complementary solutions, rather than treating each challenge in isolation.",
+        "We go beyond recommendations, supporting implementation and following progress to provide a partnership that combines strategic clarity with the ability to act.",
       ],
-      cta: { label: "Discover our integrated solutions", href: "/services/" },
+      cta: { label: "Explore Our Integrated Solutions", href: "/services/" },
     },
     expertise: {
-      title: "Different expertise, one goal: your growth.",
+      title: "Diverse Expertise. One Shared Goal: Your Growth.",
       paragraphs: [
-        "Behind every solution we offer is specialised expertise in business development, project management, marketing, technology, and commercial and creative services.",
-        "What sets our way of working apart is not only the range of this expertise, but our ability to bring it together to serve your needs, giving you an integrated perspective when making decisions and delivering projects.",
-        "As your business evolves, so does the support we give you, so that in ORVANN you find a partner who understands what you have achieved and helps you prepare for what comes next.",
+        "Behind every solution is specialised expertise in business development, project management, marketing, technology, commercial services and creative production.",
+        "What sets our approach apart is not simply the range of our expertise, but our ability to bring it together around your needs, giving you a complete perspective when making decisions and executing projects.",
+        "As your business evolves, so does our support. ORVANN is a partner that understands what you have achieved and helps you prepare for what comes next.",
       ],
     },
     vision: {
       title: "Our Vision",
-      text: "For ORVANN to become a leading model of strategic partnership in business growth, where expertise and solutions come together in a comprehensive vision that opens new horizons for success, and for our impact to reach from the Arab world to global markets, as a trusted partner in our clients’ growth journey.",
+      text: "To become a leading model for strategic growth partnerships, uniting expertise and solutions within a shared vision that opens new possibilities for success. We aim to extend our impact from the Arab region to global markets and become a trusted partner in our clients’ growth journeys.",
     },
     mission: {
       title: "Our Mission",
-      text: "To help you make better decisions and pursue your business opportunities with confidence, by understanding your needs, developing innovative, integrated solutions that fit your goals, and supporting you in turning them into practical steps that drive your success today and keep pace with your ambitions tomorrow.",
+      text: "To help you make better decisions and pursue business opportunities with confidence. We understand your needs, develop innovative and integrated solutions around your goals, and help turn them into practical action that supports your success today and your ambitions tomorrow.",
     },
     commitments: {
       title: "Our Commitment to You",
       items: [
         {
-          title: "Your interest guides our advice.",
-          text: "We recommend what adds real value to your business, even when the best solution is simpler than the options on offer.",
+          title: "Your Interests Guide Our Advice",
+          text: "We recommend what creates genuine business value, even when the right solution is simpler than the alternatives.",
         },
         {
-          title: "Clarity from the start.",
-          text: "We agree with you on the scope of our work together, the responsibilities and the expected deliverables, so you know what we will deliver and how we will work together.",
+          title: "Clarity from Day One",
+          text: "We define the scope, responsibilities and expected deliverables together, so you know exactly what we will deliver and how we will work.",
         },
         {
-          title: "Quality in every detail.",
-          text: "We care about how well our solutions fit and how well they are delivered, because small details can make a big difference to the end result.",
+          title: "Quality in Every Detail",
+          text: "We focus on the suitability of each solution and the quality of its execution, because the smallest details can make a meaningful difference to the outcome.",
         },
         {
-          title: "A partnership that grows with you.",
-          text: "We stay close to your needs, listen to your feedback and adapt to change, so the value of our work together lasts as your business grows.",
+          title: "A Partnership That Evolves with You",
+          text: "We stay close to your needs, listen to your feedback and adapt to change so that our partnership continues to create value as your business grows.",
         },
       ],
     },
     closing: {
-      title: "Every stage of your business brings a new opportunity.",
-      text: "Whether you are starting a project, developing an existing business or exploring a new market, at ORVANN you will find someone who looks at your ambitions with a comprehensive vision and helps you choose the best path to achieve them.",
-      emphasis: "Let’s talk about your business, and discover together what we can build in its next stage.",
-      primary: { label: "Let’s talk about your business", href: "/contact-us/#project-form" },
+      title: "Every Stage Brings New Opportunities",
+      text: "Whether you are starting a business, developing an existing one or exploring a new market, ORVANN helps you see the bigger picture and find the right path towards your ambitions.",
+      emphasis: "Let’s talk about your business and explore what we can build together in its next chapter.",
+      primary: { label: "Let’s Talk About Your Business", href: "/contact-us/#project-form" },
     },
   },
 
   services: {
     meta: {
-      title: "ORVANN Integrated Solutions | Different Expertise, Working Together",
+      title: "ORVANN Integrated Solutions | Different Expertise, One Connected Approach",
       description:
-        "Nine integrated solutions from ORVANN: business strategy, project management, marketing, digital solutions, commercial brokerage, supply, e-commerce, events and bespoke craftsmanship.",
+        "Nine integrated solutions from ORVANN: business strategy, project management, marketing, software and digital solutions, commercial brokerage, supply, e-commerce, events and bespoke craftsmanship.",
     },
     intro: {
       label: "Integrated Solutions",
-      title: "Different expertise, working together for your business.",
-      lede: "Every business has its own challenges and opportunities, and every stage its own requirements. At ORVANN, we look at your goals with a comprehensive vision to help you discover what your business needs and choose the solutions that fit it best.",
+      title: "Different Expertise. One Connected Approach.",
+      lede: "Every business has its own challenges and opportunities, and every stage brings different requirements. At ORVANN, we look at your objectives as a whole to help you identify what your business needs and choose the right solutions.",
       body: [
-        "Whether you need one specialised service or a set of connected solutions, we bring together the right expertise and work with you to turn it into practical steps that support your growth.",
+        "Whether you need a specialised service or several connected solutions, we bring together the right expertise and work with you to turn it into action that supports your growth.",
       ],
     },
-    explore: { label: "Explore our solutions", href: "#solutions" },
-    discuss: { label: "Discuss your need", href: "/contact-us/#project-form" },
+    explore: { label: "Explore Our Solutions", href: "#solutions" },
+    discuss: { label: "Discuss Your Needs", href: "/contact-us/#project-form" },
     together: {
-      title: "When solutions work together, opportunities grow.",
+      title: "Connected Solutions. Greater Possibilities.",
       paragraphs: [
-        "Your journey with us may begin with a single challenge, and then we discover together that reaching your goal takes more than one discipline.",
-        "When launching a new project, for example, business strategy may come together with brand identity, digital solutions and marketing, all working in one direction instead of as separate efforts.",
+        "Your journey with us may begin with one challenge, only to reveal that achieving your goal requires more than one discipline.",
+        "When launching a new business, for example, business strategy, brand development, digital solutions and marketing can work together towards a shared objective rather than as separate efforts.",
       ],
       closing:
-        "At ORVANN, we don’t combine services just because we offer many, but because bringing them together may be the best solution for your business.",
+        "At ORVANN, we connect services not simply because we can offer them, but because an integrated approach may be the best solution for your business.",
     },
-    listTitle: "Explore our solutions",
-    exploreService: "Explore the service",
+    listTitle: "Explore Our Solutions",
+    exploreService: "Explore Service",
     servicePage: {
       back: "All solutions",
-      start: "Book your free discovery session",
+      start: "Book Your Free Discovery Session",
       viewCase: "View the case study",
     },
     families: [
       {
         id: "strategy",
-        tagline: "We discover growth opportunities and help you make the most of them.",
-        text: "We study your business, your market and the challenges you face, to help you assess opportunities, develop strategies and choose the directions that strengthen your ability to compete and expand.",
+        tagline: "Identify opportunities. Turn them into growth.",
+        text: "We study your business, market and challenges to help you evaluate opportunities, develop strategies and choose directions that strengthen competitiveness and support expansion.",
         page: {
           meta: {
             title: "Business Strategy & Development | ORVANN",
             description:
-              "Business set-up and development, market entry and expansion strategies, new services and commercial opportunities, and strategic positioning with ORVANN.",
+              "Business establishment and development, market entry and expansion strategies, service and commercial opportunity development, and strategic business positioning with ORVANN.",
           },
-          title: "Every ambition has an opportunity, and every growth a strategy.",
+          title: "Every Ambition Needs a Strategy",
           paragraphs: [
-            "Whether you are founding a new venture, looking to develop your business or preparing to enter new markets, the right strategic decisions make the difference in your journey.",
-            "At ORVANN, we look at your business from a comprehensive perspective, helping you discover opportunities, set the right direction, and develop solutions that work with your goals and ambitions.",
+            "Whether you are building a new business, developing an existing one or preparing to enter new markets, the right strategic decisions make all the difference.",
+            "At ORVANN, we take a holistic view of your business, helping you identify opportunities, define the right direction and develop solutions aligned with your goals and ambitions.",
           ],
           offerings: {
-            title: "How do we support your growth?",
+            title: "How We Support Your Growth",
             items: [
               {
-                title: "Business set-up and development",
-                text: "We help you build your venture’s strategic direction and develop your business in ways that strengthen its position and its capacity to grow.",
+                title: "Business Establishment & Development",
+                text: "We help establish the strategic direction of your venture and develop your business to strengthen its market position and capacity for growth.",
               },
               {
-                title: "Market entry and expansion strategies",
-                text: "We study opportunities to enter local and international markets, and develop strategies that suit your business and your expansion goals.",
+                title: "Market Entry & Expansion Strategies",
+                text: "We assess opportunities in local and international markets and develop strategies tailored to your business and expansion objectives.",
               },
               {
-                title: "New services and commercial opportunities",
-                text: "We help you explore new opportunities, develop your services and strengthen your ability to compete.",
+                title: "Service & Commercial Opportunity Development",
+                text: "We help you explore new opportunities, develop your services and strengthen your competitive advantage.",
               },
               {
-                title: "Strategic business positioning",
-                text: "We define your business’s place in the market and strengthen what sets it apart, supporting its presence and competitiveness.",
+                title: "Strategic Business Positioning",
+                text: "We define your place in the market and reinforce what makes your business distinct, supporting a stronger presence and competitive position.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Tucano Aircraft",
-              title: "From launching in a specialised market to an international presence.",
+              title: "From a specialised market to an international presence.",
               paragraphs: [
-                "Our partnership with Tucano embodies ORVANN’s idea of a long-term strategic partnership.",
-                "Our role began with the market entry strategy and the presentation of the company’s specialised services, alongside developing its name, brand and competitive position. Our responsibilities then extended to commercial expansion and international market entry strategies.",
-                "As Tucano grew and its business evolved, our partnership continued: developing its global marketing presence, unifying its identity and communications, and supporting its participation in international exhibitions.",
+                "Our partnership with Tucano reflects ORVANN’s approach to long-term strategic collaboration.",
+                "We began by developing its market entry strategy and positioning its specialised services, alongside developing its name, brand identity and competitive positioning. Our role expanded to include commercial expansion and international market entry strategies.",
+                "As Tucano grew, our partnership continued to develop its global marketing presence, align its identity and communications, and support its participation in international exhibitions.",
               ],
               projects: ["tucano-2"],
-              tags: ["Brand identity", "Marketing materials", "Digital presence", "International exhibitions"],
+              tags: ["Brand Identity", "Marketing Materials", "Digital Presence", "International Exhibitions"],
             },
           ],
           cta: {
-            title: "What’s the next step in your business’s growth?",
-            text: "You may be facing a new opportunity, a challenge that needs a different perspective, or an ambition whose best path is not yet clear.",
-            emphasis: "Let’s talk about your business and discover together the opportunities worth pursuing.",
+            title: "What’s Next for Your Business?",
+            text: "You may be facing a new opportunity, a challenge that calls for a fresh perspective or an ambition without a clear path forward.",
+            emphasis: "Let’s talk about your business and discover which opportunities are worth pursuing.",
           },
         },
       },
       {
         id: "projects",
-        tagline: "From an idea to a complete project.",
-        text: "We help you turn your vision into a workable project: from developing the concept and defining its requirements to coordinating the right solutions and following each phase through to the agreed deliverables.",
+        tagline: "From concept to coordinated execution.",
+        text: "We help transform your vision into an actionable project, from defining the concept and requirements to coordinating the right solutions, monitoring execution and delivering the agreed outcomes.",
         page: {
           meta: {
             title: "Project Management & Launch | ORVANN",
             description:
-              "Project launch management, turnarounds and course correction, integrated delivery and transition management with ORVANN.",
+              "Project launch management, project realignment and course correction, integrated execution management and transition management with ORVANN.",
           },
-          title: "When timing is critical, you need a partner who sees the whole picture.",
+          title: "When Timing Matters, You Need a Partner Who Sees the Bigger Picture",
           paragraphs: [
-            "Launching a new project or redirecting an existing one takes more than completing a list of tasks: it takes a vision that brings every part of the project together in one direction.",
-            "At ORVANN, we help you turn your project’s goals into reality by managing the launch phases, coordinating the right solutions and expertise, and dealing with the challenges that can stand in the way of delivery.",
+            "Launching a new project or repositioning an existing one takes more than completing tasks. It takes a clear vision that aligns every element of the project.",
+            "At ORVANN, we help turn your objectives into reality by managing launch phases, coordinating the right expertise and solutions, and addressing challenges along the way.",
           ],
           offerings: {
-            title: "How do we support your project?",
+            title: "How We Support Your Project",
             items: [
               {
-                title: "Project launch management",
-                text: "We help you get your project ready to launch, bringing its commercial, marketing, creative and digital requirements together in one integrated vision.",
+                title: "Project Launch Management",
+                text: "We prepare your project for launch by aligning its commercial, marketing, creative and digital requirements within one coordinated vision.",
               },
               {
-                title: "Project turnarounds and course correction",
-                text: "We step in when your project faces challenges that hold back its progress, reviewing where things stand and helping you close the gaps and get back on course.",
+                title: "Project Realignment & Course Correction",
+                text: "When challenges affect your project’s progress, we assess the current situation, identify gaps and help get it back on track.",
               },
               {
-                title: "Integrated delivery management",
-                text: "We bring together the disciplines and services your project needs, and follow the work through so that all its outputs stay consistent.",
+                title: "Integrated Execution Management",
+                text: "We bring together the disciplines and services your project needs and oversee execution to ensure consistency across deliverables.",
               },
               {
-                title: "Transition management",
-                text: "We manage a specific phase of your project and help you move on to the next, handing the work over to your team once our scope is complete.",
+                title: "Transition Management",
+                text: "We manage a defined project phase, support the transition to the next stage and hand over completed work to your team once our agreed scope is fulfilled.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Roshan Masr",
-              title: "Three months to redirect the launch and open INTRO MALL.",
+              title: "Three months to realign the launch and introduce INTRO MALL.",
               facts: [
-                { label: "Sector", value: "Real estate development" },
-                { label: "ORVANN’s management", value: "3 months" },
-                { label: "Project", value: "INTRO MALL: commercial | administrative | medical" },
+                { label: "Sector", value: "Real Estate Development" },
+                { label: "ORVANN Management Period", value: "3 Months" },
+                { label: "Project", value: "INTRO MALL — Retail, Administrative & Medical" },
               ],
               paragraphs: [
-                "ORVANN managed the launch phase for Roshan Masr and its first project, INTRO MALL, at a critical moment that called for dealing with existing challenges and correcting several parts of the project while preparing for launch.",
-                "Over three months, we developed the visual identity while keeping the approved logo, prepared the website, social media channels and marketing materials, and managed the marketing and advertising campaigns, including billboards on major routes in Egypt.",
-                "Our role extended to organising the INTRO MALL launch event and unifying the project’s marketing presence, before completing the handover to Roshan Masr’s in-house team at the end of the agreed launch phase.",
+                "ORVANN managed the launch phase for Roshan Masr and its first development, INTRO MALL, at a critical time that required addressing existing challenges and realigning several elements of the project while preparing for launch.",
+                "Over three months, we developed the visual identity while retaining the approved logo, prepared the website, social channels and marketing materials, and managed marketing and advertising campaigns, including outdoor billboards along major routes in Egypt.",
+                "Our role also included organising the INTRO MALL launch event and aligning the project’s marketing presence before handing over to Roshan Masr’s internal team at the end of the agreed launch phase.",
               ],
               closing:
-                "Three months of integrated management that combined correcting course, preparing the project for launch and handing it over for its next stage.",
+                "Three months of integrated management, combining course correction, launch readiness and a structured handover to the next phase.",
               projects: ["roshan-masr", "intro"],
-              tags: ["Visual identity", "Website", "Marketing materials", "Outdoor campaigns", "Launch event"],
+              tags: ["Visual Identity Development", "Website", "Marketing Materials", "Outdoor Campaigns", "Launch Event"],
             },
           ],
           cta: {
-            title: "Your project doesn’t always need a new beginning, just the right next step.",
-            text: "Whether you are preparing to launch a new project or facing challenges in an existing one, we can help you assess what this stage needs and identify the right solutions for it.",
+            title: "Your Project May Not Need a New Beginning. Just the Right Next Move.",
+            text: "Whether you are preparing for a launch or facing challenges in an existing project, we can help assess what this stage requires and identify the right solutions.",
           },
         },
       },
       {
         id: "marketing",
-        tagline: "We connect your brand with the right opportunities in the market.",
-        text: "We understand your audience, your competitors and what sets your business apart, then develop the strategies, campaigns, content and creative solutions that strengthen your presence and help you reach your target customers.",
+        tagline: "Connecting your brand to market opportunities.",
+        text: "We understand your audience, competitors and what makes your business unique, then develop strategies, campaigns, content and creative solutions that strengthen your presence and help you reach the right customers.",
         page: {
           meta: {
             title: "Marketing & Advertising Management | ORVANN",
             description:
-              "Marketing strategy and brand development, digital presence, advertising campaigns, creative and marketing production, and integrated marketing management with ORVANN.",
+              "Marketing strategy and brand development, digital presence, advertising campaigns and digital marketing, creative and marketing production, and integrated marketing management with ORVANN.",
           },
-          title: "Your brand deserves more than just being seen.",
+          title: "Your Brand Deserves More Than Visibility",
           paragraphs: [
-            "Successful marketing doesn’t start with an advertising campaign. It starts with understanding your business and the market you compete in, and building a presence that reflects your brand’s value and strengthens its standing with its audience.",
-            "At ORVANN, we combine strategic thinking, creativity and execution to offer integrated marketing solutions that connect your business goals with your identity, your messages and your channels, across digital platforms and traditional media.",
+            "Successful marketing begins with understanding your business and its market, not with an advertising campaign. It is about building a presence that reflects your brand’s value and strengthens its position with your audience.",
+            "At ORVANN, we combine strategic thinking, creativity and execution to connect your business objectives with your brand identity, messaging and communication channels across both digital and traditional media.",
           ],
           offerings: {
-            title: "How do we strengthen your presence?",
+            title: "How We Strengthen Your Presence",
             items: [
               {
-                title: "Marketing strategy and brand development",
-                text: "We help you set your marketing direction and develop your brand’s positioning and messages so they reflect its identity and set it apart in the market.",
+                title: "Marketing Strategy & Brand Development",
+                text: "We define your marketing direction and develop your brand positioning and messaging to reflect its identity and differentiate it in the market.",
               },
               {
-                title: "Building and developing your digital presence",
-                text: "We set up and develop your social media and digital channels, and unify your brand’s presence across every point of contact with your audience.",
+                title: "Digital Presence Development",
+                text: "We establish and develop social platforms and digital channels, ensuring a consistent brand presence across customer touchpoints.",
               },
               {
-                title: "Advertising campaigns and digital marketing",
-                text: "We plan campaigns, develop their content and run them on the right channels, serving your marketing goals and extending your reach to your target audience.",
+                title: "Advertising Campaigns & Digital Marketing",
+                text: "We plan campaigns, develop content and execute across the right channels to support your marketing objectives and reach your target audience.",
               },
               {
-                title: "Creative and marketing production",
-                text: "We deliver design, content and promotional materials, from visual identity, catalogues and print to outdoor advertising and creative production.",
+                title: "Creative & Marketing Production",
+                text: "We deliver design, content and promotional materials, from visual identities, catalogues and print collateral to outdoor advertising and creative production.",
               },
               {
-                title: "Integrated marketing management",
-                text: "We help you keep your digital and on-the-ground marketing consistent, while continuing to develop your brand’s presence as your business grows.",
+                title: "Integrated Marketing Management",
+                text: "We align online and offline marketing activities and continually develop your brand presence as your business grows.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Eagles Developments",
-              title: "Six months to resolve the issues and rebuild the marketing presence, and an ongoing partnership for growth.",
+              title: "Six months to address challenges and rebuild a marketing presence. An ongoing partnership for growth.",
               facts: [
-                { label: "Sector", value: "Real estate development" },
-                { label: "Rebuilding phase", value: "6 months" },
-                { label: "Partnership", value: "An ongoing strategic and marketing partnership" },
+                { label: "Sector", value: "Real Estate Development" },
+                { label: "Rebuilding Phase", value: "6 Months" },
+                { label: "Engagement", value: "Ongoing Strategic & Marketing Partnership" },
               ],
               paragraphs: [
-                "ORVANN began working with Eagles Developments at a stage that called for reorganising the company’s marketing and digital presence, developing the foundations of its brand and strengthening its direct visibility in the real estate market.",
-                "Over six months, we dealt with the existing challenges, rebuilt the digital channels and developed the company’s marketing system, including its social media, website, identity, promotional materials and marketing campaigns.",
-                "As the partnership continued, we kept pace with Eagles Developments’ projects, from VIA, through the launches of RIZA 1 and RIZA 2, to the ongoing work on VIA 2.",
-                "Our services extended to outdoor campaigns, billboards, catalogues, brochures and events, giving the brand an integrated, consistent presence across every channel.",
+                "ORVANN began working with Eagles Developments at a stage that required reorganising its marketing and digital presence, strengthening its brand foundations and establishing a more direct presence in the real estate market.",
+                "Over six months, we addressed existing challenges, re-established digital channels and developed the company’s marketing ecosystem, including social media, its website, visual identity, promotional materials and campaigns.",
+                "As the partnership continued, we supported the evolution of Eagles Developments’ projects, from VIA to the launches of RIZA 1 and RIZA 2 and the ongoing work on VIA 2.",
+                "Our services extended to outdoor campaigns, billboards, catalogues, brochures and events, creating a consistent brand presence across communication channels.",
               ],
               closing:
-                "From rebuilding its marketing presence to keeping pace with its growing projects, ORVANN remains a strategic partner in Eagles Developments’ growth.",
+                "From rebuilding its marketing foundations to supporting project expansion, ORVANN continues to be a strategic partner in Eagles Developments’ growth journey.",
+              // ORVANN's editorial note: these highlights go above the gallery.
+              highlights: ["6 Months of Rebuilding", "Ongoing Partnership", "Online & Offline Presence"],
               projects: ["eagles-real-estate-development"],
-              galleryLabel: "From our work",
-              tags: ["Brand development", "Digital platforms", "Websites", "Advertising campaigns", "Billboards", "Print", "Events"],
+              tags: ["Brand Development", "Digital Platforms", "Websites", "Advertising Campaigns", "Outdoor Advertising", "Print Materials", "Events"],
             },
           ],
           cta: {
-            title: "What does your brand need to reach the standing it deserves?",
-            text: "You may have an outstanding product or a promising project, but your presence in the market doesn’t yet reflect its full potential.",
-            emphasis: "Let’s talk about your business and see how our marketing solutions can work together to strengthen your presence and achieve your goals.",
+            title: "Is Your Brand Reaching Its Full Potential?",
+            text: "You may have a distinctive product or a promising project, but your market presence may not yet reflect what it can achieve.",
+            emphasis: "Let’s explore how our integrated marketing solutions can strengthen your presence and support your objectives.",
           },
         },
       },
       {
         id: "digital",
-        tagline: "Technical solutions that start from your business needs.",
-        text: "We design and develop websites, apps, software and digital systems suited to your business, improving the user experience, your services and how efficiently you work.",
+        tagline: "Technology built around your business.",
+        text: "We design and develop websites, applications, software and digital systems tailored to your business, improving user experience, services and operational efficiency.",
         page: {
           meta: {
             title: "Software Development & Digital Solutions | ORVANN",
             description:
-              "Website design and development, custom systems and software, connecting systems and branches, online stores, and improving existing digital solutions with ORVANN.",
+              "Website design and development, custom software and systems, systems and branch integration, e-commerce platforms, and digital optimisation and upgrades with ORVANN.",
           },
-          title: "The technology your business needs, not just off-the-shelf solutions.",
+          title: "The Technology Your Business Needs. Not Another Off-the-Shelf Solution.",
           paragraphs: [
-            "Your business may face a challenge in managing information, connecting operations, or serving customers more efficiently. And the answer isn’t always a new website or app, but choosing the technology that addresses what you actually need.",
-            "At ORVANN, we develop digital solutions suited to your business, combining commercial understanding with technical expertise, to help you overcome challenges and improve your customers’ experience.",
+            "Your business may face challenges in managing information, connecting operations or delivering services more efficiently. The answer is not always a new website or application; it is choosing technology that addresses the actual need.",
+            "At ORVANN, we develop digital solutions tailored to your business, combining commercial understanding with technical expertise to overcome challenges and improve customer experience.",
           ],
           offerings: {
-            title: "How do we take your business digital?",
+            title: "How We Help Your Business Evolve Digitally",
             items: [
               {
-                title: "Website design and development",
-                text: "We design and develop websites that reflect your business’s identity and present your services and projects professionally, with care for the user experience and easy access to information.",
+                title: "Website Design & Development",
+                text: "We design and develop websites that reflect your business identity and present your services and projects professionally, with a focus on user experience and easy access to information.",
               },
               {
-                title: "Custom systems and software",
-                text: "We develop custom systems that address business challenges, connecting data and operations to suit each business’s requirements.",
+                title: "Custom Software & Systems Development",
+                text: "We develop tailored systems that address business challenges and connect data and processes according to your operational requirements.",
               },
               {
-                title: "Connecting systems and branches",
-                text: "We help you integrate systems and information across branches and sales channels, reducing scattered data and making operations easier to follow.",
+                title: "Systems & Branch Integration",
+                text: "We help integrate systems and information across branches and sales channels to reduce fragmented data and improve operational oversight.",
               },
               {
-                title: "Online stores and sales solutions",
-                text: "We develop e-commerce websites and connect them to the related systems, for a more organised, integrated buying experience.",
+                title: "E-Commerce Platforms & Sales Solutions",
+                text: "We develop online sales platforms and connect them to relevant systems for a more organised and integrated shopping experience.",
               },
               {
-                title: "Improving existing digital solutions",
-                text: "You don’t always need to start from scratch: the answer may lie in fixing technical problems and developing your current systems to fit your needs.",
+                title: "Digital Optimisation & Upgrades",
+                text: "You do not always need to start from scratch. The right solution may be resolving technical issues and improving existing systems to meet your current needs.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Al Nour Optical",
-              title: "When technology becomes the answer to a business challenge.",
+              title: "Technology that addresses a real business challenge.",
               paragraphs: [
-                "In optical retail, ORVANN developed an integrated digital solution for Al Nour Optical to address the challenges of linking stock to sales and coordinating work across three stores.",
-                "The project included a system that connects the stores and their operations, alongside an e-commerce website, bringing operational needs and sales channels together in one connected digital system.",
+                "For Al Nour Optical, ORVANN developed an integrated digital solution to connect inventory and sales and coordinate operations across three retail stores.",
+                "The project included a system connecting the stores and their operations, alongside an e-commerce website that brought operational requirements and sales channels into one connected digital ecosystem.",
               ],
-              closing: "Software designed to meet a real business need, not just to add new technical tools.",
+              closing: "Software designed around a real commercial need, not simply to introduce new technology.",
               projects: ["al-nour-optics"],
             },
           ],
           sectors: {
-            title: "Digital experience across different sectors",
+            title: "Digital Expertise Across Industries",
             groups: [
               {
-                title: "Real estate development",
-                text: "Websites for real estate companies and projects, including:",
-                names: "Eagles Developments | Plaza Garden | WEST | Roshen Egypt | RGC",
+                title: "Real Estate Development",
+                text: "Website development for real estate companies and projects, including Eagles Developments, Plaza Garden, WEST, Roshen Egypt and RGC.",
               },
               {
-                title: "Legal services",
-                text: "The website of lawyer Sami Al-Salmi, suited to the nature of his professional practice.",
+                title: "Legal Services",
+                text: "Website development for lawyer Sami Al Salmi, tailored to the nature of his legal practice.",
               },
               {
-                title: "Trade and technology",
-                text: "The website of Al Marefa Tech, alongside the digital solutions and sales systems we have delivered in retail.",
+                title: "Commerce & Technology",
+                text: "Website development for Al Maarefa Tech, alongside digital solutions and sales systems delivered for the retail sector.",
               },
               {
-                title: "International conferences and events",
-                text: "Contributing digital solutions and solving technical challenges for the marketing team’s work at the Egypt International Airshow in El Alamein.",
+                title: "International Conferences & Events",
+                text: "Digital support and technical problem-solving for marketing team operations at the Egypt International Airshow in El Alamein.",
               },
             ],
-            galleryLabel: "From our work",
-            tags: ["Company websites", "Real estate websites", "Custom systems", "Online stores", "Digital solutions for events"],
+            galleryLabel: "Our Work",
+            tags: ["Corporate Websites", "Real Estate Websites", "Custom Systems", "E-Commerce Stores", "Digital Event Solutions"],
           },
           cta: {
-            title: "Facing a challenge technology could solve?",
-            text: "The problem may be a system that doesn’t meet your needs, data that doesn’t connect, or a digital experience that doesn’t reflect your business’s potential.",
-            emphasis: "Tell us about the challenge, and let’s explore together the digital solution that suits it best.",
+            title: "Could Technology Solve Your Next Business Challenge?",
+            text: "The issue might be a system that no longer meets your needs, disconnected data or a digital experience that does not reflect your business potential.",
+            emphasis: "Tell us about the challenge. Together, we can identify the right digital solution.",
           },
         },
       },
       {
         id: "representation",
-        tagline: "We open new horizons for business relationships and opportunities.",
-        text: "We help you reach markets and potential partners, promote your products and services, and ease communication and negotiation between the parties involved, supporting opportunities to collaborate and expand.",
+        tagline: "Opening doors to new partnerships and opportunities.",
+        text: "We help you reach potential markets and partners, promote your products and services, and facilitate communication and negotiation to support collaboration and expansion.",
         page: {
           meta: {
             title: "Business Representation & Commercial Brokerage | ORVANN",
             description:
-              "Commercial representation, business relationships and partnerships, brokerage, sales management support and start-up representation with ORVANN.",
+              "Corporate representation, business relationships and partnerships, commercial brokerage, sales management support and start-up representation with ORVANN.",
           },
-          title: "Your business opportunities don’t stop at your company’s walls.",
+          title: "Opportunity Goes Beyond Your Business Boundaries",
           paragraphs: [
-            "You may have a promising venture or outstanding services, but reaching the right partners and building effective business relationships takes experience, an understanding of the market and the ability to represent your interests professionally.",
-            "At ORVANN, we help you widen your business network, explore opportunities to collaborate, and represent your business to the parties concerned, in a way that suits your business and your goals.",
+            "You may have a promising venture or an exceptional service, but reaching the right partners and building effective commercial relationships requires market understanding, expertise and professional representation.",
+            "At ORVANN, we help expand your business network, explore opportunities for collaboration and represent your interests with relevant parties in line with your business activities and objectives.",
           ],
           offerings: {
-            title: "How do we represent your business interests?",
+            title: "How We Represent Your Business",
             items: [
               {
-                title: "Commercial representation",
-                text: "We represent your company in communication and coordination with organisations, companies and commercial parties, within the agreed scope of work and authority.",
+                title: "Corporate Representation",
+                text: "We represent your company in communications and coordination with organisations, businesses and commercial stakeholders, within the agreed scope and authority.",
               },
               {
-                title: "Business relationships and partnerships",
-                text: "We help you explore opportunities to collaborate and build professional relationships with potential partners, supporting your expansion.",
+                title: "Business Relationships & Partnerships",
+                text: "We identify collaboration opportunities and help build professional relationships with potential partners to support business expansion.",
               },
               {
-                title: "Brokerage and commercial opportunities",
-                text: "We help connect commercial parties, ease communication and negotiation, and open the way to suitable opportunities to work together.",
+                title: "Commercial Brokerage & Opportunity Facilitation",
+                text: "We connect commercial parties, facilitate communication and negotiation, and help you access relevant opportunities for cooperation.",
               },
               {
-                title: "Sales management support",
-                text: "We help you develop and organise your sales activity, providing the oversight and advice needed to make it more effective, without taking on the permanent internal management of your company.",
+                title: "Sales Management Support",
+                text: "We help develop and organise sales activities, providing oversight and advisory support to improve effectiveness without taking over the permanent internal management of your company.",
               },
               {
-                title: "Start-up representation",
-                text: "We support companies and ventures as they launch, representing their commercial interests and developing their relationships with outside parties, helping them build a credible professional presence.",
+                title: "Start-up & New Venture Representation",
+                text: "We support companies and ventures during their launch phase by representing their commercial interests and developing external relationships that help establish a credible professional presence.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "WEST Development",
-              title: "When a start-up chooses a partner to represent its business.",
+              title: "A trusted representative for an emerging business.",
               facts: [
-                { label: "Sector", value: "Real estate development" },
-                { label: "Partnership", value: "Commercial representation, sales management support and business development" },
+                { label: "Sector", value: "Real Estate Development" },
+                { label: "Engagement", value: "Commercial Representation, Sales Management Support & Business Development" },
               ],
               paragraphs: [
-                "WEST Development chose ORVANN as a partner as it established its presence and developed its business, entrusting the ORVANN team with representing it and handling commercial communication with companies and outside parties.",
-                "Our work together covers supporting its business relationships, helping manage sales and coordinate the related activities, and giving advice that helps the company develop its presence and respond to market opportunities.",
+                "WEST Development selected ORVANN as a partner during the establishment of its market presence and business development activities, entrusting our team with representation and commercial communication with external companies and stakeholders.",
+                "Our collaboration includes supporting commercial relationships, contributing to sales management and coordinating related activities, alongside advisory services that help WEST strengthen its presence and navigate market opportunities.",
               ],
               closing:
-                "A partnership built on trust, giving a start-up the representation and commercial expertise its business needs without having to build all of it in-house from day one.",
-              galleryLabel: "From our work",
-              tags: ["Corporate identity", "Company materials", "Commercial presence", "Business development activities"],
+                "A partnership built on trust, giving an emerging company access to commercial and representation expertise without needing to build all those capabilities in-house from the outset.",
+              galleryLabel: "Our Work",
+              tags: ["Corporate Identity", "Company Materials", "Commercial Presence", "Business Development Activities"],
             },
           ],
           cta: {
-            title: "Your commercial presence starts with who represents you.",
-            text: "Whether you are founding a new company, looking for partners or wanting to develop your business relationships, ORVANN can help you reach the right opportunities and represent your business professionally.",
+            title: "Your Commercial Presence Starts with the Right Representation",
+            text: "Whether you are establishing a company, looking for partners or developing commercial relationships, ORVANN helps you access relevant opportunities and represent your business professionally.",
           },
         },
       },
       {
         id: "supply",
-        tagline: "We connect your needs with the right sources.",
-        text: "We help you define your supply requirements, explore suppliers and markets, compare the options, and coordinate purchasing and supply to match your business needs.",
+        tagline: "Connecting your needs with the right sources.",
+        text: "We define supply requirements, explore markets and suppliers, compare options and coordinate procurement and supply in line with your business needs.",
         page: {
           meta: {
             title: "Import, Export & Supply Solutions | ORVANN",
             description:
-              "Supplies for companies and projects, product and supplier sourcing, made-to-order products, manufacturing and after-delivery follow-up with ORVANN.",
+              "Corporate and project supplies, product research and sourcing, custom product development, manufacturing coordination and post-delivery support with ORVANN.",
           },
-          title: "What you’re looking for, we may make especially for you.",
+          title: "If the Right Product Doesn’t Exist, We Can Help Create It",
           paragraphs: [
-            "Not every business need can be found on the market, and not every ready-made product can deliver what you have in mind.",
-            "At ORVANN, we help you get the products and supplies that suit your business, whether by finding sources of supply or by developing custom solutions that bring together the idea, the design, the manufacturing and the supply.",
+            "Not every business requirement can be met by what is already on the market. And not every ready-made product can deliver what you envision.",
+            "At ORVANN, we help you access the products and supplies your business needs, whether through sourcing or developing custom solutions that combine concept, design, manufacturing and supply.",
           ],
-          highlight: "Our aim is that your choices aren’t limited to what’s available, but that we help you reach what fits your vision.",
+          highlight: "Our goal is to expand your options beyond what is available and help you find what fits your vision.",
           offerings: {
-            title: "How do we meet your business needs?",
+            title: "How We Meet Your Business Requirements",
             items: [
               {
-                title: "Supplies for companies and projects",
-                text: "We provide the products and supplies your business needs, to suit the project and the required specifications.",
+                title: "Corporate & Project Supplies",
+                text: "We provide products and supplies tailored to your project requirements and specifications.",
               },
               {
-                title: "Product and supplier sourcing",
-                text: "We help you explore the options and local and international sources of supply, to find solutions that fit your needs.",
+                title: "Product Research & Sourcing",
+                text: "We explore local and international sourcing options to identify solutions that suit your needs.",
               },
               {
-                title: "Made-to-order products",
-                text: "We help you turn your own ideas and requirements into custom products that combine design, function and the identity you want to express.",
+                title: "Custom Product Development",
+                text: "We turn your ideas and specific requirements into custom products that bring together design, functionality and the identity you want to express.",
               },
               {
-                title: "Manufacturing and finishing",
-                text: "We coordinate how products are made, manufactured and finished, with care for the details and the quality of the result.",
+                title: "Manufacturing & Production Coordination",
+                text: "We coordinate product manufacturing and preparation, paying close attention to detail and the quality of the finished products.",
               },
               {
-                title: "Supply and after-delivery follow-up",
-                text: "We follow supply and delivery through, and stay in touch with the client’s needs for the products after delivery.",
+                title: "Supply & Post-Delivery Support",
+                text: "We follow the supply and delivery process and provide follow-up support for client requirements related to the products delivered.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
-              title: "Custom supply solutions for aviation and international events",
+              title: "Custom Supply Solutions for Aviation & International Events",
               facts: [
-                { label: "Sector", value: "Aviation and international exhibitions" },
-                { label: "Scope", value: "Developing ideas, manufacturing, supply and after-delivery follow-up." },
+                { label: "Sector", value: "Aviation & International Exhibitions" },
+                { label: "Scope", value: "Concept Development, Manufacturing, Supply & Post-Delivery Support" },
               ],
               paragraphs: [
-                "ORVANN provided marketing materials and products for the Egypt International Airshow in El Alamein, alongside custom supplies for companies and projects in different sectors.",
-                "This work reflects our experience with varied requirements, turning ideas into real products, from developing the right concept to manufacturing, finishing and supply.",
+                "ORVANN contributed marketing materials and products to the Egypt International Airshow in El Alamein, alongside custom supply projects for companies and ventures across different industries.",
+                "These projects reflect our experience in meeting diverse requirements and turning ideas into tangible products, from concept development through manufacturing, preparation and supply.",
               ],
               closing:
-                "Experience that combines creativity, a search for solutions and the ability to deliver requirements that go beyond the standard products on the market.",
-              galleryLabel: "From our work",
-              tags: ["Custom marketing products", "Exhibition and event materials", "Made to order", "Corporate supplies"],
+                "Our approach combines creativity, sourcing expertise and the ability to deliver requirements that go beyond conventional products available in the market.",
+              galleryLabel: "Our Work",
+              tags: ["Custom Marketing Products", "Exhibition & Event Materials", "Bespoke Manufacturing", "Corporate Supplies"],
             },
           ],
           cta: {
-            title: "Have a different idea? Let’s talk about making it.",
-            text: "You may be looking for a product with special specifications, need supplies for your project, or want to make an idea that has no ready-made solution.",
-            emphasis: "Share what you have in mind, and let’s explore together how it can become a product that fits your needs.",
+            title: "Have Something Different in Mind? Let’s Make It Possible.",
+            text: "Perhaps you need a product with specific requirements, supplies for a project or a custom idea that cannot be fulfilled by an existing solution.",
+            emphasis: "Share your vision with us and let’s explore how to turn it into a product that meets your needs.",
           },
         },
       },
       {
         id: "ecommerce",
-        tagline: "We turn digital opportunities into an integrated sales experience.",
-        text: "We help you develop your online sales channels, improve how products are shown and how people shop, and connect the buying steps and related services for a smoother experience for your customers.",
+        tagline: "Turning digital opportunities into connected sales experiences.",
+        text: "We develop online sales channels, improve product presentation and shopping experiences, and connect the stages of the buying journey with related services for a smoother customer experience.",
         page: {
           meta: {
             title: "E-Commerce Solutions | ORVANN",
             description:
-              "Building and developing online stores, organising and presenting products, improving the shopping experience, and connecting your store to your operations and marketing with ORVANN.",
+              "E-commerce store design and development, product organisation and presentation, shopping experience optimisation, operations integration and e-commerce marketing with ORVANN.",
           },
-          title: "Your products deserve to reach more customers.",
+          title: "Take Your Products Further",
           paragraphs: [
-            "Being online is no longer just a way to show products, but an opportunity to grow your business and offer an easier, more professional buying experience.",
-            "At ORVANN, we help you build and develop your commercial presence online, from presenting your products and organising your online store to improving the shopping experience and connecting it with your business needs.",
+            "An online presence is no longer just a way to showcase products. It is an opportunity to develop your business and deliver a more seamless, professional shopping experience.",
+            "At ORVANN, we help establish and develop your digital commerce presence, from product presentation and store organisation to improving the shopping journey and aligning it with your business needs.",
           ],
           offerings: {
-            title: "How do we help you sell online?",
+            title: "How We Help You Sell Online",
             items: [
               {
-                title: "Building and developing online stores",
-                text: "We design and develop online stores that suit your products and reflect your brand’s identity.",
+                title: "E-Commerce Store Design & Development",
+                text: "We design and build online stores tailored to your products and aligned with your brand identity.",
               },
               {
-                title: "Organising and presenting products",
-                text: "We help you present your products clearly and attractively, organising categories and information so customers can explore them easily.",
+                title: "Product Organisation & Presentation",
+                text: "We help present your products clearly and attractively, structuring categories and product information so customers can explore them with ease.",
               },
               {
-                title: "Improving the shopping experience",
-                text: "We take care of easy browsing, choosing products and completing the order, for a smoother buying experience.",
+                title: "Shopping Experience Optimisation",
+                text: "We focus on intuitive navigation, product selection and checkout to create a smoother shopping experience.",
               },
               {
-                title: "Connecting your store to your operations",
-                text: "We develop the right solutions to connect the store to stock, sales and related systems, to suit your business.",
+                title: "Store & Business Operations Integration",
+                text: "We develop solutions that connect your online store with inventory, sales and relevant systems according to your operational needs.",
               },
               {
-                title: "Marketing your store",
-                text: "We can support your store with content, design and digital marketing, helping you reach your target audience.",
+                title: "E-Commerce Marketing Development",
+                text: "We can support your store with content, design and digital marketing solutions that help you reach your target audience.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Al Nour Optical",
-              title: "Online sales connected to the business on the ground.",
+              title: "An online shopping experience connected to real-world operations.",
               paragraphs: [
-                "As part of developing Al Nour Optical’s digital solutions, ORVANN built an e-commerce website and connected it to a system covering three stores, solving the challenges of integrating stock and sales.",
-                "The project shows why an online store should be a connected part of a company’s business, not just a separate shop window for its products.",
+                "As part of the digital solutions developed for Al Nour Optical, ORVANN built an e-commerce website and connected it to a system spanning three retail stores, addressing inventory and sales integration challenges.",
+                "The project highlights why an online store should be an integrated part of a business rather than a standalone product showcase.",
               ],
               projects: ["al-nour-optics"],
-              galleryLabel: "From our work",
-              tags: ["Store design", "Product pages", "Shopping experience", "Online storefronts"],
+              galleryLabel: "Our Work",
+              tags: ["Store Design", "Product Pages", "Shopping Experience", "Online Sales Interfaces"],
             },
           ],
           cta: {
-            title: "Thinking of starting to sell online?",
-            text: "Whether you have an existing store or want to launch a new online sales channel, we can help you choose the solution that suits your products and your business needs.",
+            title: "Ready to Start Selling Online?",
+            text: "Whether you have an existing store or want to launch a new digital sales channel, we can help you identify the right solution for your products and business needs.",
           },
         },
       },
       {
         id: "events",
-        tagline: "We create a presence that reflects the value of your brand.",
-        text: "We develop ideas for exhibition stands and events to suit your goals and your audience, bringing together design, fit-out, promotion and on-site coordination in an integrated experience that serves your presence in the market.",
+        tagline: "Create a presence that reflects your brand’s value.",
+        text: "We develop event and exhibition concepts around your objectives and audience, bringing design, preparation, promotion and execution together to strengthen your market presence.",
         page: {
           meta: {
-            title: "Exhibitions, Conferences & Events | ORVANN",
+            title: "Exhibitions, Conferences & Events Management | ORVANN",
             description:
-              "International exhibition participation, stand design and fit-out, project and product launches, and corporate and internal events with ORVANN.",
+              "International exhibition management, exhibition stand design and production, launch events, corporate events and conferences, and internal events with ORVANN.",
           },
-          title: "Every occasion is an opportunity to make a bigger impact.",
+          title: "Make Every Presence Count",
           paragraphs: [
-            "Whether you are preparing to take part in an international exhibition, launch a new project or hold an event for your company, a successful experience starts with a clear goal and details that come together.",
-            "At ORVANN, we combine planning, creativity and on-site coordination to help you deliver a professional presence that reflects your business’s identity and achieves the goals of your participation.",
+            "Whether you are preparing for an international exhibition, launching a project or organising a corporate event, a successful experience starts with a clear purpose and attention to every detail.",
+            "At ORVANN, we combine planning, creativity and execution to help you deliver a professional experience that reflects your identity and supports your event objectives.",
           ],
           offerings: {
-            title: "How do we create an experience worthy of your business?",
+            title: "How We Bring Your Brand to Life",
             items: [
               {
-                title: "International exhibition participation",
-                text: "We help you plan your company’s participation in specialised exhibitions, coordinating what your presence needs, from fit-out to company and marketing materials.",
+                title: "International Exhibition Management",
+                text: "We help plan your participation in specialised exhibitions and coordinate event requirements, preparations, corporate materials and marketing collateral.",
               },
               {
-                title: "Exhibition stand design and fit-out",
-                text: "We develop creative concepts for stands and display spaces, and follow the design and fit-out through so they reflect your brand’s identity.",
+                title: "Exhibition Stand Design & Production",
+                text: "We develop creative concepts for exhibition stands and display spaces, overseeing design and production to ensure they reflect your brand identity.",
               },
               {
-                title: "Project and product launch events",
-                text: "We help you present your new project or product through a launch event that brings together a creative idea, organisation and a visual experience.",
+                title: "Project & Product Launch Events",
+                text: "We introduce your new project or product through a launch event that brings together creative concepts, organisation and visual experience.",
               },
               {
-                title: "Corporate events and conferences",
-                text: "We plan, coordinate and deliver professional events and corporate occasions, suited to the nature of the event and its audience.",
+                title: "Corporate Events & Conferences",
+                text: "We provide planning, coordination and execution solutions for professional events and corporate occasions, tailored to the event and its audience.",
               },
               {
-                title: "Internal events and employee experiences",
-                text: "We help companies organise occasions, leisure activities and internal celebrations, creating memorable experiences that reflect their corporate culture.",
+                title: "Internal Events & Employee Experiences",
+                text: "We help companies organise internal occasions, recreational activities and celebrations that create memorable experiences and reflect their corporate culture.",
               },
             ],
           },
-          casesLabel: "From our experience",
+          casesLabel: "Featured Experience",
           cases: [
             {
               client: "Tucano",
-              title: "A sustained presence at international aviation and defence exhibitions.",
+              title: "A consistent presence across international aviation and defence exhibitions.",
               paragraphs: [
-                "ORVANN has supported Tucano’s presence at a number of specialised international exhibitions, through the marketing, identity and fit-out work around each participation, keeping the company’s presence consistent from one event to the next.",
+                "ORVANN supported Tucano’s presence at a number of specialised international exhibitions through marketing, brand identity and event-related preparations, helping maintain consistency across different events.",
               ],
               list: {
-                label: "Highlights:",
+                label: "Featured exhibitions:",
                 items: [
                   "EDEX 2023",
                   "Egypt International Airshow 2024",
@@ -650,82 +648,82 @@ export const enPages: SiteContent["pages"] = {
               projects: ["tucano-2"],
             },
             {
-              client: "Roshen Egypt",
-              title: "From a real estate launch to an international exhibition.",
+              client: "Roshan Masr",
+              title: "From a real estate project launch to an international exhibition.",
               paragraphs: [
-                "ORVANN organised the launch event of INTRO MALL, Roshen Egypt’s first project, as part of managing the project’s launch, and contributed to the company’s participation in Cityscape Global in Riyadh, Saudi Arabia.",
+                "ORVANN organised the launch event for INTRO MALL, Roshen Egypt’s first development, as part of its launch management engagement. We also contributed to the company’s participation in Cityscape Global in Riyadh, Saudi Arabia.",
               ],
               projects: ["intro", "roshan-masr"],
             },
             {
               client: "Eagles Developments",
-              title: "Events that strengthen the company’s presence and its culture.",
+              title: "Events that strengthen both market presence and corporate culture.",
               paragraphs: [
-                "ORVANN’s work with Eagles Developments extended to project launch events, Ramadan iftars and leisure activities for employees, reflecting the company’s range of needs, from marketing events to internal occasions.",
+                "Our work with Eagles Developments extended to project launch events, Ramadan iftars and employee recreational activities, reflecting the company’s varied needs across marketing events and internal occasions.",
               ],
               projects: ["eagles-real-estate-development"],
             },
           ],
           cta: {
-            title: "Every event has a goal, and every experience has details that make the difference.",
-            text: "Whether your next appearance is at an international exhibition, a project launch or an event that brings your team together, we help you turn your idea into a professional, integrated experience.",
+            title: "Every Event Has a Purpose. Every Detail Makes a Difference.",
+            text: "Whether your next occasion is an international exhibition, a project launch or an event bringing your team together, we help turn your idea into a complete, professional experience.",
           },
         },
       },
       {
         id: "craft",
-        tagline: "We turn your ideas into exclusive creations.",
-        text: "We create and make art pieces, objets d’art and custom products that combine creativity, craftsmanship and quality materials, turning your ideas into unique works that reflect your identity and taste.",
+        tagline: "Your vision, crafted into something unique.",
+        text: "We create exclusive artworks, decorative pieces and custom products that combine creativity, craftsmanship and quality materials to express your identity and taste.",
         page: {
           meta: {
             title: "Bespoke Artistry & Heritage Craftsmanship | ORVANN",
             description:
-              "Exclusive art pieces, gold, silver and copper work, wood and stone pieces, and designs inspired by Egyptian heritage, made to order with ORVANN.",
+              "Exclusive art and object design, precious and decorative metalwork, wood and stone craftsmanship, and Egyptian heritage-inspired designs, fully bespoke with ORVANN.",
           },
-          title: "Not just a piece to own, but a story made to last.",
+          title: "More Than an Object. A Story Crafted to Last.",
           paragraphs: [
-            "Some pieces are worth more than their materials and design: their details carry an identity, a history and an art that cannot be repeated.",
-            "At ORVANN, we bring the authenticity of Egyptian crafts to life in a contemporary spirit, turning ideas and personal visions into exclusive works of art, made with care, that combine beautiful design, precise execution and the value of heritage.",
-            "From gold, silver and copper to wood and stone, each piece is shaped by skilled craftspeople to embody the character of the person it was made for, and carries a signature like no other.",
+            "Some pieces carry a value that goes beyond materials and design. They tell a story of identity, history and artistry that cannot be replicated.",
+            "At ORVANN, we reinterpret the authenticity of Egyptian craftsmanship through a contemporary lens, transforming individual visions into exclusive works of art that unite beautiful design, meticulous execution and the richness of heritage.",
+            "From gold, silver and copper to wood and stone, each piece is shaped by skilled artisans to capture the character of the person it was created for, with a signature entirely its own.",
           ],
           cover: craftImage("oval-boxes", "Three oval boxes inlaid with mother-of-pearl in geometric and arabesque patterns, on sunlit limestone steps."),
           offerings: {
-            title: "Art in every detail",
+            title: "Artistry in Every Detail",
             items: [
               {
-                title: "Exclusive art pieces",
-                text: "We create works of art and special designs that reflect the client’s vision and identity, far from standard models and mass production.",
+                title: "Exclusive Art & Object Design",
+                text: "We create original artworks and bespoke designs that express your vision and identity, moving beyond conventional forms and mass-produced pieces.",
                 image: craftImage("mosaic-boxes", "Two domed boxes clad in a mosaic of mother-of-pearl and abalone with geometric stars, on dark stone."),
               },
               {
-                title: "Precious metalwork",
-                text: "We craft works in gold, silver and copper, with care for the artistic details and the quality of the finish.",
+                title: "Precious & Decorative Metalwork",
+                text: "We produce handcrafted works in gold, silver and copper, with particular attention to artistic detail and the quality of finishing.",
                 image: craftImage("brass-plaques", "Two brass plates hand-engraved with Arabic calligraphy and circular ornament, against dark stone."),
               },
               {
-                title: "Wood and stone work",
-                text: "We make distinctive pieces that combine the beauty of wood and stone with craftsmanship, for a striking visual presence.",
+                title: "Wood & Stone Craftsmanship",
+                text: "We create distinctive pieces that combine the natural beauty of wood and stone with skilled craftsmanship for a unique visual presence.",
                 image: craftImage("walnut-abalone", "A walnut box centred on a blue abalone arabesque, framed in mother-of-pearl and inlaid wood bands."),
               },
               {
-                title: "Designs inspired by Egyptian heritage",
-                text: "We draw creative elements from the richness of Egyptian civilisation, its arts and its symbols, and reshape them into works that are both authentic and contemporary.",
+                title: "Egyptian Heritage-Inspired Design",
+                text: "Drawing on the richness of Egyptian civilisation, art and symbolism, we reinterpret traditional elements in works that feel both authentic and contemporary.",
                 image: craftImage("lattice-chest", "A floor chest inlaid with mother-of-pearl in star patterns from Egyptian Islamic ornament, in soft light."),
               },
               {
-                title: "Made to order",
-                text: "From the first idea and the choice of materials to making and finishing, we work to deliver a piece that carries the details that make it exceptional.",
+                title: "Fully Bespoke Production",
+                text: "From the initial concept and material selection through production and finishing, we craft pieces around the details that make them exceptional.",
                 image: craftImage("ivory-set", "A set of five mother-of-pearl boxes in graded sizes, each with its own abalone and brass pattern."),
               },
             ],
           },
-          casesLabel: "From our creations",
+          casesLabel: "From Our Studio",
           cases: [
             {
-              title: "Where authentic heritage meets the art of detail.",
+              title: "Where timeless heritage meets the art of detail.",
               paragraphs: [
-                "Every work we make is a creative experience of its own, beginning with an idea and completed by craftsmanship that gives it its own character.",
-                "We believe the value of an exclusive piece lies not in its rarity alone, but in the story it carries, the details that set it apart and the care with which it was made.",
+                "Every piece is an individual creative journey, beginning with an idea and brought to life by craftsmanship that gives it a character of its own.",
+                "We believe the value of an exclusive piece lies not only in its rarity, but in the story it tells, the details that distinguish it and the care with which it is made.",
               ],
               images: [
                 craftImage("arabesque-oval", "An oval box inlaid with mother-of-pearl, centred on a white arabesque, on limestone."),
@@ -738,60 +736,60 @@ export const enPages: SiteContent["pages"] = {
                 craftImage("walnut-chests", "Walnut chests with pierced and engraved brass ornament."),
                 craftImage("diamond-inlay", "A mother-of-pearl box centred on an abalone checkerboard in a turquoise frame, on linen."),
               ],
-              galleryLabel: "Our exclusive works",
-              tags: ["Gold and silver work", "Copper work", "Wood pieces", "Stone work", "Designs inspired by Egyptian heritage"],
+              galleryLabel: "Explore Our Exclusive Creations",
+              tags: ["Gold & Silver Craftsmanship", "Copperwork", "Wooden Pieces", "Stonework", "Egyptian Heritage-Inspired Designs"],
             },
           ],
           cta: {
-            title: "Designed to be different. Made to last.",
-            text: "Whether you are looking for an exclusive work of art, a piece that carries your own identity, or a design that embodies an idea never made before, ORVANN gives your vision the chance to become a unique work of art.",
-            emphasis: "Let us make something like nothing else.",
+            title: "Designed to Stand Apart. Crafted to Last.",
+            text: "Whether you are looking for an exclusive artwork, a piece that reflects your identity or a design that has never been realised before, ORVANN gives your vision the opportunity to become a one-of-a-kind work of art.",
+            emphasis: "Let’s create something truly unique.",
           },
         },
       },
     ],
   },
 
-  // [translation] of ORVANN's contact page (25 Nov 2026). The optional group after the need
-  // keeps the CRM's lists (job title, region, timeline and budget).
+  // ORVANN's English contact page (8 Dec 2026). The optional group after the need keeps the
+  // CRM's lists (job title, region, timeline and budget), which the copy does not cover.
   contact: {
     meta: {
       title: "Contact ORVANN | Book Your Free Discovery Session",
       description:
-        "Planning a new project or looking for answers to your business challenges? Start with a free, no-obligation discovery session with ORVANN.",
+        "Planning to launch a project or looking for solutions to business challenges? Start with a free discovery session with ORVANN, with no obligation to proceed.",
     },
     intro: {
       label: "Contact Us",
-      title: "Let’s discover your business’s growth opportunities together.",
-      lede: "Planning to launch a new project, looking for solutions to your business challenges, or getting ready for a new stage of expansion?",
+      title: "Let’s Discover Your Next Growth Opportunity",
+      lede: "Are you planning to launch a project, looking for solutions to business challenges or preparing for a new stage of expansion?",
       body: [
         "Start with a free discovery session with ORVANN.",
-        "Share your needs and ambitions, and we’ll discuss with you the challenges and opportunities worth your attention, and how our expertise and integrated solutions can support your next step.",
+        "Share your needs and ambitions. Together, we will discuss the challenges and opportunities worth exploring, and how our expertise and integrated solutions can support your next move.",
       ],
     },
     form: {
-      title: "Tell us about your business",
-      name: "Full name",
-      namePlaceholder: "Enter your name",
-      company: "Company or project name",
-      companyPlaceholder: "Company or project name",
-      email: "Email",
-      emailPlaceholder: "Email address",
-      phone: "Phone or WhatsApp",
-      phonePlaceholder: "Contact number",
-      topic: "What would you like to discuss?",
-      topicPlaceholder: "Choose the closest topic",
+      title: "Tell Us About Your Business",
+      name: "Full Name",
+      namePlaceholder: "Enter your full name",
+      company: "Company or Project Name",
+      companyPlaceholder: "Enter company or project name",
+      email: "Email Address",
+      emailPlaceholder: "Enter your email address",
+      phone: "Phone or WhatsApp Number",
+      phonePlaceholder: "Enter your contact number",
+      topic: "What Would You Like to Discuss?",
+      topicPlaceholder: "Select a topic",
       topics: {
-        strategy: "Business development and growth strategies",
-        launch: "Launching a new project or expanding into new markets",
-        marketing: "Marketing and brand development",
-        digital: "Software and digital solutions",
-        commercial: "Partnerships and commercial services",
-        unsure: "Another service or a need not yet defined",
+        strategy: "Business Development & Growth Strategies",
+        launch: "New Project Launch or Market Expansion",
+        marketing: "Marketing & Brand Development",
+        digital: "Software Development & Digital Solutions",
+        commercial: "Business Partnerships & Commercial Services",
+        unsure: "Other or Not Sure Yet",
       },
-      need: "Tell us about your need",
+      need: "Tell Us What You Need",
       needPlaceholder:
-        "What challenge are you facing? What do you want to achieve? You don’t need to know the solution; just tell us what’s on your business’s mind.",
+        "What challenge are you facing? What would you like to achieve? You don’t need to have the solution in mind. Just tell us what matters to your business.",
       more: "A few more details to help us prepare (optional)",
       jobTitle: "Job Title",
       jobTitles: {
@@ -870,32 +868,32 @@ export const enPages: SiteContent["pages"] = {
       },
       select: "Select…",
       optional: "Optional.",
-      submit: "Book your free discovery session",
-      note: "The discovery session is free. It is there to understand your needs and discuss how we might work together, with no obligation to sign a contract.",
+      submit: "Book Your Free Discovery Session",
+      note: "Your discovery session is free and designed to understand your needs and explore potential collaboration, with no obligation to proceed.",
       sending: "Sending…",
-      sentTitle: "We’ve received your request.",
-      sent: "Thank you for your interest in ORVANN. We’ll review what you shared with us and get in touch to arrange the next step and a convenient time for your free discovery session.",
+      sentTitle: "Your request has been received.",
+      sent: "Thank you for your interest in ORVANN. We’ll review what you’ve shared and get in touch to discuss the next step and arrange a convenient time for your free discovery session.",
       close: "Close",
       failed: "Your request couldn’t be sent. Please try again, or email us at info@orvann.com.",
     },
     direct: {
-      title: "Prefer to contact us directly?",
+      title: "Prefer to Get in Touch Directly?",
       email: "Email",
       phone: "Phone or WhatsApp",
     },
   },
 
-  // [translation] The intro is the homepage's Our Work copy (20 Nov 2026).
+  // The intro is the homepage's Our Work copy (ORVANN's English, 8 Dec 2026).
   work: {
     meta: {
-      title: "ORVANN’s Work | Different Projects, Solutions Designed for Each Challenge",
+      title: "ORVANN’s Work | Different Challenges, Tailored Solutions",
       description:
         "Explore ORVANN’s projects in strategy, project management, marketing, digital solutions, e-commerce, exhibitions and events.",
     },
     intro: {
       label: "Our Work",
-      title: "Different projects, and solutions designed for every challenge.",
-      lede: "Discover how we have put our integrated expertise to work for our clients’ needs, turning their ideas and challenges into practical projects and solutions.",
+      title: "Different challenges. Tailored solutions.",
+      lede: "Discover how we bring our expertise together to meet client needs and turn ideas and challenges into practical projects and solutions.",
     },
     filterLabel: "Filter projects",
     all: "All",
@@ -1000,11 +998,11 @@ export const enPages: SiteContent["pages"] = {
     },
   },
 
-  // [translation] of the privacy policy ORVANN supplied in Arabic (25 Nov 2026). Confirm with counsel.
+  // ORVANN's English privacy policy (8 Dec 2026), word for word. Confirm with counsel.
   privacy: {
     meta: {
       title: "Privacy Policy | ORVANN",
-      description: "How ORVANN handles the personal information it receives through its website and the contact channels linked to it.",
+      description: "How ORVANN handles personal information received through its website and related communication channels.",
     },
     intro: {
       label: "Legal",
@@ -1013,74 +1011,74 @@ export const enPages: SiteContent["pages"] = {
     effective: "Last updated: November 2026",
     sections: [
       {
-        heading: "About this policy",
+        heading: "About This Policy",
         paragraphs: [
-          "This policy explains how ORVANN handles the personal information we receive through our website and the contact channels linked to it, what we use and share it for, and how to contact us about it.",
-          "Where processing your data requires your consent, we ask for it separately and clearly, explaining its purpose and how you can withdraw it.",
+          "This policy explains how ORVANN handles personal information received through our website and related communication channels, the purposes for which it is used and shared, and how you can contact us about it.",
+          "Where your consent is required to process your personal information, we request it separately and clearly, explaining its purpose and your ability to withdraw it.",
         ],
       },
       {
-        heading: "The information we collect",
-        paragraphs: ["The information we receive depends on how you contact us, and may include:"],
+        heading: "Information We Collect",
+        paragraphs: ["The information we receive depends on how you interact with us and may include:"],
         list: [
-          "Contact details you provide, such as your name, email address and phone number.",
-          "Business information you share, such as the name of the client or organisation, the nature of the business and the service requested.",
-          "The content of the messages, enquiries and attachments you send us.",
-          "Technical information about your visit to the website, such as your IP address, browser and device type, and usage logs, depending on the tools enabled on the website.",
-          "Information you make available to us when you contact us through outside platforms, according to your account settings and those platforms’ policies.",
+          "Contact information you provide, such as your name, email address and phone number.",
+          "Business information you share, such as the client or organisation name, nature of the business and requested service.",
+          "The content of messages, enquiries and attachments you send us.",
+          "Technical information about your website visit, such as IP address, browser type, device and usage logs, depending on the tools enabled on the website.",
+          "Information you make available to us when communicating through third-party platforms, subject to your account settings and the policies of those platforms.",
         ],
         after: ["Please avoid sending sensitive personal information or data unrelated to your request."],
       },
       {
-        heading: "How we use your information",
-        paragraphs: ["We use information according to the nature of the request and the purpose for which it was collected, including to:"],
+        heading: "How We Use Your Information",
+        paragraphs: ["We use information according to the nature of your request and the purpose for which it was collected, including to:"],
         list: [
-          "Reply to your enquiries and contact you about the services you requested.",
-          "Understand your needs, prepare proposals and follow up on our work together.",
-          "Run the website and improve its performance, security and ease of use.",
-          "Meet contractual obligations and applicable legal requirements.",
-          "Send marketing content where there is consent or another appropriate legal basis.",
+          "Respond to enquiries and communicate with you about requested services.",
+          "Understand your requirements, prepare proposals and follow up on collaboration.",
+          "Operate the website and improve its performance, security and user experience.",
+          "Fulfil contractual obligations and applicable legal requirements.",
+          "Send marketing communications where consent or another appropriate legal basis exists.",
         ],
         after: [
-          "Sending an enquiry or requesting a service does not automatically subscribe you to marketing messages. You can ask us to stop these messages through the unsubscribe option provided or by contacting us.",
+          "Submitting an enquiry or service request does not automatically subscribe you to marketing communications. You can opt out using the available unsubscribe method or by contacting us.",
         ],
       },
       {
-        heading: "Sharing information and service providers",
+        heading: "Information Sharing & Service Providers",
         paragraphs: [
-          "We may share the necessary information with service providers who support the running of the website, the management of communications and our business, according to the service provided and the purpose of the processing.",
-          "We may also disclose information where the law requires it or in response to a binding request from a competent authority.",
-          "If using a service provider means your data is transferred or stored outside your country, this processing follows the applicable legal requirements and appropriate safeguards.",
+          "We may share necessary information with service providers supporting website operations, communications and business activities, according to the nature of the service and the purpose of processing.",
+          "We may also disclose information where required by law or in response to a binding request from a competent authority.",
+          "Where using a service provider involves transferring or storing your data outside your country, such processing is subject to applicable legal requirements and appropriate safeguards.",
         ],
       },
       {
-        heading: "Cookies and analytics",
+        heading: "Cookies & Analytics",
         paragraphs: [
-          "The website may use cookies and similar technologies to run its features, save some preferences, and measure use or support advertising, depending on the tools enabled.",
-          "You can manage cookies in your browser settings, and in the privacy preferences tool where the website offers one. Disabling some necessary cookies may affect how some features work.",
-          "Where using analytics or advertising tools requires your consent, it is asked for before they are enabled, and you can change your choice later.",
+          "Our website may use cookies and similar technologies to enable website functions, remember certain preferences, measure usage or support advertising activities, depending on the tools enabled.",
+          "You can manage cookies through your browser settings and the privacy preference tool, where available on the website. Disabling certain essential cookies may affect website functionality.",
+          "Where consent is required for analytics or advertising tools, it will be requested before activation, and you will be able to change your preferences later.",
         ],
       },
       {
-        heading: "How long we keep information",
+        heading: "Data Retention",
         paragraphs: [
-          "We keep information for as long as needed to fulfil the purpose for which it was collected, including handling enquiries, following up on contractual relationships and meeting applicable legal obligations.",
-          "How long we keep it depends on the nature of the information, the status of the request or the work together, and any legal requirements attached to it. When it is no longer needed, it is deleted or turned into data that does not identify you, unless there is a legal reason to keep it.",
+          "We retain information for as long as necessary to fulfil the purpose for which it was collected, including handling enquiries, maintaining contractual relationships and complying with applicable legal obligations.",
+          "Retention periods depend on the nature of the information, the status of the request or relationship, and relevant legal requirements. When information is no longer needed, it is deleted or anonymised unless there is a legal reason to retain it.",
         ],
       },
       {
-        heading: "Your rights and contacting us",
+        heading: "Your Rights & How to Contact Us",
         paragraphs: [
-          "Under applicable law, you can ask to access, correct or delete your personal data, ask us to restrict or object to some of its uses, and withdraw your consent where the processing relies on it.",
-          "Withdrawing consent does not affect the lawfulness of processing carried out before it was withdrawn. We may need to verify your identity before acting on a request, to protect your data from unauthorised access.",
-          "For privacy questions or requests, contact us by:",
+          "Subject to applicable laws, you may request access to, correction or deletion of your personal data, request restrictions on or object to certain uses of your data, and withdraw consent where processing relies on it.",
+          "Withdrawing consent does not affect the lawfulness of processing carried out before withdrawal. We may need to verify your identity before fulfilling a request to protect your data against unauthorised access.",
+          "For privacy enquiries or requests, contact us at:",
         ],
         list: ["Email: info@orvann.com", "Phone: +20 108 078 4465"],
       },
       {
-        heading: "Updates to this policy",
+        heading: "Updates to This Policy",
         paragraphs: [
-          "We may update this policy to reflect changes to the website, our data processing practices or legal requirements. We publish the updated version on this page with the date of the last update, and give additional notice where the nature of the change calls for it.",
+          "We may update this policy to reflect changes to the website, data processing practices or legal requirements. We will publish the updated version on this page with the date of the latest update and provide additional notice where the nature of the change requires it.",
         ],
       },
     ],
@@ -1114,10 +1112,10 @@ export const enPages: SiteContent["pages"] = {
     },
   ],
 
-  // The homepage's closing band (20 Nov 2026) closes the pages that have none of their own.
+  // The homepage's closing band (8 Dec 2026) closes the pages that have none of their own.
   cta: {
-    title: "Let’s start with what’s next.",
-    text: "Whether you are planning a new project or looking to grow your business, share your ambitions and challenges with us, and together we’ll uncover the opportunities and choose the right next step for your growth.",
+    title: "Let’s Build What’s Next",
+    text: "Whether you are planning a new project or developing an existing business, share your ambitions and challenges with us. Together, we can explore opportunities and identify the right next step for your growth.",
     primary: { label: "Let’s Talk About Your Business", href: "/contact-us/#project-form" },
   },
 };
