@@ -207,10 +207,8 @@ export type SiteContent = {
   closing: Cta;
 
   footer: {
-    /** The company's full name, beside the logo. */
+    /** The company's full name, in the copyright line. */
     name: string;
-    /** Lines under the name, in this language only. */
-    taglines: string[];
     explore: { title: string; links: Link[] };
     contact: { title: string; address: string };
     follow: string;

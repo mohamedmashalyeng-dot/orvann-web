@@ -238,7 +238,6 @@ export const en: SiteContent = {
 
   footer: {
     name: "ORVANN Integrated Solutions",
-    taglines: ["Your Growth Partner."],
     explore: {
       title: "Explore ORVANN",
       links: [

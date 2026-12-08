@@ -225,7 +225,6 @@ export const ar: SiteContent = {
 
   footer: {
     name: "أورفان للحلول المتكاملة",
-    taglines: ["شريكك في النمو والنجاح."],
     explore: {
       title: "استكشف أورفان",
       links: [

@@ -21,22 +21,6 @@
   max-width: 26rem;
 }
 
-.name {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-snug);
-}
-
-.tagline {
-  font-weight: var(--weight-medium);
-}
-
-.tagline + .tagline {
-  margin-block-start: calc(var(--space-4) * -1);
-  color: var(--text-muted);
-}
-
 .brandLink {
   display: inline-flex;
   min-height: 2.75rem;
