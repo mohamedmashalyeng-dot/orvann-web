@@ -17,6 +17,8 @@ type Props = {
   filters: { id: ProjectFilter; label: string; count: string }[];
   filterLabel: string;
   empty: string;
+  /** Each category's name; a card shows its project's main one under the title. */
+  categoryNames: Record<ProjectCategory, string>;
 };
 
 type FlipState = ReturnType<MotionRuntime["captureLayout"]>;
@@ -25,11 +27,11 @@ type Timeline = ReturnType<MotionRuntime["animateLayout"]>;
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
- * All projects, each its picture and its name only, filterable by category. Filters are toggle buttons (aria-pressed) and the
+ * All projects, each its picture, its name and its main category, filterable by category. Filters are toggle buttons (aria-pressed) and the
  * new count is announced politely. Once the motion runtime has loaded, cards glide to their
  * new places (GSAP Flip); before that, or with reduced motion, the grid simply updates.
  */
-export function ProjectsIndex({ locale, projects, filters, filterLabel, empty }: Props) {
+export function ProjectsIndex({ locale, projects, filters, filterLabel, empty, categoryNames }: Props) {
   const [active, setActive] = useState<ProjectFilter>("all");
   const gridRef = useRef<HTMLUListElement>(null);
   const motionRef = useRef<MotionRuntime | null>(null);
@@ -117,11 +119,16 @@ export function ProjectsIndex({ locale, projects, filters, filterLabel, empty }:
                     {/* Pointer shortcut to the same page as the title link (not a second tab stop). */}
                     <Link href={href} className={styles.mediaLink} tabIndex={-1} aria-hidden="true" />
                   </div>
-                  <h2 id={`project-${project.slug}`} className={cn("type-h3", styles.title)}>
-                    <Link href={href} className={styles.link}>
-                      {project.title}
-                    </Link>
-                  </h2>
+                  <div className={styles.caption}>
+                    <h2 id={`project-${project.slug}`} className={cn("type-h3", styles.title)}>
+                      <Link href={href} className={styles.link}>
+                        {project.title}
+                      </Link>
+                    </h2>
+                    {project.categories[0] && (
+                      <p className={styles.category}>{categoryNames[project.categories[0]]}</p>
+                    )}
+                  </div>
                 </article>
               </li>
             );

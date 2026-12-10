@@ -104,7 +104,7 @@ export const ar: SiteContent = {
       "نجمع بين الخبرة الاستشارية والقدرة التنفيذية، لنساعدك على تحويل الفرص إلى خطوات عملية تدعم نجاح أعمالك.",
     ],
     primaryCta: { label: "لنتحدث", href: "/ar/contact-us/" },
-    secondaryCta: { label: "اكتشف أعمالنا", href: "/ar/our-projects/" },
+    secondaryCta: { label: "استكشف حلولنا", href: "/ar/services/" },
   },
 
   // The section's heading follows ORVANN's mockups of 1 Dec 2026.

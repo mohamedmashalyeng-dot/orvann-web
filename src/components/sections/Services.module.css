@@ -1,14 +1,26 @@
-/* ---------- Head: label between rules, a short title, a few lines under it ----------
-   Centred over the grid of boxes below desktop; on desktop it starts the row, with the
-   label's rule running on to the far side. Under the title: the introduction's paragraphs on
-   desktop, the hint ("Choose a service…") below it. */
+/*
+ * The homepage's solutions (see Services.tsx). Phones: heading, the four steps, then the
+ * index of nine. Desktop: heading and steps hold the start column (sticky while the index
+ * scrolls past), the index fills the other.
+ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-7);
+  align-content: start;
+}
+
+/* ---------- Head: label, title, one line under it ---------- */
 
 .head {
   display: grid;
   gap: var(--space-4);
-  justify-items: center;
-  margin-block-end: var(--space-7);
-  text-align: center;
 }
 
 .label {
@@ -20,94 +32,57 @@
   color: var(--accent-text);
 }
 
-.label::before,
-.label::after {
+.label::before {
   content: "";
-  width: 2.5rem;
+  width: 1.75rem;
   height: 1px;
   background-color: currentColor;
 }
 
-/* Specific enough to size down .type-h2 whatever order the stylesheets load in. */
 .head .title {
-  font-size: var(--text-2xl);
+  max-width: 14ch;
   text-wrap: balance;
 }
 
-.intro,
-.hint {
-  max-width: 44rem;
+.intro {
+  max-width: 34rem;
   font-size: var(--text-lg);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text-muted);
 }
 
-.intro {
-  display: none;
-}
-
-@media (min-width: 64em) {
-  .head {
-    justify-items: start;
-    gap: var(--space-3);
-    text-align: start;
-  }
-
-  .label {
-    justify-self: stretch;
-    margin-block-end: var(--space-3);
-  }
-
-  .label::before {
-    width: 1.75rem;
-  }
-
-  .label::after {
-    flex: 1;
-    width: auto;
-    background-color: var(--line);
-  }
-
-  .intro {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .hint {
-    display: none;
-  }
-}
-
-/* ---------- How we work: four steps in one row ---------- */
+/* ---------- How we work: four numbered steps, one under the other ---------- */
 
 .process {
   display: grid;
-  gap: var(--space-5);
-  margin-block-start: var(--space-8);
+  gap: var(--space-4);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--line-strong);
 }
 
 .processLabel {
-  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
 }
 
 .steps {
   display: grid;
-  gap: var(--space-5) var(--grid-gap);
+  counter-reset: step;
 }
 
 .step {
   display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--space-3);
-  align-content: start;
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--line-strong);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--line);
 }
 
-.stepHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+.step:last-child {
+  border-block-end: 0;
 }
 
 .stepNumber {
@@ -117,28 +92,183 @@
   color: var(--accent-text);
 }
 
-.stepArrow {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex: none;
-  color: var(--accent-text);
+.stepText {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
 }
 
-.stepText {
+/* ---------- The index of solutions ---------- */
+
+.index {
+  border-block-start: 1px solid var(--line-strong);
+}
+
+.item {
+  border-block-end: 1px solid var(--line-strong);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.item[open] {
+  background-color: var(--surface-raised);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 4.5rem 2rem minmax(0, 1fr) 1.75rem;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 4.75rem;
+  padding: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .item:not([open]) .summary:hover {
+    background-color: var(--surface-raised);
+  }
+
+  .item:not([open]) .summary:hover .thumb img {
+    scale: 1.06;
+  }
+}
+
+.thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--line);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--duration-slow) var(--ease-standard);
+}
+
+.number {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+
+.name {
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
+  font-variation-settings: "wdth" var(--wdth-heading);
+  transition: color var(--duration-base) var(--ease-standard);
 }
 
-@media (min-width: 40em) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.item[open] .name,
+.item[open] .number {
+  color: var(--accent-text);
+}
+
+/* A plus drawn in two strokes; the vertical one folds away when the solution is open. */
+.plus {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0.7rem;
+  height: 1.5px;
+  background-color: currentColor;
+  translate: -50% -50%;
+  transition: rotate var(--duration-base) var(--ease-standard);
+}
+
+.plus::after {
+  rotate: 90deg;
+}
+
+.item[open] .plus {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.item[open] .plus::after {
+  rotate: 0deg;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0 var(--space-3) var(--space-6);
+}
+
+.text {
+  max-width: 40rem;
+  color: var(--text-muted);
+  line-height: var(--leading-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Phones: a smaller picture, and the number gives way to the name. */
+@media (max-width: 39.99em) {
+  .summary {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 1.75rem;
+    gap: var(--space-3);
+    padding-inline: var(--space-2);
+  }
+
+  .number {
+    display: none;
+  }
+
+  .body {
+    padding-inline: var(--space-2);
   }
 }
 
-@media (min-width: 48em) {
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+@media (min-width: 40em) {
+  .body {
+    /* The text lines up with the solution's name. */
+    padding-inline-start: calc(var(--space-3) + 4.5rem + 2rem + 2 * var(--space-4));
+  }
+}
+
+@media (min-width: 64em) {
+  .layout {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .aside {
+    grid-column: 1 / span 5;
+    position: sticky;
+    inset-block-start: calc(var(--header-offset) + var(--space-6));
+  }
+
+  .index {
+    grid-column: 7 / -1;
   }
 }

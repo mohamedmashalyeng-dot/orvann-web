@@ -43,6 +43,7 @@ export default async function ProjectsPage({ params }: LangParams) {
             filters={projectFilters(content)}
             filterLabel={page.filterLabel}
             empty={page.empty}
+            categoryNames={content.serviceNames}
           />
         </Reveal>
       </div>

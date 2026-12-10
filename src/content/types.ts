@@ -223,6 +223,10 @@ export type SiteContent = {
     about: {
       meta: PageMeta;
       intro: PageIntro;
+      /** The intro's button, down to how ORVANN works (#about-approach). */
+      howWeWork: Link;
+      /** The two lines that open how ORVANN works, beside a picture. */
+      statement: string[];
       approach: { title: string; paragraphs: string[] };
       value: { title: string; paragraphs: string[]; highlight: string; after: string[]; cta: Link };
       /** The expertise behind the solutions, beside a link to each solution's page. */
@@ -240,6 +244,10 @@ export type SiteContent = {
       discuss: Link;
       together: { title: string; paragraphs: string[]; closing: string };
       listTitle: string;
+      /** The line beside the list's title. */
+      listIntro: string;
+      /** The fold under each solution's card that opens its overview. */
+      overview: string;
       families: ServiceFamily[];
       /** Each solution's button to its own page. */
       exploreService: string;

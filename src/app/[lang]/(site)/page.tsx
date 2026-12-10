@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { localePath, type SiteContent } from "@/content";
 import { contentFor, type LangParams } from "@/content/server";
-import { flags, site, siteUrl } from "@/config/site";
+import { site, siteUrl } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/hero/Hero";
 import { Services } from "@/components/sections/Services";
-import { Work } from "@/components/sections/Work";
 import { VisionMission } from "@/components/sections/VisionMission";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { CtaBand } from "@/components/page/CtaBand";
@@ -39,15 +38,13 @@ function organizationJsonLd(content: SiteContent) {
 
 export default async function HomePage({ params }: LangParams) {
   const content = await contentFor(params);
-  const featured = content.projects.filter((project) => project.featured);
-
   return (
     <>
       <Hero
         hero={content.hero}
         announcement={content.launch.heroMessage}
         primary={content.hero.primaryCta}
-        secondary={flags.showWork ? content.hero.secondaryCta : undefined}
+        secondary={content.hero.secondaryCta}
       />
       <Services
         services={content.services}
@@ -55,10 +52,7 @@ export default async function HomePage({ params }: LangParams) {
         exploreLabel={content.pages.services.exploreService}
         discussLabel={content.pages.services.discuss.label}
       />
-      {flags.showWork && (
-        <Work locale={content.locale} work={content.work} projects={featured} />
-      )}
-      <VisionMission vision={content.vision} mission={content.mission} tone="tone-tint" />
+      <VisionMission vision={content.vision} mission={content.mission} layout="monogram" />
       <Philosophy philosophy={content.philosophy} />
       <CtaBand cta={content.closing} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationJsonLd(content) }} />

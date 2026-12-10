@@ -1,4 +1,5 @@
-.layout {
+.layout,
+.columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
@@ -28,8 +29,115 @@
 }
 
 @media (min-width: 64em) {
-  .layout {
+  .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--grid-gap);
+  }
+}
+
+/* ---------- On ORVANN blue, beside the monogram ----------
+   Two fine circles and a cross of hairlines sit behind, as construction lines around the
+   mark; the statements stack on the other side, each under a rule. */
+
+.feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.arc {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+}
+
+.arcLarge {
+  width: min(52rem, 70vw);
+  inset-block-start: 18%;
+  inset-inline-start: -14%;
+}
+
+.arcSmall {
+  width: min(30rem, 42vw);
+  inset-block-end: 36%;
+  inset-inline-start: 22%;
+}
+
+.stacked {
+  gap: var(--space-7);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+}
+
+.monogram {
+  display: block;
+  width: clamp(6.5rem, 4rem + 12vw, 15rem);
+  aspect-ratio: 475 / 411;
+  background-color: var(--color-white);
+  -webkit-mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
+  mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
+}
+
+.statements {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.stacked .title {
+  color: var(--text);
+}
+
+.stacked .text {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+  max-width: 40rem;
+}
+
+@media (max-width: 63.99em) {
+  .art {
+    justify-items: start;
+    min-height: 0;
+  }
+
+  .arcLarge {
+    width: 120%;
+    inset-block-start: 6%;
+  }
+
+  .arcSmall {
+    width: 70%;
+    inset-block-end: auto;
+    inset-block-start: -12%;
+  }
+}
+
+@media (min-width: 64em) {
+  .stacked {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: center;
+  }
+
+  .art {
+    grid-column: 1 / span 5;
+  }
+
+  .statements {
+    grid-column: 7 / -1;
   }
 }

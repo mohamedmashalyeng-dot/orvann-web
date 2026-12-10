@@ -109,7 +109,7 @@ export const en: SiteContent = {
       "By combining strategic expertise with hands-on execution, we turn opportunities into practical steps that move your business forward.",
     ],
     primaryCta: { label: "Let’s Talk", href: "/contact-us/" },
-    secondaryCta: { label: "Explore Our Work", href: "/our-projects/" },
+    secondaryCta: { label: "Explore Our Solutions", href: "/services/" },
   },
 
   // The section keeps the layout of ORVANN's mockups of 1 Dec 2026; its label, title and

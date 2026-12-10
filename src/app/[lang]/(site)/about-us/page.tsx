@@ -10,7 +10,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { VisionMission } from "@/components/sections/VisionMission";
 import { DirectionPhoto } from "@/components/visuals/DirectionPhoto";
 import { PageIntro } from "@/components/page/PageIntro";
-import { SectionHead } from "@/components/page/SectionHead";
 import { CtaBand } from "@/components/page/CtaBand";
 import styles from "./page.module.css";
 import { withDot } from "@/components/ui/Dot";
@@ -26,6 +25,8 @@ export default async function AboutPage({ params }: LangParams) {
   const content = await contentFor(params);
   const page = content.pages.about;
   const { serviceNames } = content;
+  const [approachLead, ...approachRest] = page.approach.paragraphs;
+  const [valueLead, ...valueRest] = page.value.paragraphs;
 
   return (
     <>
@@ -33,68 +34,95 @@ export default async function AboutPage({ params }: LangParams) {
         intro={page.intro}
         visual={<DirectionPhoto photo="egyptUae" priority className={styles.introPhoto} sizes="(min-width: 64em) 40vw, 92vw" />}
         visualClassName={styles.introVisual}
-      />
+      >
+        <ButtonLink href={page.howWeWork.href} variant="secondary" icon="arrow" className={styles.downButton}>
+          {page.howWeWork.label}
+        </ButtonLink>
+      </PageIntro>
 
-      {/* We start where you are. */}
-      <section className="tone-alt section" aria-labelledby="approach-title">
-        <div className={cn("container", styles.split)}>
-          <Reveal className={styles.splitHead}>
-            <h2 id="approach-title" className="type-h2" data-reveal="">
-              {withDot(page.approach.title)}
-            </h2>
-          </Reveal>
-          <Reveal className={styles.splitBody}>
-            {page.approach.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="type-lede" data-reveal="">
-                {paragraph}
-              </p>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Worth more than the sum of the services: where ORVANN adds value. After ORVANN's
-          website update report (Dec 2026): the title on a blue panel over the monogram, the
-          text beside it, and on desktop a second blue panel holding the monogram alone. */}
-      <section className="section" aria-labelledby="value-title">
-        <div className={cn("container", styles.valueRow)}>
-          <Reveal className={cn("tone-accent", styles.valuePanel)}>
-            <h2 id="value-title" className={cn("type-h2", styles.panelTitle)} data-reveal="">
-              {withDot(page.value.title)}
-            </h2>
-            <span className={styles.monogram} aria-hidden="true" />
-          </Reveal>
-          <Reveal className={cn(styles.splitBody, styles.valueBody)}>
-            {page.value.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="type-lede" data-reveal="">
-                {paragraph}
-              </p>
-            ))}
-            <p className={styles.highlight} data-reveal="">
-              {page.value.highlight}
-            </p>
-            {page.value.after.map((paragraph) => (
-              <p key={paragraph} className="type-lede" data-reveal="">
-                {paragraph}
-              </p>
-            ))}
-            <div data-reveal="">
-              <ButtonLink href={page.value.cta.href} icon="arrow">
-                {page.value.cta.label}
-              </ButtonLink>
-            </div>
-          </Reveal>
-          <div className={cn("tone-accent", styles.valuePanel, styles.monogramPanel)} aria-hidden="true">
-            <span className={styles.monogram} />
-          </div>
-        </div>
-      </section>
-
-      {/* The expertise behind the solutions, each solution linking to its page. */}
-      <section className="tone-alt section" aria-labelledby="expertise-title">
+      {/* How ORVANN works, laid out as ORVANN's identity refinement (Dec 2026): the two lines
+          that open it beside a picture, then where we start and where the value lies, as two
+          cards side by side. */}
+      <section id="about-approach" className="tone-alt section" aria-labelledby="approach-title">
         <div className="container">
-          <SectionHead id="expertise-title" title={page.expertise.title} />
-          <Reveal className={styles.who}>
+          <div className={styles.statementRow}>
+            <Reveal className={styles.statement}>
+              <p className={styles.statementLead} data-reveal="">
+                {page.statement[0]}
+              </p>
+              {page.statement.slice(1).map((paragraph) => (
+                <p key={paragraph} className="type-lede" data-reveal="">
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+            <Reveal className={styles.statementArt}>
+              <div data-reveal="">
+                <DirectionPhoto photo="curve" className={styles.statementPhoto} sizes="(min-width: 64em) 40vw, 92vw" />
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className={styles.cards}>
+            <article className={styles.card} data-reveal="">
+              <h2 id="approach-title" className={cn("type-h3", styles.cardTitle)}>
+                {withDot(page.approach.title)}
+              </h2>
+              <p className={styles.cardLead}>{approachLead}</p>
+              {approachRest.map((paragraph) => (
+                <p key={paragraph} className={styles.cardText}>
+                  {paragraph}
+                </p>
+              ))}
+            </article>
+            <article className={cn("tone-accent", styles.card, styles.cardAccent)} data-reveal="">
+              <span className={styles.cardMonogram} aria-hidden="true" />
+              <h2 id="value-title" className={cn("type-h3", styles.cardTitle)}>
+                {withDot(page.value.title)}
+              </h2>
+              <p className={styles.cardLead}>{valueLead}</p>
+              {valueRest.map((paragraph) => (
+                <p key={paragraph} className={styles.cardText}>
+                  {paragraph}
+                </p>
+              ))}
+              <p className={styles.highlight}>{page.value.highlight}</p>
+              {page.value.after.map((paragraph) => (
+                <p key={paragraph} className={styles.cardText}>
+                  {paragraph}
+                </p>
+              ))}
+              <div className={styles.cardAction}>
+                <ButtonLink href={page.value.cta.href} icon="arrow">
+                  {page.value.cta.label}
+                </ButtonLink>
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
+      <VisionMission vision={page.vision} mission={page.mission} tone="tone-accent" />
+
+      {/* The expertise behind the solutions: the title beside the text, then a link to each
+          solution's page, three across on desktop. */}
+      <section className="section" aria-labelledby="expertise-title">
+        <div className="container">
+          <div className={styles.split}>
+            <Reveal className={styles.splitHead}>
+              <h2 id="expertise-title" className="type-h2" data-reveal="">
+                {withDot(page.expertise.title)}
+              </h2>
+            </Reveal>
+            <Reveal className={styles.splitBody}>
+              {page.expertise.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="type-lede" data-reveal="">
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+          </div>
+          <Reveal>
             <ol className={styles.capabilityLinks}>
               {serviceIds.map((id, index) => (
                 <li key={id} data-reveal="">
@@ -108,23 +136,19 @@ export default async function AboutPage({ params }: LangParams) {
                 </li>
               ))}
             </ol>
-            <div className={styles.paragraphs} data-reveal="">
-              {page.expertise.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="type-lede">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
           </Reveal>
         </div>
       </section>
 
-      <VisionMission vision={page.vision} mission={page.mission} tone="tone-tint" />
-
-      <section className="section" aria-labelledby="commitments-title">
-        <div className="container">
-          <SectionHead id="commitments-title" title={page.commitments.title} />
-          <Reveal>
+      {/* Our commitments: the title beside them, two by two. */}
+      <section className="tone-alt section" aria-labelledby="commitments-title">
+        <div className={cn("container", styles.split)}>
+          <Reveal className={styles.splitHead}>
+            <h2 id="commitments-title" className="type-h2" data-reveal="">
+              {withDot(page.commitments.title)}
+            </h2>
+          </Reveal>
+          <Reveal className={styles.splitBody}>
             <ul className={styles.values}>
               {page.commitments.items.map((item, index) => (
                 <li key={item.title} className={styles.value} data-reveal="">
@@ -132,7 +156,7 @@ export default async function AboutPage({ params }: LangParams) {
                     {pad(index + 1)}
                   </span>
                   <h3 className={styles.valueTitle}>{item.title}</h3>
-                  <p className="type-lede">{item.text}</p>
+                  <p>{item.text}</p>
                 </li>
               ))}
             </ul>

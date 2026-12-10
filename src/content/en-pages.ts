@@ -19,12 +19,15 @@ export const enPages: SiteContent["pages"] = {
     intro: {
       label: "About ORVANN",
       title: "A Broader Perspective on Your Business",
-      lede: "Every business has room to grow. Recognising and realising that potential takes more than expertise in a single field.",
       body: [
         "ORVANN is a business strategy and development company offering integrated solutions that combine advisory, commercial, creative and digital expertise to help businesses overcome challenges and make the most of new opportunities.",
-        "We believe business success comes not from isolated solutions, but from how those solutions work together towards your goals. That is why we offer a partnership that connects strategic thinking with practical execution and evolves with your business.",
       ],
     },
+    howWeWork: { label: "How We Work", href: "#about-approach" },
+    statement: [
+      "Every business has room to grow. Recognising and realising that potential takes more than expertise in a single field.",
+      "We believe business success comes not from isolated solutions, but from how those solutions work together towards your goals. That is why we offer a partnership that connects strategic thinking with practical execution and evolves with your business.",
+    ],
     approach: {
       title: "We Start Where You Are. We Focus on Where You Want to Go.",
       paragraphs: [
@@ -101,9 +104,6 @@ export const enPages: SiteContent["pages"] = {
       label: "Integrated Solutions",
       title: "Different Expertise. One Connected Approach.",
       lede: "Every business has its own challenges and opportunities, and every stage brings different requirements. At ORVANN, we look at your objectives as a whole to help you identify what your business needs and choose the right solutions.",
-      body: [
-        "Whether you need a specialised service or several connected solutions, we bring together the right expertise and work with you to turn it into action that supports your growth.",
-      ],
     },
     explore: { label: "Explore Our Solutions", href: "#solutions" },
     discuss: { label: "Discuss Your Needs", href: "/contact-us/#project-form" },
@@ -117,6 +117,8 @@ export const enPages: SiteContent["pages"] = {
         "At ORVANN, we connect services not simply because we can offer them, but because an integrated approach may be the best solution for your business.",
     },
     listTitle: "Explore Our Solutions",
+    listIntro: "Whether you need a specialised service or several connected solutions, we bring together the right expertise and work with you to turn it into action that supports your growth.",
+    overview: "Service overview",
     exploreService: "Explore Service",
     servicePage: {
       back: "All solutions",

@@ -2,56 +2,125 @@
   color: var(--accent-text);
 }
 
-/* ---------- Expertise: the solutions beside the text ---------- */
+/* The intro's button, down to how ORVANN works. */
+.downButton svg {
+  rotate: calc(90deg * var(--dir));
+}
 
-.who {
+/* ---------- How we work: the opening lines beside a picture ---------- */
+
+.statementRow {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
-}
-
-.capabilityLinks {
-  display: grid;
-  border-block-start: 1px solid var(--line-strong);
-}
-
-.capabilityLink {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) 1.25rem;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  padding-block: var(--space-4);
-  border-block-end: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
+  margin-block-end: var(--space-8);
 }
 
-.capabilityName {
+.statement {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.statementLead {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-variation-settings: "wdth" var(--wdth-heading);
+  text-wrap: balance;
+}
+
+.statement :global(.type-lede) {
+  max-width: 40rem;
+  color: var(--text-muted);
+}
+
+.statementPhoto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.statementPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Where we start, and where the value lies: two cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--color-blue);
+  background-color: var(--surface-raised);
+}
+
+.cardAccent {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+}
+
+.cardTitle {
+  max-width: 18ch;
+  margin-block-end: var(--space-2);
+}
+
+.cardLead {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+.cardText {
+  color: var(--text-muted);
+}
+
+.cardAccent .cardText {
+  color: var(--text);
+}
+
+.cardAction {
+  margin-block-start: var(--space-3);
+}
+
+/* The monogram in a deeper blue, rising from the card's corner behind the text. */
+.cardMonogram {
+  position: absolute;
+  z-index: -1;
+  inset-block-end: -18%;
+  inset-inline-end: -12%;
+  width: 62%;
+  aspect-ratio: 475 / 411;
+  background-color: var(--color-blue-ink);
+  -webkit-mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
+  mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
+  opacity: 0.7;
+}
+
+/* The line the card turns on, set apart. */
+.highlight {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--accent-text);
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   font-variation-settings: "wdth" var(--wdth-heading);
-}
-
-.capabilityIcon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--text-muted);
-  transition:
-    color var(--duration-base) var(--ease-standard),
-    translate var(--duration-base) var(--ease-standard);
-}
-
-.capabilityLink:hover .capabilityIcon,
-.capabilityLink:focus-visible .capabilityIcon {
-  color: var(--accent-text);
-  translate: calc(0.25em * var(--dir)) 0;
-}
-
-.paragraphs {
-  display: grid;
-  gap: var(--space-4);
 }
 
 /* ---------- Title beside text ---------- */
@@ -72,160 +141,128 @@
   align-content: start;
 }
 
-/* ---------- Worth more than the sum of the services ----------
-   The title on a blue panel with the monogram rising from its foot (in a deeper blue and
-   cut off by the panel's edge), the text beside it, and on desktop a second blue panel with
-   the monogram alone, closing the row. */
-.valueRow {
+.splitBody > :global(.type-lede) {
+  color: var(--text-muted);
+}
+
+/* ---------- Expertise: a link to each solution, three across ---------- */
+
+.capabilityLinks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
+  column-gap: var(--grid-gap);
+  margin-block-start: var(--space-8);
+  border-block-start: 1px solid var(--line-strong);
 }
 
-.valuePanel {
-  position: relative;
-  overflow: hidden;
+.capabilityLink {
   display: grid;
-  align-content: start;
-  min-height: clamp(18rem, 12rem + 24vw, 30rem);
-  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  height: 100%;
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
 }
 
-.panelTitle {
-  position: relative;
-  z-index: 1;
-  max-width: 14ch;
-}
-
-.monogram {
-  position: absolute;
-  inset-block-start: 44%;
-  inset-inline-end: -8%;
-  width: 92%;
-  aspect-ratio: 475 / 411;
-  background-color: var(--color-blue-ink);
-  -webkit-mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
-  mask: url("/brand/orvann-monogram.png") center / contain no-repeat;
-}
-
-.monogramPanel {
-  display: none;
-}
-
-.monogramPanel .monogram {
-  inset-block-start: auto;
-  inset-block-end: -22%;
-  inset-inline-end: -18%;
-  width: 120%;
-}
-
-.valueBody {
-  align-content: center;
-}
-
-/* The line the section turns on, set apart in the accent colour. */
-.highlight {
-  padding-inline-start: var(--space-4);
-  border-inline-start: 2px solid var(--accent-text);
+.capabilityName {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: var(--text-lg);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   font-variation-settings: "wdth" var(--wdth-heading);
+  transition: color var(--duration-base) var(--ease-standard);
 }
 
-/* ---------- Values ---------- */
+.capabilityIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-muted);
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    translate var(--duration-base) var(--ease-standard);
+}
+
+.capabilityLink:hover .capabilityName,
+.capabilityLink:focus-visible .capabilityName,
+.capabilityLink:hover .capabilityIcon,
+.capabilityLink:focus-visible .capabilityIcon {
+  color: var(--accent-text);
+}
+
+.capabilityLink:hover .capabilityIcon,
+.capabilityLink:focus-visible .capabilityIcon {
+  translate: calc(0.25em * var(--dir)) 0;
+}
+
+/* ---------- Commitments: two by two ---------- */
 
 .values {
   display: grid;
-  border-block-start: 1px solid var(--line-strong);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--grid-gap);
 }
 
 .value {
   display: grid;
   gap: var(--space-3);
-  padding-block: var(--space-6);
-  border-block-end: 1px solid var(--line);
+  align-content: start;
+  padding-block-start: var(--space-5);
+  border-block-start: 2px solid var(--color-blue);
 }
 
 .valueTitle {
   font-family: var(--font-headline);
-  font-size: var(--text-3xl);
+  font-size: var(--text-xl);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-heading);
+  line-height: var(--leading-snug);
   letter-spacing: var(--tracking-headline);
   overflow-wrap: anywhere;
 }
 
 .value p {
-  color: var(--text);
+  color: var(--text-muted);
+}
+
+@media (min-width: 40em) {
+  .capabilityLinks,
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 64em) {
-  .who {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-  }
-
-  .capabilityLinks {
-    grid-column: 1 / span 7;
-  }
-
-  .paragraphs {
-    grid-column: 9 / -1;
-    align-content: start;
-  }
-
+  .statementRow,
   .split {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
     column-gap: var(--grid-gap);
+  }
+
+  .statement {
+    grid-column: 1 / span 6;
+  }
+
+  .statementArt {
+    grid-column: 8 / -1;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .splitHead {
     grid-column: 1 / span 5;
   }
 
-  .valueRow {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-    align-items: stretch;
-  }
-
-  .valuePanel {
-    grid-column: 1 / span 4;
-  }
-
-  /* Doubled to beat .splitBody's columns, set further down. */
-  .valueBody.valueBody {
-    grid-column: 5 / span 5;
-    padding-inline: var(--space-4);
-  }
-
-  .monogramPanel {
-    display: block;
-    grid-column: 10 / -1;
-  }
-
   .splitBody {
     grid-column: 7 / -1;
   }
 
-  .value {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-    align-items: baseline;
-  }
-
-  .value > .number {
-    grid-column: 1 / span 1;
-  }
-
-  .valueTitle {
-    grid-column: 2 / span 5;
-  }
-
-  .value p {
-    grid-column: 8 / -1;
+  .capabilityLinks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
