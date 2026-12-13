@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { contentFor, type LangParams } from "@/content/server";
 import { analyticsId, flags, googleSiteVerification, publishedLocales, siteUrl } from "@/config/site";
 import { analyticsScript } from "@/lib/analytics";
-import { DEFAULT_THEME, THEME_COLORS, themeScript } from "@/theme/theme";
-import { TransitionShell } from "@/components/layout/TransitionShell";
-import { MotionRuntime } from "@/components/motion/MotionRuntime";
-import "lenis/dist/lenis.css";
-import "@/styles/tokens.css";
-import "../globals.css";
+import { DEFAULT_THEME, themeScript } from "@/theme/theme";
 
 // English text and labels (ORVANN's new direction: Inter for body, subheadings and captions).
 const inter = Inter({
@@ -36,10 +32,21 @@ const instrument = Instrument_Serif({
   preload: false,
 });
 
-// Arabic text is set in Thmanyah Sans, declared with @font-face in globals.css: its files
-// stay off GitHub (licence), so next/font cannot bundle them.
+// Arabic text on the site's pages: Cairo (SIL Open Font License), the very file ORVANN's
+// reference site uses. It holds Arabic only, so Latin text in Arabic pages falls back to Arial,
+// as there (no metric-adjusted fallback). The standalone Careers page keeps Thmanyah Sans,
+// declared with @font-face in globals.css. Only Arabic text asks for it.
+const cairo = localFont({
+  src: "../fonts/cairo-ar.woff2",
+  weight: "400 900",
+  style: "normal",
+  variable: "--font-cairo",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
 
-const fontVariables = [inter, archivo, instrument].map((font) => font.variable).join(" ");
+const fontVariables = [inter, archivo, instrument, cairo].map((font) => font.variable).join(" ");
 
 // Only the published languages are built; anything else under the language segment is a 404.
 export const dynamicParams = false;
@@ -63,14 +70,13 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   };
 }
 
+// The header's navy, as on ORVANN's reference site.
 export const viewport: Viewport = {
-  themeColor: THEME_COLORS[DEFAULT_THEME],
+  themeColor: "#090c13",
 };
 
-// The document itself: fonts, theme, skip link, the page-transition curtain and motion.
-// The header, footer and WhatsApp shortcut are the site's own pages' chrome
-// ((site)/layout.tsx); a standalone page such as Careers renders without them, and each
-// page group supplies the <main id="main"> the skip link points at.
+// The document itself: fonts and theme. Each page brings its own frame and skip link: the
+// site's pages render src/components/site/SiteShell, the standalone Careers page its own.
 // suppressHydrationWarning: the theme script may change data-theme before React hydrates.
 export default async function RootLayout({ children, params }: Readonly<{ children: React.ReactNode }> & LangParams) {
   const content = await contentFor(params);
@@ -88,12 +94,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body id="top" className="tone-base">
-        <a id="skip-link" className="skip-link" href="#main">
-          {content.a11y.skipToContent}
-        </a>
         {children}
-        <TransitionShell />
-        <MotionRuntime />
         {analyticsId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />

@@ -52,8 +52,8 @@ const servicePages = {
   events: ["/services/exhibitions-conferences-events/", "unsure"],
   craft: ["/services/bespoke-craftsmanship/", "unsure"],
 };
-// Solutions whose stories draw on a case study (cases[].projects in the content).
-const withCaseStudies = ["strategy", "projects", "marketing", "digital", "ecommerce", "events"];
+// Every solution's page shows a case study from it (src/content/pages/<lang>/services/).
+const withCaseStudies = Object.keys(servicePages);
 
 const text = (fragment) => fragment.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const decode = (value) => value.replace(/&amp;/g, "&");
@@ -78,7 +78,9 @@ test("the build contains every published page, in every published language", () 
   }
   for (const prefix of inBuiltLocales(["/our-projects/", "/ar/our-projects/"])) {
     const studies = [...pages.keys()].filter((path) => path.startsWith(prefix) && path !== prefix);
-    assert.equal(studies.length, work ? 6 : 0, `${prefix}: expected ${work ? 6 : "no"} case studies`);
+    // Six on the Our Work page, and the craft collection and the airshow supply, which the
+    // solution pages link to.
+    assert.equal(studies.length, work ? 8 : 0, `${prefix}: expected ${work ? 8 : "no"} case studies`);
   }
   const english = [...pages.keys()].filter((path) => localeOf(path) === "en");
   const arabicPages = [...pages.keys()].filter((path) => localeOf(path) === "ar");
@@ -118,7 +120,7 @@ test("every page links to its other-language version and lists hreflang alternat
 test("every page has exactly one h1; the homepages carry the approved headline", () => {
   eachPage((html) => assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "expected one h1"));
   const headline = (path) => text(pages.get(path).html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]);
-  assert.equal(headline("/"), "Strategic Thinking. Integrated Solutions.");
+  assert.equal(headline("/"), "Your Growth Partner");
   if (arabic) assert.equal(headline("/ar/"), "شريكك في النمو والنجاح");
 });
 
@@ -164,11 +166,14 @@ test("every internal link leads to a page that exists, in the page's own languag
 });
 
 test("contact channels are real, working link formats", () => {
-  for (const path of inBuiltLocales(["/", "/contact-us/", "/ar/", "/ar/contact-us/"])) {
-    const { html } = pages.get(path);
-    assert.ok(/href="mailto:info@orvann\.com"/.test(html), `${path}: email link missing`);
-    assert.ok(/href="tel:\+201097772331"/.test(html), `${path}: phone link missing`);
-    assert.ok(/href="https:\/\/wa\.me\/201097772331"/.test(html), `${path}: WhatsApp link missing`);
+  // Every site page's footer carries the email and phone; Contact adds WhatsApp.
+  eachPage((html, path) => {
+    if (standalone(path)) return;
+    assert.ok(/href="mailto:info@orvann\.com"/.test(html), "email link missing");
+    assert.ok(/href="tel:\+201097772331"/.test(html), "phone link missing");
+  });
+  for (const path of inBuiltLocales(["/contact-us/", "/ar/contact-us/"])) {
+    assert.ok(/href="https:\/\/wa\.me\/201097772331"/.test(pages.get(path).html), `${path}: WhatsApp link missing`);
   }
 });
 
@@ -308,35 +313,37 @@ test("the homepage no longer shows the numbers strip", () => {
   }
 });
 
-test("the homepage follows ORVANN's copy of 20 Nov 2026: nine solutions, no logo strip, four projects off it", () => {
+test("the homepage follows ORVANN's reference site: nine solutions, no logo strip, no numbers", () => {
   for (const path of inBuiltLocales(["/", "/ar/"])) {
     const html = pages.get(path).html;
-    const services = html.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] ?? "";
-    assert.equal([...services.matchAll(/<h3\b[^>]*class="[^"]*type-h3/g)].length, 9, `${path}: expected nine solutions`);
+    const services = html.match(/<section class="section services" id="services">[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.equal([...services.matchAll(/<article class="service-card">/g)].length, 9, `${path}: expected nine solutions`);
     assert.ok(!/aria-labelledby="clients-title"/.test(html), `${path}: the client logo strip should be gone`);
-    for (const slug of ["al-nour-optics", "sami-alsalmi-law-office", "rgc-brokerage", "al-marefah-tech"]) {
-      assert.ok(!html.includes(`/our-projects/${slug}/`), `${path}: ${slug} should be off the homepage`);
-    }
   }
 });
 
-test("the UAE flight lives in the homepage hero; site pages keep the intro and standalone pages have no chrome", () => {
+test("every page sits in the site's frame and marks its place; standalone pages have no frame", () => {
+  const section = (path) => path.replace(/^\/ar/, "").split("/")[1] || "";
   eachPage((html, path) => {
-    assert.ok(!/Coming soon to the UAE|قريبًا في الإمارات/.test(html), `${path}: outdated UAE announcement`);
     if (standalone(path)) {
-      assert.ok(!/data-launch-intro|orvann-intro|id="site-footer"|<header\b[^>]*site-header/.test(html), `${path}: site chrome on a standalone page`);
-      assert.ok(!/data-hero-flight/.test(html), `${path}: hero flight on a standalone page`);
+      assert.ok(!/<header\b[^>]*site-header|class="site-footer"/.test(html), "site chrome on a standalone page");
       return;
     }
-    assert.ok(/data-launch-intro/.test(html), `${path}: launch intro missing`);
-    assert.ok(/orvann-intro/.test(html), `${path}: launch intro script missing`);
-    const hero = html.match(/<section\b[^>]*data-hero-stage[^>]*>[\s\S]*?<\/section>/)?.[0];
-    if (path === "/" || path === "/ar/") {
-      assert.ok(hero?.includes('data-hero-flight=""'), `${path}: flight missing from the hero`);
-      assert.ok(hero.includes(path === "/ar/" ? "أورفان الآن في الإمارات" : "ORVANN. Now in the UAE."), `${path}: UAE presence message missing`);
-    } else {
-      assert.ok(!/data-hero-flight/.test(html), `${path}: homepage flight on an inner page`);
+    assert.ok(/<header class="site-header">/.test(html) && /<footer class="site-footer">/.test(html), "header or footer missing");
+    // The header's current tab is the page's section (Home, About, Solutions, Our Work, Contact).
+    const current = [...html.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)].map(([tag]) => tag.match(/href="([^"]+)"/)[1]);
+    if (section(path) === "privacy-policy") assert.equal(current.length, 0, "no tab is current on the privacy policy");
+    else {
+      assert.equal(current.length, 1, "expected one current tab");
+      const tab = current[0].replace(/^\/ar/, "").split("/")[1] || "";
+      assert.equal(tab, section(path), "the current tab is another section");
     }
+    // Every page opens with a banner that names it (its one h1).
+    // (Our Work's banner is its title block; Contact's sits in a wrapper beside the form.)
+    assert.ok(
+      /<main\b[^>]*>\s*(<div style="display:contents">\s*)?<(section|header) class="[^"]*(hero|works-intro)[^"]*"/.test(html),
+      "the page does not open with its banner",
+    );
   });
 });
 
@@ -365,7 +372,7 @@ test("every solution page leads to the form with its topic chosen, and to the wo
       const contact = localeOf(path) === "ar" ? "/ar/contact-us/" : "/contact-us/";
       assert.ok(html.includes(`href="${contact}?need=${topic}#project-form"`), `${path}: no link to the form for ${id}`);
       if (work && withCaseStudies.includes(id)) {
-        assert.ok(/href="(\/ar)?\/our-projects\/[^"]+\/"/.test(html), `${path}: no related case study`);
+        assert.ok(/href="(\/ar)?\/our-projects\/[^"#]+\/(#[^"]+)?"/.test(html), `${path}: no related case study`);
       }
     }
   }

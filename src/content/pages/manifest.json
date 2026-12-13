@@ -1,0 +1,347 @@
+{
+  "services": [
+    "business-strategy-development",
+    "project-management-launch",
+    "marketing-advertising",
+    "software-digital-solutions",
+    "business-representation-brokerage",
+    "import-export-supply",
+    "e-commerce",
+    "exhibitions-conferences-events",
+    "bespoke-craftsmanship"
+  ],
+  "projects": [
+    "al-nour-optics",
+    "bespoke-craft-collection",
+    "eagles-real-estate-development",
+    "el-alamein-airshow-supply",
+    "intro",
+    "roshan-masr",
+    "tucano-2",
+    "west-development"
+  ],
+  "pages": {
+    "en": {
+      "/": {
+        "kind": "home",
+        "mainClass": "",
+        "title": "ORVANN Integrated Solutions | Your Growth Partner",
+        "description": "At ORVANN Integrated Solutions, we understand your business, identify its challenges and uncover opportunities for growth, then we develop strategies and solutions built around your goals."
+      },
+      "about-us": {
+        "kind": "inner",
+        "mainClass": "",
+        "title": "About ORVANN | Business Strategy & Development",
+        "description": "ORVANN is a business strategy and development company offering integrated solutions that combine advisory, commercial, creative and digital expertise."
+      },
+      "services": {
+        "kind": "inner",
+        "mainClass": "",
+        "title": "ORVANN Integrated Solutions | Different Expertise, One Connected Approach",
+        "description": "Nine integrated solutions from ORVANN: business strategy, project management, marketing, software and digital solutions, commercial brokerage, supply, e-commerce, events and bespoke craftsmanship."
+      },
+      "services/business-strategy-development": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Business Strategy & Development | ORVANN",
+        "description": "Business establishment and development, market entry and expansion strategies, service and commercial opportunity development, and strategic business positioning with ORVANN."
+      },
+      "services/project-management-launch": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Project Management & Launch | ORVANN",
+        "description": "Project launch management, project realignment and course correction, integrated execution management and transition management with ORVANN."
+      },
+      "services/marketing-advertising": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Marketing & Advertising Management | ORVANN",
+        "description": "Marketing strategy and brand development, digital presence, advertising campaigns and digital marketing, creative and marketing production, and integrated marketing management with ORVANN."
+      },
+      "services/software-digital-solutions": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Software Development & Digital Solutions | ORVANN",
+        "description": "Website design and development, custom software and systems, systems and branch integration, e-commerce platforms, and digital optimisation and upgrades with ORVANN."
+      },
+      "services/business-representation-brokerage": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Business Representation & Commercial Brokerage | ORVANN",
+        "description": "Corporate representation, business relationships and partnerships, commercial brokerage, sales management support and start-up representation with ORVANN."
+      },
+      "services/import-export-supply": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Import, Export & Supply Solutions | ORVANN",
+        "description": "Corporate and project supplies, product research and sourcing, custom product development, manufacturing coordination and post-delivery support with ORVANN."
+      },
+      "services/e-commerce": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "E-Commerce Solutions | ORVANN",
+        "description": "E-commerce store design and development, product organisation and presentation, shopping experience optimisation, operations integration and e-commerce marketing with ORVANN."
+      },
+      "services/exhibitions-conferences-events": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Exhibitions, Conferences & Events Management | ORVANN",
+        "description": "International exhibition management, exhibition stand design and production, launch events, corporate events and conferences, and internal events with ORVANN."
+      },
+      "services/bespoke-craftsmanship": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Bespoke Artistry & Heritage Craftsmanship | ORVANN",
+        "description": "Exclusive art and object design, precious and decorative metalwork, wood and stone craftsmanship, and Egyptian heritage-inspired designs, fully bespoke with ORVANN."
+      },
+      "our-projects": {
+        "kind": "rest",
+        "mainClass": "works-index",
+        "title": "ORVANN’s Work | Different Challenges, Tailored Solutions",
+        "description": "Explore ORVANN’s projects in strategy, project management, marketing, digital solutions, e-commerce, exhibitions and events."
+      },
+      "our-projects/al-nour-optics": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "Al Nour Optical Case Study | ORVANN",
+        "description": "Al Nour Optical needed to coordinate stock and sales across three shops. ORVANN developed a system that tied shop operations to online selling so e-commerce could work as part of the existing business."
+      },
+      "our-projects/bespoke-craft-collection": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "Bespoke craft collection | ORVANN",
+        "description": "A selection of ORVANN’s craft work showing how an idea becomes a piece with carefully chosen details and materials, from metalwork to wood and stone."
+      },
+      "our-projects/eagles-real-estate-development": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "Eagles Developments Case Study | ORVANN",
+        "description": "ORVANN began by rebuilding Eagles Developments’ marketing and digital presence. Once the channels and brand were aligned, the partnership continued to support each project at the stage it had reached."
+      },
+      "our-projects/el-alamein-airshow-supply": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "El Alamein International Airshow | ORVANN",
+        "description": "ORVANN helped supply custom promotional products for the Egypt International Airshow in El Alamein. The scope included concept development, manufacturing, supply and post-delivery follow-up."
+      },
+      "our-projects/intro": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "Intro Case Study | ORVANN",
+        "description": "INTRO Mall is Roshan Masr’s first project, bringing together retail, offices and medical spaces. ORVANN developed its identity from the core idea through to the public launch and applied it across the materials that introduced the project."
+      },
+      "our-projects/roshan-masr": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "Roshan Masr Case Study | ORVANN",
+        "description": "ORVANN managed the launch phase for Roshan Masr and its first project, INTRO Mall. Preparing for launch meant addressing existing issues across the brand, marketing and the places audiences would encounter the company."
+      },
+      "our-projects/tucano-2": {
+        "kind": "rest",
+        "mainClass": "tucano-case",
+        "title": "Tucano Case Study | ORVANN",
+        "description": "A long-term strategic partnership that began with Tucano’s market-entry strategy and grew to encompass its brand and plans for international expansion."
+      },
+      "our-projects/west-development": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "WEST Development | ORVANN",
+        "description": "WEST Development selected ORVANN as a partner in establishing its commercial presence and developing the business. ORVANN represented the company in dealings with external organisations and helped coordinate sales activities."
+      },
+      "contact-us": {
+        "kind": "rest",
+        "mainClass": "",
+        "contact": {
+          "formTitle": "Tell Us About Your Business",
+          "directTitle": "Prefer to Get in Touch Directly?",
+          "links": [
+            {
+              "label": "WhatsApp",
+              "value": "+20 109 777 2331",
+              "href": "https://wa.me/201097772331"
+            },
+            {
+              "label": "Call Us",
+              "value": "+20 109 777 2331",
+              "href": "tel:+201097772331"
+            },
+            {
+              "label": "Email",
+              "value": "info@orvann.com",
+              "href": "mailto:info@orvann.com"
+            }
+          ]
+        },
+        "title": "Contact ORVANN | Book Your Free Discovery Session",
+        "description": "Planning to launch a project or looking for solutions to business challenges? Start with a free discovery session with ORVANN, with no obligation to proceed."
+      },
+      "privacy-policy": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "Privacy Policy | ORVANN",
+        "description": "How ORVANN handles personal information received through its website and related communication channels."
+      }
+    },
+    "ar": {
+      "/": {
+        "kind": "home",
+        "mainClass": "",
+        "title": "أورفان للحلول المتكاملة | شريكك في النمو والنجاح",
+        "description": "في أورفان للحلول المتكاملة، نفهم أعمالك، ونحلل تحدياتك، ونكتشف فرص نموك، لنقدم لك الاستراتيجيات والحلول التي تناسب أهدافك."
+      },
+      "about-us": {
+        "kind": "inner",
+        "mainClass": "",
+        "title": "عن أورفان | شركة متخصصة في استراتيجية وتطوير الأعمال",
+        "description": "أورفان شركة متخصصة في استراتيجية وتطوير الأعمال، تقدم حلولًا متكاملة تجمع بين الخبرة الاستشارية والقدرات التجارية والإبداعية والرقمية."
+      },
+      "services": {
+        "kind": "inner",
+        "mainClass": "",
+        "title": "حلول أورفان المتكاملة | خبرات مختلفة تتكامل من أجل أعمالك",
+        "description": "تسعة حلول متكاملة من أورفان: الاستراتيجية وتطوير الأعمال، وإدارة المشاريع، والتسويق، والحلول الرقمية، والوساطة التجارية، والتوريدات، والتجارة الإلكترونية، والفعاليات، والإنتاج الحرفي."
+      },
+      "services/business-strategy-development": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "استراتيجية وتطوير الأعمال | أورفان",
+        "description": "تأسيس وتطوير الأعمال، واستراتيجيات دخول الأسواق والتوسع، وتطوير الخدمات والفرص التجارية، والتموضع الاستراتيجي للأعمال مع أورفان."
+      },
+      "services/project-management-launch": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "إدارة المشاريع والإطلاق | أورفان",
+        "description": "إدارة إطلاق المشروعات، وإعادة توجيه المشروعات وتصحيح المسار، وإدارة التنفيذ المتكامل والمراحل الانتقالية مع أورفان."
+      },
+      "services/marketing-advertising": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "إدارة التسويق والدعاية | أورفان",
+        "description": "الاستراتيجية التسويقية وتطوير العلامة التجارية، والحضور الرقمي، والحملات الإعلانية، والإبداع والإنتاج التسويقي، وإدارة التسويق المتكامل مع أورفان."
+      },
+      "services/software-digital-solutions": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "البرمجة والحلول الرقمية | أورفان",
+        "description": "تصميم وتطوير المواقع الإلكترونية، والأنظمة والحلول البرمجية، وربط الأنظمة والفروع، والمتاجر الإلكترونية، وتطوير الحلول الرقمية القائمة مع أورفان."
+      },
+      "services/business-representation-brokerage": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "تمثيل الشركات والوساطة التجارية | أورفان",
+        "description": "التمثيل التجاري للشركات، وتطوير العلاقات والشراكات، والوساطة وتيسير الفرص التجارية، ودعم إدارة المبيعات، وتمثيل المشروعات الناشئة مع أورفان."
+      },
+      "services/import-export-supply": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "الاستيراد والتصدير والتوريدات | أورفان",
+        "description": "التوريدات للشركات والمشروعات، والبحث عن المنتجات ومصادر التوريد، وتطوير المنتجات حسب الطلب، والتصنيع والتجهيز، ومتابعة ما بعد التسليم مع أورفان."
+      },
+      "services/e-commerce": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "التجارة الإلكترونية | أورفان",
+        "description": "إنشاء وتطوير المتاجر الإلكترونية، وتنظيم وعرض المنتجات، وتحسين تجربة التسوق، وربط المتجر بعمليات أعمالك وتطوير حضوره التسويقي مع أورفان."
+      },
+      "services/exhibitions-conferences-events": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "المؤتمرات والمعارض والفعاليات | أورفان",
+        "description": "إدارة المشاركات في المعارض الدولية، وتصميم وتجهيز الأجنحة، وحفلات إطلاق المشروعات، والفعاليات المؤسسية والداخلية مع أورفان."
+      },
+      "services/bespoke-craftsmanship": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "التصميم والإنتاج الحرفي الحصري | أورفان",
+        "description": "قطع فنية حصرية، ومشغولات من الذهب والفضة والنحاس، وأعمال خشبية وحجرية، وتصميمات مستوحاة من التراث المصري تُنفذ حسب الطلب مع أورفان."
+      },
+      "our-projects": {
+        "kind": "rest",
+        "mainClass": "works-index",
+        "title": "أعمال أورفان | مشروعات مختلفة وحلول مصممة لكل تحدٍ",
+        "description": "استكشف مشروعات أورفان في الاستراتيجية وإدارة المشاريع والتسويق والحلول الرقمية والتجارة الإلكترونية والمعارض والفعاليات."
+      },
+      "our-projects/al-nour-optics": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "دراسة حالة Al Nour Optical | أورفان",
+        "description": "واجهت النور للبصريات تحدّي تنسيق المخزون والمبيعات بين ثلاثة متاجر. طوّرت أورفان حلًا يربط عمليات الفروع بقناة البيع الإلكتروني، بحيث يعمل المتجر كجزء من النشاط القائم."
+      },
+      "our-projects/bespoke-craft-collection": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "مجموعة الأعمال الحرفية | ORVANN",
+        "description": "مجموعة من أعمال أورفان الحرفية توضح كيف تتحوّل الفكرة إلى قطعة بتفاصيل وخامات مختارة، من المشغولات المعدنية إلى القطع الخشبية والحجرية."
+      },
+      "our-projects/eagles-real-estate-development": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "دراسة حالة Eagles Developments | أورفان",
+        "description": "بدأ تعاون أورفان مع إيجلز بإعادة ترتيب حضور الشركة التسويقي والرقمي. وبعد تأسيس القنوات وتوحيد الهوية، امتدت الشراكة لدعم كل مشروع في المرحلة التي وصل إليها."
+      },
+      "our-projects/el-alamein-airshow-supply": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "معرض العلمين الدولي للطيران | ORVANN",
+        "description": "ساهمت أورفان في تجهيز منتجات تسويقية مخصصة لمعرض مصر الدولي للطيران والفضاء بالعلمين. شمل العمل تطوير الفكرة والتصنيع والتوريد والمتابعة بعد التسليم."
+      },
+      "our-projects/intro": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "دراسة حالة Intro | أورفان",
+        "description": "إنترو مول هو أول مشروعات روشن مصر، ويجمع بين الاستخدامات التجارية والإدارية والطبية. طوّرنا هويته من الفكرة الأولى إلى الإطلاق، وطبّقناها على كل ما يعرّف الجمهور بالمشروع."
+      },
+      "our-projects/roshan-masr": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "دراسة حالة Roshan Masr | أورفان",
+        "description": "تولّت أورفان إدارة مرحلة إطلاق روشن مصر وأول مشروعاتها، إنترو مول. تزامن الاستعداد للإطلاق مع مراجعة ما كان يحتاج إلى تصحيح في الهوية والتسويق ونقاط التواصل مع الجمهور."
+      },
+      "our-projects/tucano-2": {
+        "kind": "rest",
+        "mainClass": "tucano-case",
+        "title": "دراسة حالة Tucano | أورفان",
+        "description": "شراكة استراتيجية طويلة المدى بدأت بتحديد طريقة دخول توكانو لسوق الطيران، وامتدت إلى تطوير علامتها التجارية والتخطيط لتوسعها الدولي."
+      },
+      "our-projects/west-development": {
+        "kind": "rest",
+        "mainClass": "tucano-case case-study",
+        "title": "ويست للتطوير | ORVANN",
+        "description": "اختارت ويست للتطوير أورفان شريكًا في تأسيس حضورها التجاري وتطوير أعمالها. تولّى فريق أورفان مسؤوليات التمثيل والتواصل مع الشركات والأطراف الخارجية، وساهم في تنسيق أعمال المبيعات."
+      },
+      "contact-us": {
+        "kind": "rest",
+        "mainClass": "",
+        "contact": {
+          "formTitle": "أخبرنا عن أعمالك",
+          "directTitle": "تفضّل التواصل المباشر؟",
+          "links": [
+            {
+              "label": "واتساب",
+              "value": "+20 109 777 2331",
+              "href": "https://wa.me/201097772331"
+            },
+            {
+              "label": "اتصال هاتفي",
+              "value": "+20 109 777 2331",
+              "href": "tel:+201097772331"
+            },
+            {
+              "label": "البريد الإلكتروني",
+              "value": "info@orvann.com",
+              "href": "mailto:info@orvann.com"
+            }
+          ]
+        },
+        "title": "تواصل مع أورفان | اطلب جلستك الاستكشافية المجانية",
+        "description": "تخطط لإطلاق مشروع أو تبحث عن حلول لتحديات أعمالك؟ ابدأ بجلسة استكشافية مجانية مع أورفان، دون أي التزام بالتعاقد."
+      },
+      "privacy-policy": {
+        "kind": "rest",
+        "mainClass": "",
+        "title": "سياسة الخصوصية | أورفان",
+        "description": "كيف تتعامل أورفان مع المعلومات الشخصية التي تتلقاها عبر موقعها الإلكتروني وقنوات التواصل المرتبطة به."
+      }
+    }
+  }
+}
