@@ -1,3 +1,4 @@
+@layer reference {
 /* ORVANN brand treatments shared by the Arabic and English pages. */
 :root {
   --brand-ink: #0a111f;
@@ -698,4 +699,6 @@ div:is(.orvann-home,.orvann-inner,.orvann-rest) .footer-bottom { border-color: #
 }
 @media (prefers-reduced-motion: reduce) {
   .menu-icon span { transition: none; }
+}
+
 }

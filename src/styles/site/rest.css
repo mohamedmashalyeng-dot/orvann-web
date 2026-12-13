@@ -1,3 +1,4 @@
+@layer reference {
 .orvann-rest {
   --rest-section-space: clamp(2.65rem, 5.4vw, 5rem);
   --rest-dark: #0b1021;
@@ -382,4 +383,6 @@
   .rest-project-grid .work-caption h2 { font-size: 1.12rem; }
   .rest-project-grid .work-card p { font-size: .94rem; }
   .rest-gallery-list,.rest-offering-grid { grid-template-columns: minmax(0,1fr); }
+}
+
 }

@@ -1,6 +1,6 @@
 /* The project form (src/components/page/ProjectForm) on the Contact page's discovery card.
-   The form is styled with the design tokens of the earlier site; this scope gives them the
-   reference site's values, so the form reads as part of the card. */
+   The form is styled with the design tokens of the earlier site (src/styles/tokens.css); this
+   scope gives them their values, in ORVANN's colours (src/styles/site/orvann-design.css). */
 .form-scope {
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -15,33 +15,35 @@
   --text-xl: clamp(1.1875rem, 1.05rem + 0.55vw, 1.625rem);
   --leading-body: 1.6;
   --weight-regular: 400;
-  --weight-medium: 560;
-  --weight-headline: 650;
-  --tracking-headline: -0.02em;
-  --font-display: var(--headline);
-  --radius-sm: 0.2rem;
-  --radius-md: var(--brand-radius, 0.42rem);
-  /* The reference site's buttons are squared off, not pills. */
-  --radius-pill: var(--brand-radius, 0.42rem);
+  --weight-medium: 500;
+  --weight-headline: 800;
+  --tracking-headline: -0.005em;
+  --font-display: var(--od-title);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-pill: 0;
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-base: 250ms;
   --duration-slow: 450ms;
-  --accent: var(--brand-blue, #2448dd);
-  --accent-text: #163ac4;
-  --on-accent: #fff;
-  --text: var(--brand-text, #141d32);
-  --text-muted: var(--brand-secondary, #46536c);
-  --line: var(--brand-line, #cdd8eb);
-  --line-strong: #8f9bb8;
-  --surface: #fff;
-  --surface-raised: #fff;
-  --color-paper: #f4f6fb;
-  --color-blue-400: #6d8cff;
-  --color-logo-blue: var(--brand-blue, #2448dd);
+  --accent: var(--od-blue);
+  --accent-text: var(--od-blue-ink);
+  --on-accent: var(--od-white);
+  --text: var(--od-ink);
+  --text-muted: var(--od-graphite);
+  --line: var(--od-line);
+  --line-strong: var(--od-line-strong);
+  --surface: var(--od-paper);
+  --surface-raised: var(--od-paper);
+  --color-paper: var(--od-paper);
+  --color-blue-400: var(--od-blue-light);
+  --color-logo-blue: var(--od-blue);
+  --hover-bg: var(--od-ink);
+  --hover-fg: var(--od-cream);
+  --focus: var(--od-blue-ink);
   margin-block-start: 1.25rem;
   color: var(--text);
-  font-family: var(--body);
+  font-family: var(--od-sans);
 }
 
 .form-scope :where(input, select, textarea, button) {
