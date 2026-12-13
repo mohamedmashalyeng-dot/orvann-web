@@ -300,7 +300,6 @@ export type SiteContent = {
         budgets: Record<BudgetId, string>;
         /** The empty first line of each list. */
         select: string;
-        optional: string;
         submit: string;
         /** The line under the button. */
         note: string;

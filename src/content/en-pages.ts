@@ -885,7 +885,6 @@ export const enPages: SiteContent["pages"] = {
         unknown: "Not Decided Yet",
       },
       select: "Select…",
-      optional: "(optional)",
       submit: "Book Your Free Discovery Session",
       note: "Your discovery session is free and designed to understand your needs and explore potential collaboration, with no obligation to proceed.",
       sending: "Sending…",

@@ -53,7 +53,7 @@ type Props = {
  * checks need: without JavaScript the handler answers ?failed=1, whose message gives
  * ORVANN's email.
  *
- * Only the name, email and need are required. The lists (topic, then the optional job title,
+ * The name, email, company, phone and need are all required. The lists (topic, then the optional job title,
  * region, timeline and budget, folded away under "more details") send the CRM's own ids (content/lead-options.ts), so each lead
  * arrives there already sorted. A solution page's link (?need=<topic>) chooses that topic. Analytics records a form the
  * handler accepted as generate_lead: a click on the button alone is not a lead.
@@ -109,8 +109,8 @@ export function ProjectForm({ locale, copy }: Props) {
         </label>
       </div>
 
-      {/* After ORVANN's website update report (Dec 2026): the required name and email first,
-          then the optional company and phone, then the need; the rest folds away. */}
+      {/* After ORVANN's website update report (Dec 2026): the name and email first, then the
+          company and phone, then the need, all required; the rest folds away. */}
       <div className={styles.row}>
         <Field label={copy.name} required>
           <input
@@ -138,20 +138,22 @@ export function ProjectForm({ locale, copy }: Props) {
       </div>
 
       <div className={styles.row}>
-        <Field label={copy.company} optional={copy.optional}>
+        <Field label={copy.company} required>
           <input
             type="text"
             name="company"
+            required
             maxLength={160}
             autoComplete="organization"
             placeholder={copy.companyPlaceholder}
             className={styles.input}
           />
         </Field>
-        <Field label={copy.phone} optional={copy.optional}>
+        <Field label={copy.phone} required>
           <input
             type="tel"
             name="phone"
+            required
             maxLength={60}
             autoComplete="tel"
             dir="ltr"
@@ -268,14 +270,11 @@ export function Field({
   label,
   hint,
   required,
-  optional,
   children,
 }: {
   label: string;
   hint?: string;
   required?: boolean;
-  /** Set beside the label in a lighter weight, e.g. "(optional)". */
-  optional?: string;
   children: ReactNode;
 }) {
   return (
@@ -283,7 +282,6 @@ export function Field({
       <span className={styles.label}>
         {label}
         {required && <span className={styles.required} aria-hidden="true"> *</span>}
-        {optional && <span className={styles.optional}> {optional}</span>}
       </span>
       {hint && <span className={styles.hint}>{hint}</span>}
       {children}

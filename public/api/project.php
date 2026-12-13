@@ -231,8 +231,8 @@ $timeline = choice('timeline', $timelines);
 $budget = choice('budget', $budgets);
 $goal = mb_substr(trim(str_replace("\r\n", "\n", (string) ($_POST['goal'] ?? ''))), 0, 4000);
 
-// Only the name, email and need are required on the page; the rest is optional there too.
-if ($name === '' || $goal === '' || !isset($services[$need]) || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+// The name, email, company, phone and need are required on the page; the rest is optional there too.
+if ($name === '' || $company === '' || $phone === '' || $goal === '' || !isset($services[$need]) || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
     finish(false, 422, $wantsJson, $lang);
 }
 
