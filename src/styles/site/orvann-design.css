@@ -504,8 +504,47 @@ main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture)) {
   background: var(--od-ink);
 }
 
-main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before {
-  display: none;
+/* ORVANN's drafting grid, kept on every page's banner: faint cream lines that fade out from
+   the far top corner. On a photo it sits under the shade, so it shows only beside the copy. */
+main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
+main .works-intro::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-image:
+    linear-gradient(rgb(243 235 221 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 235 221 / 0.1) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 85% 15%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse 60% 85% at 85% 15%, #000, transparent 70%);
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+:root[dir="rtl"] main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
+:root[dir="rtl"] main .works-intro::before {
+  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 15% 15%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse 60% 85% at 15% 15%, #000, transparent 70%);
+}
+
+/* Our Work's intro band runs the full width of the screen, and so does its grid. */
+main .works-intro {
+  position: relative;
+  isolation: isolate;
+}
+
+main .works-intro::before {
+  inset-inline: calc(50% - 50vw);
 }
 
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::after {
@@ -516,8 +555,8 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::after {
   --od-glow: 22% 15%;
 }
 
-/* The reference's arc on the Contact banner. */
-main .rest-hero--contact::before {
+/* The reference's arc and its rings on the Contact and 404 banners, over the grid. */
+main .rest-hero--contact::after {
   content: "";
   display: block;
   position: absolute;
@@ -530,6 +569,10 @@ main .rest-hero--contact::before {
   border: 1px solid rgb(106 152 255 / 0.34);
   border-radius: 50%;
   background: none;
+  box-shadow:
+    0 0 0 clamp(1.75rem, 4vw, 4rem) rgb(106 152 255 / 0.12),
+    0 0 0 clamp(4rem, 9vw, 7rem) rgb(106 152 255 / 0.07);
+  pointer-events: none;
 }
 
 /* The shade that keeps the copy readable on the image. */
