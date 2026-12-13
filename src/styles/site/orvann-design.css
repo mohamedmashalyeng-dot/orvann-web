@@ -504,8 +504,10 @@ main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture)) {
   background: var(--od-ink);
 }
 
-/* ORVANN's drafting grid, kept on every page's banner: faint cream lines that fade out from
-   the far top corner. On a photo it sits under the shade, so it shows only beside the copy. */
+/* The ORVANN pattern on every page's banner: the O and V of the monogram as a lattice
+   (public/brand/ov-pattern.svg), painted faintly in cream and fading out from the far top
+   corner. On a photo it sits under the shade, so it shows only beside the copy. The tile is
+   the logo, so it never mirrors; only the fade moves to the other side in Arabic. */
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
 main .works-intro::before {
   content: "";
@@ -520,21 +522,42 @@ main .works-intro::before {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background-image:
-    linear-gradient(rgb(243 235 221 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(243 235 221 / 0.1) 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 85% 15%, #000, transparent 70%);
-  mask-image: radial-gradient(ellipse 60% 85% at 85% 15%, #000, transparent 70%);
-  opacity: 1;
+  background: var(--od-cream);
+  opacity: 0.1;
+  -webkit-mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
+  -webkit-mask-size: 7.5rem 7.5rem, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  -webkit-mask-position: 0 0, 0 0;
+  -webkit-mask-composite: source-in;
+  mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
+  mask-size: 7.5rem 7.5rem, 100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-position: 0 0, 0 0;
+  mask-composite: intersect;
   transform: none;
   pointer-events: none;
 }
 
 :root[dir="rtl"] main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
 :root[dir="rtl"] main .works-intro::before {
-  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 15% 15%, #000, transparent 70%);
-  mask-image: radial-gradient(ellipse 60% 85% at 15% 15%, #000, transparent 70%);
+  -webkit-mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
+  mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
+}
+
+/* On phones the copy runs the full width, so the pattern always sits behind some of it: fainter. */
+@media (max-width: 760px) {
+  main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
+  main .works-intro::before {
+    opacity: 0.07;
+  }
+}
+
+/* Printing: no texture behind text. */
+@media print {
+  main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
+  main .works-intro::before {
+    display: none;
+  }
 }
 
 /* Our Work's intro band runs the full width of the screen, and so does its grid. */
@@ -555,7 +578,7 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::after {
   --od-glow: 22% 15%;
 }
 
-/* The reference's arc and its rings on the Contact and 404 banners, over the grid. */
+/* The reference's arc and its rings on the Contact and 404 banners, over the pattern. */
 main .rest-hero--contact::after {
   content: "";
   display: block;
