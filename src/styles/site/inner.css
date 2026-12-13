@@ -1,3 +1,4 @@
+@layer reference {
 .orvann-inner {
   --inner-ink: #121521;
   --inner-muted: #454e62;
@@ -274,4 +275,6 @@
 }
 @media(max-width:490px) {
   .inner-solutions-grid,.inner-capabilities,.inner-commitments-grid { grid-template-columns: minmax(0,1fr); }
+}
+
 }

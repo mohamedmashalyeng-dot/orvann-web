@@ -1,3 +1,4 @@
+@layer reference {
 .works-index {
   padding-block: clamp(2.25rem, 5.4vw, 5.2rem) clamp(3rem, 6vw, 6rem);
   background: #0d131f;
@@ -119,4 +120,6 @@
 @media (prefers-reduced-motion: reduce) {
   .gallery-project img { transition: none; }
   .gallery-project:hover img { transform: none; }
+}
+
 }

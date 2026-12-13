@@ -42,7 +42,7 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
       <header className="site-header">
         <div className="wrap header-inner">
           <a className="brand" href={home} aria-label="ORVANN">
-            <img src="/assets/logo.png" alt="ORVANN" />
+            <img src="/brand/orvann-logo-name-black.png" alt="ORVANN" />
           </a>
           <nav className="nav" id="primary-menu" aria-label={t.navLabel}>
             {nav.map((item) => (
@@ -70,7 +70,7 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
           <div className="footer-grid">
             <div className="footer-brand">
               <a className="brand" href={home} aria-label="ORVANN">
-                <img src="/assets/logo.png" alt="ORVANN" />
+                <img src="/brand/orvann-logo-name-black.png" alt="ORVANN" />
               </a>
               <p>{t.footer.tagline}</p>
             </div>

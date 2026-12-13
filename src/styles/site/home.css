@@ -1,3 +1,4 @@
+@layer reference {
 .orvann-home {
   --ink: #11141e;
   --paper: #f5f6fa;
@@ -297,4 +298,6 @@
 @media(prefers-reduced-motion:reduce) {
   .orvann-home .hero-art img,
   :root[dir=rtl] .orvann-home .hero-art img { animation: none; }
+}
+
 }

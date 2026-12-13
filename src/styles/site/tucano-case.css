@@ -1,3 +1,4 @@
+@layer reference {
 .tucano-case {
   background: #0d131f;
   color: #f4f6ff;
@@ -314,4 +315,6 @@
   .case-filmstrip { grid-template-columns: none; }
   .case-text-hero .tucano-hero-inner { gap: 4rem; }
   .case-intro img { object-position: 72% 48%; }
+}
+
 }
