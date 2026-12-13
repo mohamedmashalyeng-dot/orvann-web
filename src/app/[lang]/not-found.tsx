@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import { lang } from "next/root-params";
 import { getContent, isLocale, localePath } from "@/content";
 import { site } from "@/config/site";
-import { cn } from "@/lib/cn";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import styles from "./not-found.module.css";
-import { withDot } from "@/components/ui/Dot";
+import { SiteShell } from "@/components/site/SiteShell";
+import "@/styles/site";
 
 /** not-found receives no params; the language comes from the root segment instead. */
 async function localizedContent() {
@@ -22,28 +19,32 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Rendered inside the root layout, so the header, footer and navigation stay available. */
+/** The 404 page: the site's frame with a banner that says the page is missing. */
 export default async function NotFound() {
   const content = await localizedContent();
   const copy = content.notFound;
 
   return (
-    <section className={cn("tone-base", styles.page)} aria-labelledby="not-found-title">
-      <div className={cn("container", styles.body)}>
-        <SectionLabel>{copy.label}</SectionLabel>
-        <h1 id="not-found-title" className="type-display">
-          {withDot(copy.title)}
-        </h1>
-        <p className="type-lede">{copy.text}</p>
-        <div className={styles.actions}>
-          <ButtonLink href={localePath(content.locale, "/")} icon="arrow">
-            {copy.home}
-          </ButtonLink>
-          <ButtonLink href={`mailto:${site.email}`} variant="secondary">
-            {copy.contact}
-          </ButtonLink>
-        </div>
-      </div>
-    </section>
+    <SiteShell locale={content.locale} kind="rest" pageKey="404">
+      <main id="main">
+        <section className="rest-hero rest-hero--contact" aria-labelledby="page-title">
+          <div className="wrap">
+            <div className="rest-hero-copy">
+              <p className="eyebrow">{copy.label}</p>
+              <h1 id="page-title">{copy.title}</h1>
+              <p>{copy.text}</p>
+              <div className="actions">
+                <a className="button lime" href={localePath(content.locale, "/")}>
+                  {copy.home}
+                </a>
+                <a className="button glass" href={`mailto:${site.email}`}>
+                  {copy.contact}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </SiteShell>
   );
 }

@@ -1,0 +1,300 @@
+.orvann-home {
+  --ink: #11141e;
+  --paper: #f5f6fa;
+  --neutral: #495063;
+  --hairline: #d5d9e5;
+  --cobalt: #234aeb;
+  --black: #080a10;
+  background: var(--paper);
+  color: var(--ink);
+}
+.orvann-home :focus-visible { outline-color: #5979ff; }
+.orvann-home .section { padding-block: clamp(3.8rem, 7.35vw, 7rem); }
+.orvann-home .eyebrow { color: #2247d5; }
+.orvann-home .site-header {
+  background: #080a10;
+  color: #f8f9ff;
+}
+.orvann-home .nav a[aria-current]::after { background: #7190ff; }
+.orvann-home .language:hover { color: #9db2ff; }
+.orvann-home .button.lime {
+  background: var(--cobalt);
+  color: white;
+  border-color: transparent;
+}
+.orvann-home .button.lime:hover { background: #3a5df2; }
+.orvann-home .header-actions .button.lime {
+  border-color: #606b88;
+  background: transparent;
+}
+.orvann-home .header-actions .button.lime:hover { background: #19264d; }
+.orvann-home .site-footer {
+  background: var(--black);
+  color: #f8f9ff;
+}
+.orvann-home .footer-grid a:hover,
+.orvann-home .footer-bottom a:hover { color: #adc0ff; }
+
+.orvann-home .hero {
+  color: #f6f7fc;
+  background: #07090f;
+  min-height: clamp(37rem, 75svh, 47rem);
+}
+.orvann-home .hero-art { width: 68%; }
+.orvann-home .hero-art img,
+:root[dir=rtl] .orvann-home .hero-art img {
+  object-position: center 50%;
+  transform: none;
+  animation: artwork-settle 4.4s cubic-bezier(.18,.72,.27,1) both;
+}
+.orvann-home .hero::after {
+  background: linear-gradient(101deg,#07090f 14%,#07090f 30%,#07090f85 50%,transparent 70%),
+              linear-gradient(0deg,#07090f80,transparent 34%);
+}
+:root[dir=rtl] .orvann-home .hero::after {
+  background: linear-gradient(259deg,#07090f 14%,#07090f 30%,#07090f85 50%,transparent 70%),
+              linear-gradient(0deg,#07090f80,transparent 34%);
+}
+.orvann-home .hero-inner { padding-block: clamp(3rem, 5vw, 5.5rem); }
+.orvann-home .hero h1 { color: #f7f8fc; }
+.orvann-home .hero h1 > span + span { color: #f7f8fc; }
+:lang(en) .orvann-home .hero h1 { font-size: clamp(3.3rem, 5.06vw, 5.75rem); }
+.orvann-home .hero .eyebrow {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  color: #e1e6f4;
+}
+.orvann-home .hero .eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  background: #c8fa55;
+}
+.orvann-home .hero-copy > p:not(.eyebrow) {
+  color: #c9d1e2;
+  max-inline-size: 32rem;
+}
+.orvann-home .hero-copy > p.hero-sub { color: #f3f5fd; }
+.orvann-home .hero .glass { background: #0b101c8a; border-color: #69748e; }
+.orvann-home .hero .glass:hover { background: #19264d; }
+@keyframes artwork-settle {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+.orvann-home .work {
+  background: var(--paper);
+  border: 0;
+}
+.projects-heading { max-inline-size: 58rem; }
+.orvann-home .heading p:not(.eyebrow),
+.orvann-home .service-content p,
+.orvann-home .philosophy p { color: var(--neutral); }
+.orvann-home .work-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: clamp(.65rem,1.6vw,1.25rem);
+}
+.orvann-home .work-card { min-inline-size: 0; }
+.orvann-home .work-image {
+  aspect-ratio: 4/5;
+  border: 0;
+  border-radius: .15rem;
+  background: #181e2b;
+}
+.orvann-home .work-image img {
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.orvann-home .work-link:hover img { transform: scale(1.045); }
+.orvann-home .work-caption {
+  padding: .85rem 0 0;
+  align-items: flex-start;
+  color: var(--ink);
+}
+.orvann-home .work-caption h3 {
+  font-size: clamp(1rem,1.5vw,1.24rem);
+  text-align: start;
+}
+.project-controls { display: none; }
+.orvann-home .work .button.outline {
+  border-color: #a9b4cc;
+  color: var(--ink);
+}
+.orvann-home .work .button.outline:hover {
+  border-color: var(--cobalt);
+  background: #e5eafb;
+}
+
+.orvann-home .services {
+  background: #e9edf6;
+  border-block: 1px solid #dbe0ed;
+}
+.services-layout {
+  display: grid;
+  grid-template-columns: minmax(0,.91fr) minmax(0,1.09fr);
+  gap: 1.7rem clamp(2rem,7vw,7rem);
+  align-items: start;
+}
+.services-layout .heading { margin: 0; }
+.services-layout .heading h2 { text-wrap: initial; }
+.orvann-home .service-index {
+  display: block;
+  border-block-start: 1px solid #b6c0d8;
+}
+.orvann-home .service-card {
+  border: 0;
+  border-block-end: 1px solid #b6c0d8;
+  border-radius: 0;
+  background: transparent;
+}
+.orvann-home .service-card summary {
+  gap: 1rem;
+  padding: 1rem .75rem;
+  min-height: 3.9rem;
+}
+.orvann-home .service-card summary:hover,
+.orvann-home .service-card details[open] { background: #e0e7f8; }
+.orvann-home .service-card h3 { font-weight: 640; }
+.orvann-home .service-card details[open] h3 { color: #1735b6; }
+.orvann-home .plus {
+  color: #2145d4;
+  border-color: #8d9ecc;
+  border-radius: .12rem;
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+}
+.orvann-home .service-content { padding: 0 .75rem 1rem; }
+.orvann-home .service-content .button.outline { color: #1536ac; border-color: #a5b2d5; }
+.orvann-home .service-content .button.outline:hover { background: #d6dff9; border-color: #6380dc; }
+.orvann-home .service-content .text-button { color: #1536ac; }
+.orvann-home .service-content .text-button:hover { text-decoration: underline; }
+.orvann-home .home-process {
+  border-color: #c2cbe0;
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+}
+.home-process h3 { font-size: 1.15rem; }
+.orvann-home .home-process ol { grid-template-columns: minmax(0,1fr); gap: .45rem; margin-block-end: 0; }
+.orvann-home .approach li { color: #3d455a; }
+.orvann-home .approach li::marker { color: #2245cc; }
+
+.orvann-home .about-home {
+  --vision-glow: 23% 12%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2rem, 3.7vw, 3.75rem);
+  background: radial-gradient(ellipse at var(--vision-glow), #496bff 0%, #254af0 38%, #192e9e 76%, #142478 100%);
+  color: white;
+}
+:root[dir=rtl] .orvann-home .about-home { --vision-glow: 77% 12%; }
+.orvann-home .about-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.orvann-home .vision-art {
+  display: grid;
+  place-items: center;
+}
+.orvann-home .vision-art img {
+  inline-size: clamp(6.4rem, 16vw, 13.5rem);
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+.vision-arc,.visual-grid {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.visual-grid {
+  inset: 0;
+  background: linear-gradient(90deg,transparent calc(50% - .5px),#c3d0ff29 50%,transparent calc(50% + .5px)),
+              linear-gradient(0deg,transparent calc(50% - .5px),#c3d0ff29 50%,transparent calc(50% + .5px));
+}
+.vision-arc {
+  aspect-ratio: 1;
+  border: 1px solid #c3d0ff43;
+  border-radius: 50%;
+}
+.arc-large { width: 57%; inset-inline-start: -10%; inset-block-start: 24%; }
+.arc-small { width: 39%; inset-inline-start: 25%; inset-block-end: 43%; }
+.orvann-home .about-item p { color: #f1f4ff; }
+.orvann-home .about-item + .about-item { border-color: #b6c6ff66; }
+.orvann-home .philosophy {
+  background: #eef1f8;
+  border-top: 1px solid #dde3f0;
+}
+.orvann-home .philosophy-grid article {
+  border-color: #4d69e8;
+  background: transparent;
+  padding-inline: 0;
+}
+.orvann-home .cta {
+  color: white;
+  background: #101735;
+}
+.orvann-home .cta .heading p:not(.eyebrow) { color: #d3dcf5; }
+.orvann-home .cta .button.lime { background: #284ff8; }
+.orvann-home .cta .button.lime:hover { background: #4164ff; }
+
+@media(max-width:1020px) {
+  .orvann-home .work-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: min(31%, 16rem);
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+    scrollbar-color: #9aaadd #e8ecf6;
+    padding: .25rem .24rem 1rem;
+  }
+  .orvann-home .work-card { scroll-snap-align: start; scroll-margin-inline-start: .25rem; }
+  .project-controls {
+    display: flex;
+    gap: .55rem;
+    margin-block: -.35rem .7rem;
+    justify-content: flex-end;
+  }
+  .project-controls button {
+    display: grid;
+    place-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #a3b1d2;
+    border-radius: .2rem;
+    background: transparent;
+    color: #1e3fb0;
+    cursor: pointer;
+    font-size: 1.55rem;
+    line-height: 1;
+  }
+  .project-controls button:hover:not(:disabled) { background: #dce5fb; }
+  .project-controls button:disabled { opacity: .35; cursor: default; }
+  [dir=rtl] .project-controls button { transform: scaleX(-1); }
+}
+@media(max-width:720px) {
+  .services-layout, .orvann-home .about-grid { grid-template-columns: minmax(0,1fr); }
+  .orvann-home .about-grid { gap: 1.6rem; }
+  .orvann-home .vision-art { justify-items: start; }
+  .orvann-home .vision-art img { inline-size: 5.75rem; }
+  .orvann-home .arc-large { width: 110%; inset-block-start: 17%; }
+  .orvann-home .arc-small { width: 76%; inset-block-end: 55%; }
+}
+@media(max-width:650px) {
+  .orvann-home .header-inner { gap: .65rem; }
+  .orvann-home .header-actions .button { white-space: nowrap; padding-inline: .58rem; }
+  .orvann-home .hero { min-height: auto; }
+  .orvann-home .hero-art { width: 100%; height: clamp(14rem,68vw,24rem); }
+  .orvann-home .hero-art::after { background: linear-gradient(0deg,#07090f,transparent 43%); }
+  .orvann-home .hero-inner { padding-block: 0 2.8rem; }
+  :lang(en) .orvann-home .hero h1 {
+    font-size: clamp(2.48rem,8.6vw,3.9rem);
+    max-inline-size: none;
+  }
+  .orvann-home .work-grid { grid-auto-columns: 43%; }
+  .orvann-home .work .section-action { margin-top: 1.4rem; }
+  .orvann-home .home-process { margin-block-start: 1.5rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orvann-home .hero-art img,
+  :root[dir=rtl] .orvann-home .hero-art img { animation: none; }
+}

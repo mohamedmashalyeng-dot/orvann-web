@@ -1,3 +1,10 @@
+/*
+ * Since Dec 2026 the site's pages are built from ORVANN's reference site: their text is in
+ * src/content/pages/<lang>/*.html and the header and footer in src/content/chrome.ts. From
+ * this content only the site metadata, accessibility labels, the contact form, Careers, the
+ * publications and the 404 page are still read; the rest is the earlier site's copy, kept
+ * for reference until it is pruned.
+ */
 /**
  * Shape of all user-facing copy. Every locale implements SiteContent, so adding
  * Arabic later means adding one set of files (see ./index.ts) — components never hold copy.

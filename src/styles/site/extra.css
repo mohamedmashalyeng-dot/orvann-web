@@ -1,0 +1,36 @@
+/* Additions to the reference site's styles. */
+
+/* Text for screen readers only (e.g. "opens in a new tab"). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A publication's flipbook (About us › company profile, catalogues). */
+.publication-frame {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--brand-line, #cdd8eb);
+  border-radius: var(--brand-radius, 0.42rem);
+  overflow: hidden;
+  background: #fff;
+}
+
+.publication-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 650px) {
+  .publication-frame {
+    aspect-ratio: 3 / 4;
+  }
+}

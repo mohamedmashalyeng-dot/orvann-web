@@ -44,6 +44,8 @@ RewriteRule ^(ar/)?services/events-outdoor-production/?$ /$1services/exhibitions
 
 # Case studies taken off the site (26 Nov 2026): to Our Work.
 RewriteRule ^(ar/)?our-projects/(sami-alsalmi-law-office|rgc-brokerage|al-marefah-tech|azdan-dental-center|domivento|akam|suncrete|alkholy-lights|diwanyah-culture|modern-fix|iconic|geocell-keystone)/?$ /$1our-projects/ [R=301,L]
+# Plaza Gardens left Our Work with the reference site (Dec 2026).
+RewriteRule ^(ar/)?our-projects/plaza-garden-real-estate-development/?$ /$1our-projects/ [R=301,L]
 
 # Parts that can be hidden (flags.showWork and flags.showArabic in src/config/site.ts). A
 # hidden part is not built, so these rules test for its files: they only act while it is

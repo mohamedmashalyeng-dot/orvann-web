@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getContent, localePath, serviceIds, servicePath } from "@/content";
+import { getContent, localePath } from "@/content";
+import { projectSlugs, serviceSlugs } from "@/content/site-pages";
 import { flags, publishedLocales, siteUrl } from "@/config/site";
 
 // Written to a file at build time (static export).
@@ -16,11 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [path: string, priority: number][] = [
     ["/", 1],
     ["/services/", 0.9],
-    ...serviceIds.map((id): [string, number] => [servicePath(id), 0.8]),
+    ...serviceSlugs.map((slug): [string, number] => [`/services/${slug}/`, 0.8]),
     ...(flags.showWork
       ? [
           ["/our-projects/", 0.9] as [string, number],
-          ...content.projects.map((project): [string, number] => [`/our-projects/${project.slug}/`, 0.7]),
+          ...projectSlugs.map((slug): [string, number] => [`/our-projects/${slug}/`, 0.7]),
         ]
       : []),
     ["/about-us/", 0.8],

@@ -1,0 +1,122 @@
+.works-index {
+  padding-block: clamp(2.25rem, 5.4vw, 5.2rem) clamp(3rem, 6vw, 6rem);
+  background: #0d131f;
+  color: #f3f6ff;
+}
+.works-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: end;
+  gap: .9rem 2.5rem;
+  padding-block-end: clamp(1.6rem, 3.4vw, 3.2rem);
+}
+.works-intro h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 5.4vw, 5rem);
+  letter-spacing: normal;
+  line-height: 1.04;
+}
+.works-intro p {
+  justify-self: end;
+  max-inline-size: 40ch;
+  margin: 0;
+  color: #c5cfe5;
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  line-height: 1.6;
+}
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.35rem, 3.1vw, 3rem);
+  row-gap: clamp(1.85rem, 4vw, 4rem);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery-project {
+  display: block;
+  block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-block-end: 1px solid #3c485f;
+}
+.gallery-project:focus-visible {
+  outline: 2px solid #a7baff;
+  outline-offset: 6px;
+}
+.gallery-image {
+  position: relative;
+  aspect-ratio: 2.2 / 1;
+  overflow: hidden;
+  background: #162037;
+}
+.gallery-image img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.gallery-entry--tucano-2 img { object-position: 12% 50%; }
+.gallery-entry--el-alamein-airshow-supply img { object-position: center 60%; }
+.gallery-entry--bespoke-craft-collection img { object-position: center 52%; }
+.gallery-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  padding: clamp(.85rem, 1.5vw, 1.35rem) 0;
+}
+.gallery-caption h2 {
+  margin: 0;
+  color: #f4f6ff;
+  font-size: clamp(1.45rem, 2.35vw, 2.2rem);
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+.gallery-caption p {
+  margin: 0;
+  color: #b7c5e1;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.gallery-west-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 75%, #273e84, #151d35 65%, #131c31);
+}
+.gallery-west-art span {
+  position: absolute;
+  display: block;
+  inline-size: 52%;
+  block-size: 120%;
+  inset-block-start: -8%;
+  transform: skewX(-28deg);
+  inset-inline-start: 19%;
+  background: linear-gradient(150deg, #637fe8, #314caa 53%, #1a2650);
+  border: 1px solid #a2b3fa66;
+}
+.gallery-west-art span + span {
+  inset-inline-start: 45%;
+  inset-block-start: 18%;
+  background: linear-gradient(150deg, #1f337a, #5675df 63%, #283b7c);
+}
+.gallery-project:focus-visible,
+.gallery-project:active { border-block-end-color: #8ea7ff; }
+@media (hover: hover) {
+  .gallery-project:hover { border-block-end-color: #8ea7ff; }
+  .gallery-project:hover img { transform: scale(1.045); }
+  .gallery-project:hover h2 { color: #b8caff; }
+}
+@media (max-width: 700px) {
+  .works-intro,
+  .work-gallery { grid-template-columns: minmax(0, 1fr); }
+  .works-intro p { justify-self: start; }
+  .gallery-caption { gap: .35rem .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-project img { transition: none; }
+  .gallery-project:hover img { transform: none; }
+}

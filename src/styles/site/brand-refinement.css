@@ -1,0 +1,701 @@
+/* ORVANN brand treatments shared by the Arabic and English pages. */
+:root {
+  --brand-ink: #0a111f;
+  --brand-navy: #111d38;
+  --brand-blue: #2448dd;
+  --brand-blue-hover: #3159ef;
+  --brand-text: #141d32;
+  --brand-secondary: #46536c;
+  --brand-white: #fff;
+  --brand-paper: #f4f6fb;
+  --brand-tint: #eaf0fc;
+  --brand-line: #cdd8eb;
+  --brand-lime: #c8fa55;
+  --brand-radius: .42rem;
+  --brand-section: clamp(3rem, 6vw, 5.8rem);
+  --brand-inner: clamp(2.65rem, 5.35vw, 5rem);
+  --gutter: clamp(1.25rem, 4.6vw, 4.65rem);
+  --lime: var(--brand-blue);
+  --blue: var(--brand-blue);
+  --white: #f7f9ff;
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) {
+  --paper: var(--brand-paper);
+  --ink: var(--brand-text);
+  --neutral: var(--brand-secondary);
+  --hairline: var(--brand-line);
+  --cobalt: var(--brand-blue);
+  --inner-ink: var(--brand-text);
+  --inner-muted: var(--brand-secondary);
+  --inner-blue: var(--brand-blue);
+  --inner-paper: var(--brand-paper);
+  --inner-tint: var(--brand-tint);
+  --inner-line: var(--brand-line);
+  --rest-text: var(--brand-text);
+  --rest-border: var(--brand-line);
+  --rest-section-space: var(--brand-inner);
+  --inner-pad: var(--brand-inner);
+}
+body :focus-visible { outline: 2px solid #6486ff; outline-offset: 4px; }
+body h2 { font-size: clamp(1.9rem,3.65vw,3.45rem); }
+body h3 { line-height: 1.24; }
+:lang(ar) body h1,:lang(ar) body h2,:lang(ar) body h3 { line-height: 1.23; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .heading { margin-block-end: clamp(1.35rem,3vw,2.45rem); }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .heading p:not(.eyebrow) { font-size: clamp(1rem,1.3vw,1.1rem); }
+
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-header {
+  background: #0a111ff8;
+  border-color: #25324e;
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .header-inner { min-height: 4.6rem; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-header .brand img { width: 6.4rem; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a,div:is(.orvann-home,.orvann-inner,.orvann-rest) .language { font-size: .93rem; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a { color: #c2cce2; padding-block: 1.42rem; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a:hover,div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a[aria-current] { color: #fff; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a[aria-current]::after { background: #81a0ff; bottom: .7rem; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .button {
+  border-radius: var(--brand-radius);
+  min-block-size: 2.9rem;
+  padding-inline: 1.12rem;
+  font-weight: 690;
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.lime,div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.inner-button:not(.inner-button--hero) {
+  color: #fff;
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.lime:hover,div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.inner-button:not(.inner-button--hero):hover {
+  background: var(--brand-blue-hover);
+  border-color: var(--brand-blue-hover);
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .header-actions .button.lime {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.glass,div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.inner-button--hero {
+  color: #fff;
+  background: #0d1833ba;
+  border-color: #7e92c1;
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.glass:hover,div:is(.orvann-home,.orvann-inner,.orvann-rest) .button.inner-button--hero:hover {
+  background: #202f60;
+  border-color: #a0b4ff;
+}
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .skip { background: var(--brand-blue); color: white; }
+
+.orvann-home .hero {
+  min-height: clamp(32.5rem,66svh,42rem);
+  background: var(--brand-ink);
+}
+.orvann-home .hero-inner { padding-block: clamp(2.6rem,5vw,4.25rem); }
+.orvann-home .hero-copy { max-inline-size: min(100%,39rem); }
+:lang(en) .orvann-home .hero h1 { max-inline-size: 100%; font-size: clamp(3.15rem,4.95vw,5.45rem); line-height: 1; }
+:lang(ar) .orvann-home .hero h1 { max-inline-size: 15ch; font-size: clamp(2.85rem,5vw,5.25rem); line-height: 1.18; }
+.orvann-home .hero-copy > p:not(.eyebrow) { color: #dbe4f6; max-inline-size: 34rem; }
+.orvann-home .hero-copy > p.hero-sub { color: #fff; font-size: clamp(1.1rem,1.55vw,1.4rem); }
+.orvann-home .hero .eyebrow::before { background: var(--brand-lime); }
+.orvann-home .hero .actions { margin-top: 1.45rem; }
+
+.orvann-home .section { padding-block: var(--brand-section); }
+.orvann-home .work,.orvann-inner .rest-portfolio { background: var(--brand-white); }
+.orvann-home .work .work-grid { column-gap: clamp(.7rem,1.35vw,1.2rem); }
+.orvann-home .work-image,.orvann-inner .rest-project-grid .work-image {
+  border-radius: var(--brand-radius);
+  border: 1px solid #dbe2ef;
+  box-shadow: 0 .2rem .45rem #0e245e0e;
+}
+.orvann-home .work-caption,.orvann-inner .rest-project-grid .work-caption {
+  padding-block: .8rem .15rem;
+}
+.orvann-home .work-link:hover .work-caption h3,
+.orvann-inner .work-link:hover .work-caption h2 { color: var(--brand-blue); }
+.orvann-home .work .button.outline,.orvann-inner .rest-outline {
+  color: var(--brand-blue);
+  border-color: #9baedc;
+}
+.orvann-home .work .button.outline:hover,.orvann-inner .rest-outline:hover {
+  background: #eaf0ff;
+  border-color: #6884df;
+}
+.orvann-home .services {
+  background: var(--brand-tint);
+  border-block-color: #d3def4;
+}
+.orvann-home .service-index,.orvann-home .service-card { border-color: #bac9e7; }
+.orvann-home .service-card summary { padding-inline: 1rem; }
+.orvann-home .service-card summary:hover,.orvann-home .service-card details[open] { background: #dfe8fc; }
+.orvann-home .service-card details[open] h3,.orvann-home .plus { color: var(--brand-blue); }
+.orvann-home .service-content { padding-inline: 1rem; }
+.orvann-home .philosophy { background: var(--brand-paper); border-color: var(--brand-line); }
+.orvann-home .philosophy-grid article { border-top-color: #5b78e2; }
+
+.orvann-home .about-home {
+  padding-block: clamp(1.8rem,3.7vw,3.5rem);
+  background: radial-gradient(ellipse at var(--vision-glow), #405ff0, #2645d5 40%, #182e93 78%, #142477 100%);
+}
+.orvann-home .vision-art img { inline-size: clamp(6rem,14.4vw,12rem); }
+.orvann-home .about-item p,.orvann-inner .inner-vision p { color: #f3f6ff; }
+.orvann-inner .inner-vision { background: linear-gradient(135deg,#284ad8,#192f98); }
+.orvann-inner .inner-section h2,.orvann-inner .rest-section h2 { letter-spacing: -.035em; }
+:lang(ar) .orvann-inner .inner-section h2,:lang(ar) .orvann-inner .rest-section h2 { letter-spacing: 0; }
+
+.orvann-inner .inner-hero {
+  min-block-size: clamp(27rem,57svh,36rem);
+}
+.orvann-inner .inner-hero-layout { padding-block: clamp(2.35rem,5.15vw,4.35rem); }
+.orvann-inner .inner-hero h1,.orvann-inner .rest-hero h1 {
+  font-size: clamp(2.3rem,3.85vw,3.85rem);
+  font-weight: 670;
+}
+.orvann-inner .inner-hero-copy,.orvann-inner .rest-hero-copy { max-inline-size: 37.5rem; }
+.orvann-inner .rest-hero--work,.orvann-inner .rest-hero--contact {
+  background: radial-gradient(ellipse at var(--rest-spot), #2845c5, #1a2f76 40%, var(--brand-ink) 85%);
+}
+.orvann-inner .rest-hero--case { background: var(--brand-navy); }
+.orvann-inner .rest-hero--service { min-block-size: clamp(22rem,42svh,25rem); }
+.orvann-inner .inner-solution,.orvann-inner .rest-contact-area .contact-card {
+  border-radius: var(--brand-radius);
+  border-color: var(--brand-line);
+  box-shadow: 0 .2rem .8rem #162e6510;
+}
+.orvann-inner .inner-solution h3 { color: var(--brand-text); }
+.orvann-inner .inner-service-link,.orvann-inner .rest-contact-area .contact-links a { color: var(--brand-blue); }
+.orvann-inner .rest-case-services,.orvann-inner .rest-policy-nav {
+  background: var(--brand-tint);
+  border-top-color: var(--brand-blue);
+}
+.orvann-inner .rest-outcome,.orvann-inner .rest-service-action { background: #172b70; }
+
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta { background: linear-gradient(115deg,#111d3d,#182b69); }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta-inner { padding-block: clamp(2.75rem,5vw,4.65rem); }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta .heading { margin: 0; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta p { color: #e7efff; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer { background: var(--brand-ink); border-top: 1px solid #23324c; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer p,div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer a:not(.brand) { color: #c4cee1; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .23em; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .footer-bottom { border-color: #2b3b59; }
+
+@media(max-width:850px) {
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav { background: #101c36; border-color: #293a5b; }
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a { padding-block: .75rem; }
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .nav a[aria-current]::after { bottom: .37rem; }
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .header-inner { min-height: 4.25rem; }
+}
+@media(max-width:650px) {
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-header .brand img { width: 5rem; }
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .header-inner { gap: .72rem; }
+  div:is(.orvann-home,.orvann-inner,.orvann-rest) .header-actions .button.lime { min-block-size: 2.5rem; padding-inline: .56rem; white-space: nowrap; }
+  .orvann-home .hero { min-height: 0; }
+  .orvann-home .hero-art { height: clamp(12rem,55vw,18.5rem); }
+  .orvann-home .hero-inner { padding-block: 0 2.35rem; }
+  :lang(en) .orvann-home .hero h1,:lang(ar) .orvann-home .hero h1 {
+    font-size: clamp(2.35rem,8.7vw,3.8rem); max-inline-size: 100%;
+  }
+  .orvann-home .hero-copy > p.hero-sub { font-size: 1.12rem; }
+  .orvann-home .about-home { padding-block: 1.9rem; }
+  .orvann-home .vision-art img { inline-size: 5.5rem; }
+  .orvann-inner .inner-hero { min-block-size: 28.5rem; }
+  .orvann-inner .inner-hero-layout { padding-block: 9.8rem 2.1rem; }
+  .orvann-inner .inner-hero h1,.orvann-inner .rest-hero h1 { font-size: clamp(2.15rem,7.7vw,3.1rem); }
+}
+
+/* Smaller headline scale and a clear reading column on the homepage. */
+.orvann-home .hero-copy { max-inline-size: min(100%,34rem); }
+:lang(en) .orvann-home .hero h1 {
+  font-size: clamp(2.35rem,4.0vw,4.15rem);
+  line-height: 1.04;
+}
+:lang(ar) .orvann-home .hero h1 {
+  font-size: clamp(2.35rem,3.8vw,4.05rem);
+  max-inline-size: 15ch;
+  line-height: 1.22;
+}
+.orvann-home .hero-copy > p:not(.eyebrow) {
+  max-inline-size: 32rem;
+  font-size: clamp(.98rem,1.08vw,1.07rem);
+  margin-block-start: .65rem;
+}
+.orvann-home .hero-copy > p.hero-sub {
+  font-size: clamp(1rem,1.35vw,1.25rem);
+  color: #f2f6ff;
+  margin-block-start: .9rem;
+}
+.orvann-home .hero h1 + p:not(.hero-sub) { margin-block-start: 1rem; }
+.orvann-home .hero-art { width: 63%; }
+.orvann-home .hero-art img,
+:root[dir=rtl] .orvann-home .hero-art img {
+  animation: brand-hero-in 1.4s cubic-bezier(.2,.63,.27,1) both;
+}
+@keyframes brand-hero-in {
+  from { transform: scale(1.045); opacity: .74; }
+  to { transform: scale(1); opacity: 1; }
+}
+.orvann-home .section h2 { font-size: clamp(1.65rem,3.05vw,2.8rem); }
+.orvann-inner .inner-hero h1,.orvann-inner .rest-hero h1 {
+  font-size: clamp(2.05rem,3.45vw,3.25rem);
+}
+.orvann-inner .inner-section h2,.orvann-inner .rest-section h2,.orvann-inner .cta h2 {
+  font-size: clamp(1.6rem,2.8vw,2.65rem);
+}
+
+.orvann-home .services-intro {
+  position: relative;
+  isolation: isolate;
+}
+.orvann-home .services-intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  width: min(10rem,45%);
+  aspect-ratio: 1;
+  background: url('/assets/monogram.png') center / contain no-repeat;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(87%) saturate(2391%) hue-rotate(218deg);
+  opacity: .035;
+}
+.orvann-home .service-card details[open] .service-content {
+  animation: service-copy-in .23s ease-out both;
+}
+@keyframes service-copy-in {
+  from { opacity: 0; transform: translateY(-.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.orvann-home #work .work-grid {
+  gap: 0;
+  padding: 0;
+}
+.orvann-home #work .work-card {
+  min-width: 0;
+  scroll-margin: 0;
+}
+.orvann-home #work .work-link {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  background: #111d38;
+}
+.orvann-home #work .work-link::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg,#060e22d9 0%,transparent 58%);
+  opacity: .16;
+  transition: opacity .35s ease;
+}
+.orvann-home #work .work-image {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 4 / 5;
+}
+.orvann-home #work .work-image img {
+  transition: transform .6s cubic-bezier(.23,.7,.26,1);
+}
+.orvann-home #work .work-caption {
+  z-index: 1;
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(.85rem,2vw,1.55rem);
+  opacity: 0;
+  transform: translateY(.5rem);
+  transition: opacity .35s ease,transform .35s ease;
+  pointer-events: none;
+}
+.orvann-home #work .work-caption h3 {
+  color: #fff;
+  font-size: clamp(1.08rem,1.85vw,1.65rem);
+  line-height: 1.16;
+}
+.orvann-home #work .work-link:focus-visible {
+  outline: 2px solid #abc0ff;
+  outline-offset: -3px;
+}
+.orvann-home #work .work-link:is(:hover,:focus-visible,:active)::after { opacity: 1; }
+.orvann-home #work .work-link:is(:hover,:focus-visible,:active) .work-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+.orvann-home #work .work-link:is(:hover,:focus-visible,:active) img { transform: scale(1.085); }
+
+@media (max-width:1020px) {
+  .orvann-home #work .work-grid { grid-auto-columns: 44%; }
+}
+@media (hover:none), (max-width:650px) {
+  .orvann-home #work .work-link::after { opacity: .88; }
+  .orvann-home #work .work-caption { opacity: 1; transform: none; }
+  .orvann-home #work .work-card[data-current] img { transform: scale(1.085); }
+}
+@media (max-width:650px) {
+  .orvann-home .hero-copy { max-inline-size: 100%; }
+  .orvann-home .hero-art { width: 100%; height: clamp(11.5rem,51vw,17.5rem); }
+  :lang(en) .orvann-home .hero h1,:lang(ar) .orvann-home .hero h1 {
+    font-size: clamp(2rem,7.65vw,3.15rem);
+  }
+  .orvann-home .hero-copy > p:not(.eyebrow) { font-size: 1rem; }
+  .orvann-home .hero-copy > p.hero-sub { font-size: 1.08rem; }
+  .orvann-inner .inner-hero h1,.orvann-inner .rest-hero h1 { font-size: clamp(1.9rem,7.3vw,2.75rem); }
+  .orvann-home #work .work-grid { grid-auto-columns: 64%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .orvann-home .hero-art img,
+  :root[dir=rtl] .orvann-home .hero-art img,
+  .orvann-home .service-card details[open] .service-content { animation: none; }
+  .orvann-home #work .work-image img,
+  .orvann-home #work .work-link::after,
+  .orvann-home #work .work-caption { transition: none; }
+  .orvann-home #work .work-link:is(:hover,:focus-visible,:active) img,
+  .orvann-home #work .work-card[data-current] img { transform: none; }
+}
+
+/* The About introduction pairs its main idea with a single editorial visual. */
+.orvann-inner .inner-about-intro {
+  padding-block: clamp(2.3rem,5.1vw,4.8rem);
+  background: var(--brand-paper);
+}
+.approach-feature {
+  display: grid;
+  grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+  align-items: center;
+  gap: clamp(1.6rem,5.3vw,4.65rem);
+  margin-block-end: clamp(1.3rem,3.3vw,3rem);
+}
+.approach-feature .inner-statement {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.approach-feature .inner-statement p:first-child {
+  font-size: clamp(1.35rem,2.45vw,2.35rem);
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+  color: #172d7e;
+}
+:lang(ar) .approach-feature .inner-statement p:first-child {
+  line-height: 1.47;
+  letter-spacing: 0;
+}
+.approach-feature .inner-statement p + p {
+  margin-block-start: 1rem;
+  max-inline-size: 58ch;
+  color: var(--brand-secondary);
+}
+.approach-feature-art {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--brand-radius);
+  background: #dce6f7;
+}
+.approach-feature-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.64;
+  object-fit: cover;
+  object-position: center;
+}
+.inner-about-intro .inner-approach {
+  gap: clamp(.85rem,1.8vw,1.5rem);
+  align-items: stretch;
+}
+.inner-about-intro .inner-approach article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.15rem,2.7vw,2.25rem);
+  border: 1px solid var(--brand-line);
+  border-block-start: 2px solid #5576dd;
+  border-radius: var(--brand-radius);
+  background: var(--brand-white);
+}
+.orvann-inner .inner-about-intro .inner-approach h2 {
+  font-size: clamp(1.35rem,2.15vw,2.1rem);
+  line-height: 1.2;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+  margin-block-end: .8rem;
+}
+:lang(ar) .orvann-inner .inner-about-intro .inner-approach h2 {
+  line-height: 1.37;
+  letter-spacing: 0;
+}
+.inner-about-intro .inner-approach p {
+  max-inline-size: 65ch;
+  color: var(--brand-secondary);
+}
+.inner-about-intro .inner-approach p + p { margin-block-start: .64rem; }
+.inner-about-intro .inner-approach .approach-card-lead {
+  font-weight: 650;
+  color: var(--brand-text);
+}
+.inner-about-intro .inner-approach .button {
+  align-self: flex-start;
+  margin-block-start: 1.15rem;
+}
+@media (max-width:720px) {
+  .approach-feature {
+    grid-template-columns: minmax(0,1fr);
+    gap: 1.15rem;
+  }
+  .approach-feature .inner-statement p + p { margin-block-start: .8rem; }
+  .approach-feature-art img { aspect-ratio: 1.57; }
+  .inner-about-intro .inner-approach { gap: .9rem; }
+}
+
+/* Service directory links cover the card surface, with a separate overview control. */
+.orvann-inner .inner-solution {
+  position: relative;
+  isolation: isolate;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.orvann-inner .inner-solution:has(.solution-card-link:hover),
+.orvann-inner .inner-solution:has(.solution-card-link:focus-visible) {
+  background: #f7f9ff;
+  border-color: #8b9fe1;
+}
+.solution-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--brand-text);
+}
+.solution-card-link::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  border-radius: var(--brand-radius);
+}
+.solution-card-link:focus-visible { outline: none; }
+.solution-card-link:focus-visible::after {
+  outline: 2px solid #4c71ed;
+  outline-offset: 3px;
+}
+.solution-card-link p {
+  margin-block: .7rem 1rem;
+  color: var(--brand-secondary);
+}
+.solution-card-cue {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  font-weight: 690;
+  color: var(--brand-blue);
+}
+.solution-card-link:hover .solution-card-cue { text-decoration: underline; text-underline-offset: .24em; }
+.orvann-inner .inner-solution-details { position: relative; z-index: 1; }
+
+/* Each service opens with one large scene and a distributed text overlay. */
+.orvann-inner .service-poster {
+  --poster-x: 50%;
+  --poster-y: 50%;
+  --poster-mobile-x: 50%;
+  --poster-mobile-y: 45%;
+  display: grid;
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  min-block-size: clamp(30rem,66svh,43rem);
+  background: var(--brand-ink);
+}
+.orvann-inner .service-poster[data-service="business-strategy-development"] {
+  --poster-mobile-x: 71%;
+  --poster-mobile-y: 49%;
+  --poster-y: 54%;
+}
+.orvann-inner .service-poster[data-service="project-management-launch"] {
+  --poster-mobile-x: 61%;
+  --poster-y: 58%;
+}
+.orvann-inner .service-poster[data-service="e-commerce"] { --poster-mobile-x: 43%; }
+.orvann-inner .service-poster[data-service="software-digital-solutions"] { --poster-mobile-x: 64%; }
+.orvann-inner .service-poster[data-service="marketing-advertising"] { --poster-mobile-x: 57%; }
+.orvann-inner .service-poster[data-service="business-representation-brokerage"] { --poster-mobile-x: 58%; }
+.orvann-inner .service-poster[data-service="import-export-supply"] { --poster-mobile-x: 57%; }
+.orvann-inner .service-poster[data-service="exhibitions-conferences-events"] { --poster-y: 60%; }
+.service-poster .service-banner-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+.service-poster .service-banner-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--poster-x) var(--poster-y);
+}
+.service-poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg,#080e1dfb 0%,#080e1ded 13%,#080e1d88 34%,#080e1d09 67%),
+    linear-gradient(180deg,#080e1d55 0%,transparent 27%);
+}
+.service-poster-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.16fr) minmax(0,.84fr);
+  grid-template-rows: auto minmax(6.5rem,1fr) auto;
+  gap: .6rem clamp(1.2rem,6vw,6.2rem);
+  align-items: end;
+  padding-block: clamp(1.35rem,3.4vw,3.1rem) clamp(1.85rem,4.5vw,4.3rem);
+}
+.orvann-inner .service-poster .service-poster-label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: start;
+  margin: 0;
+  padding: .44rem .75rem;
+  border-inline-start: 2px solid #96b1ff;
+  background: #101a2dec;
+  color: #f0f4ff;
+  font-size: .92rem;
+  font-weight: 670;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.orvann-inner .service-poster .service-poster-title {
+  grid-column: 1;
+  grid-row: 3;
+  max-inline-size: 19ch;
+  font-size: clamp(2.25rem,4.15vw,4.15rem);
+  letter-spacing: -.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+  color: #fff;
+}
+:lang(ar) .orvann-inner .service-poster .service-poster-title {
+  max-inline-size: 19ch;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.service-poster-intro {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  width: 100%;
+  max-inline-size: 36rem;
+  padding-inline-start: clamp(.75rem,1.85vw,1.3rem);
+  border-inline-start: 1px solid #8da7f5;
+}
+.orvann-inner .service-poster .service-poster-intro p {
+  margin: 0;
+  color: #f2f6ff;
+  font-size: clamp(1rem,1.16vw,1.11rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+:lang(ar) .orvann-inner .service-poster .service-poster-intro p { line-height: 1.78; }
+@media (max-width:760px) {
+  .orvann-inner .service-poster { min-block-size: clamp(29rem,77svh,38rem); }
+  .service-poster .service-banner-visual img {
+    object-position: var(--poster-mobile-x) var(--poster-mobile-y);
+  }
+  .service-poster::before {
+    background:
+      linear-gradient(0deg,#080e1dfc 0%,#080e1dee 22%,#080e1d95 42%,#080e1d0d 73%),
+      linear-gradient(180deg,#080e1d55 0%,transparent 23%);
+  }
+  .service-poster-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(7.5rem,1fr) auto auto;
+    gap: .85rem;
+    padding-block: 1.15rem 1.65rem;
+  }
+  .orvann-inner .service-poster .service-poster-title {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: clamp(1.95rem,7.2vw,3.35rem);
+  }
+  .service-poster-intro {
+    grid-column: 1;
+    grid-row: 4;
+    max-inline-size: 40ch;
+  }
+  .orvann-inner .service-poster .service-poster-intro p { font-size: .98rem; }
+}
+
+/* Mobile navigation, service images and the background behind the service introduction. */
+.menu-toggle {
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  color: #f6f8ff;
+}
+.menu-icon {
+  display: grid;
+  gap: 4px;
+  inline-size: 1.15rem;
+}
+.menu-icon span {
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 850px) {
+  .menu-toggle { display: inline-flex; }
+}
+.orvann-home .service-card summary {
+  display: grid;
+  grid-template-columns: clamp(3.65rem, 18vw, 6.5rem) minmax(0, 1fr) auto;
+  gap: clamp(.65rem, 1.35vw, 1rem);
+  min-block-size: 5.2rem;
+  padding-block: .55rem;
+}
+.service-thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: .25rem;
+  background: #142238;
+}
+.solution-card-art {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  block-size: auto;
+  object-fit: cover;
+  margin-block-end: 1rem;
+  border-radius: .25rem;
+  background: #142238;
+}
+.service-poster .service-banner-visual picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.orvann-inner .service-poster .service-banner-visual img { object-position: 50% 50%; }
+
+@media (max-width: 650px) {
+  .orvann-home .service-card summary {
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    min-block-size: 4.55rem;
+    padding-inline: .65rem;
+  }
+  .orvann-home .services-intro::after {
+    inset-block-start: 46%;
+    inset-inline-end: .1rem;
+    width: min(13rem, 65%);
+    background: url('/assets/services/mobile-spiral.webp') center / contain no-repeat;
+    filter: none;
+    opacity: .26;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon span { transition: none; }
+}
