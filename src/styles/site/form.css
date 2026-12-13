@@ -19,9 +19,10 @@
   --weight-headline: 800;
   --tracking-headline: -0.005em;
   --font-display: var(--od-title);
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-pill: 0;
+  --radius-sm: 0.2rem;
+  --radius-md: var(--brand-radius);
+  /* Squared off like the reference's buttons, not pills. */
+  --radius-pill: var(--brand-radius);
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-base: 250ms;
