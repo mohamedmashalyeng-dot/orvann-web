@@ -114,6 +114,7 @@
    the black bands, white on the blue ones. */
 div:is(.orvann-home, .orvann-inner, .orvann-rest) {
   --od-text: var(--od-ink);
+  --od-on-text: var(--od-cream);
   --od-muted: var(--od-graphite);
   --od-rule: var(--od-line);
   --od-rule-strong: var(--od-line-strong);
@@ -125,6 +126,7 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) {
 
 :is(.about-home, .inner-vision, .tucano-feature-card, .od-ink) {
   --od-text: var(--od-cream);
+  --od-on-text: var(--od-ink);
   --od-muted: var(--od-mist);
   --od-rule: rgb(243 235 221 / 0.16);
   --od-rule-strong: rgb(243 235 221 / 0.5);
@@ -134,6 +136,7 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) {
 
 :is(.cta, .rest-service-action) {
   --od-text: var(--od-white);
+  --od-on-text: var(--od-blue);
   --od-muted: var(--od-white);
   --od-rule: rgb(255 255 255 / 0.28);
   --od-rule-strong: rgb(255 255 255 / 0.7);
@@ -330,7 +333,7 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .button {
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:hover {
   border-color: var(--od-text);
   background: var(--od-text);
-  color: var(--od-cream);
+  color: var(--od-on-text);
 }
 
 /* The primary action: ORVANN blue, with its arrow. */
@@ -344,6 +347,13 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inne
   border-color: var(--od-ink);
   background: var(--od-ink);
   color: var(--od-cream);
+}
+
+/* On a banner's image the primary action turns cream on hover, as ink would vanish there. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.hero, .inner-hero, .service-poster, .tucano-hero) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):hover {
+  border-color: var(--od-cream);
+  background: var(--od-cream);
+  color: var(--od-ink);
 }
 
 main :is(.button.lime, .button.inner-button:not(.inner-button--hero))::after {
@@ -511,8 +521,9 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .skip {
 
 /* ---------- Banners: every page opens on one ---------- */
 
-/* Cream, with a faint drafting grid toward the image, the copy in front and the page's
-   image framed beside it (under it on phones), a blue square on its corner. */
+/* A page with an image (the homepage, About, Solutions, each solution and case study) shows it
+   across the whole banner, under an ink shade on the copy's side, and writes on it in cream.
+   A page without one opens on cream with a faint drafting grid. */
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) {
   position: relative;
   isolation: isolate;
@@ -523,7 +534,17 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) {
   padding: 0;
   overflow: clip;
   background: var(--od-cream);
-  color: var(--od-ink);
+  color: var(--od-text);
+}
+
+main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture)) {
+  --od-text: var(--od-cream);
+  --od-muted: rgb(243 235 221 / 0.84);
+  --od-on-text: var(--od-ink);
+  --od-rule-strong: rgb(243 235 221 / 0.6);
+  --od-accent: var(--od-blue-light);
+  min-block-size: clamp(32rem, 72svh, 46rem);
+  background: var(--od-ink);
 }
 
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
@@ -557,6 +578,41 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::after {
   display: none;
 }
 
+/* The shade that keeps the copy readable on the image. */
+main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::before {
+  display: none;
+}
+
+main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(11 11 13 / 0.94) 0%,
+      rgb(11 11 13 / 0.84) 30%,
+      rgb(11 11 13 / 0.38) 62%,
+      rgb(11 11 13 / 0.06) 86%
+    ),
+    linear-gradient(0deg, rgb(11 11 13 / 0.45), transparent 40%);
+}
+
+:root[dir="rtl"] main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::after {
+  background:
+    linear-gradient(
+      270deg,
+      rgb(11 11 13 / 0.94) 0%,
+      rgb(11 11 13 / 0.84) 30%,
+      rgb(11 11 13 / 0.38) 62%,
+      rgb(11 11 13 / 0.06) 86%
+    ),
+    linear-gradient(0deg, rgb(11 11 13 / 0.45), transparent 40%);
+}
+
 /* The copy */
 main :is(.hero-inner, .inner-hero-layout, .rest-hero > .wrap, .service-poster-layout, .tucano-hero-inner) {
   grid-area: 1 / 1;
@@ -565,13 +621,13 @@ main :is(.hero-inner, .inner-hero-layout, .rest-hero > .wrap, .service-poster-la
   padding-block: clamp(3.5rem, 2rem + 5vw, 7rem);
 }
 
-main :is(.hero-copy, .inner-hero-copy, .rest-hero-copy) {
+main :is(.hero-copy, .inner-hero-copy, .rest-hero-copy, .service-poster-layout > *, .tucano-hero-inner > *) {
   max-inline-size: min(100%, 40rem);
 }
 
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) h1 {
   margin: 0;
-  color: var(--od-ink);
+  color: var(--od-text);
   font-size: var(--od-h1);
   line-height: var(--od-title-leading);
   max-inline-size: 15ch;
@@ -584,7 +640,7 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) h1 {
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) :is(p:not(.eyebrow, .tucano-label, .service-poster-label)) {
   max-inline-size: 36rem;
   margin-block: 1rem 0;
-  color: var(--od-graphite);
+  color: var(--od-muted);
   font-size: var(--od-lede);
   line-height: 1.55;
 }
@@ -594,7 +650,7 @@ main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) h1 + p:not(.eyebrow) {
 }
 
 main .hero-copy > p.hero-sub {
-  color: var(--od-ink);
+  color: var(--od-text);
   font-weight: 600;
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
 }
@@ -614,7 +670,7 @@ main .service-poster-intro {
 
 main .service-poster .service-poster-title {
   max-inline-size: 15ch;
-  color: var(--od-ink);
+  color: var(--od-text);
   font-size: var(--od-h1);
   letter-spacing: var(--od-title-tracking);
   line-height: var(--od-title-leading);
@@ -634,9 +690,9 @@ main .tucano-back {
   align-items: center;
   gap: 0.6rem;
   padding: 0.6rem 1rem;
-  border: 1px solid var(--od-line-strong);
+  border: 1px solid var(--od-rule-strong);
   background: transparent;
-  color: var(--od-ink);
+  color: var(--od-text);
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -650,36 +706,33 @@ main .tucano-back::before {
 }
 
 main .tucano-back:is(:hover, :focus-visible) {
-  border-color: var(--od-ink);
-  background: var(--od-ink);
-  color: var(--od-cream);
+  border-color: var(--od-text);
+  background: var(--od-text);
+  color: var(--od-on-text);
 }
 
 main .tucano-label {
   margin-block-end: 1.25rem;
 }
 
-/* The image */
+/* The image, across the whole banner, a blue square on its corner. */
 main :is(.hero-art, .inner-hero-art, .service-banner-visual, .tucano-hero > picture) {
-  grid-area: 1 / 1;
-  position: relative;
-  inset: auto;
-  z-index: 0;
-  justify-self: end;
-  align-self: center;
-  inline-size: min(40%, 34rem);
-  block-size: auto;
-  aspect-ratio: 5 / 4;
-  margin: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) 0;
-  margin-inline-end: calc((100% - min(100% - 2 * var(--gutter), 82rem)) / 2);
-  overflow: visible;
-  background: var(--od-paper);
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+  background: var(--od-ink);
 }
 
 main :is(.hero-art, .inner-hero-art, .service-banner-visual, .tucano-hero > picture)::after {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: 2;
+  inset: auto;
   inset-block-end: 0;
   inset-inline-end: 0;
   inline-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -705,17 +758,26 @@ main :is(.hero-art, .inner-hero-art, .service-banner-visual, .tucano-hero > pict
   animation: none;
 }
 
+/* The homepage's spiral keeps to the far side, clear of the copy. */
+main .hero > .hero-art {
+  inset-inline-start: auto;
+  inline-size: 72%;
+}
+
+main .inner-hero-art img {
+  object-position: center 54%;
+}
+
 main .tucano-hero > picture img {
-  object-position: 55% 50%;
+  object-position: 44% 51%;
 }
 
 main .case-roshan-masr > picture img {
   object-position: 62% 48%;
 }
 
-/* Copy that has an image beside it keeps to its own side. */
-main :is(.hero, .inner-hero, .service-poster, .case-image-hero, .tucano-hero:has(> picture)) :is(.hero-copy, .inner-hero-copy, .service-poster-layout > *, .tucano-hero-inner > *) {
-  max-inline-size: min(40rem, 52%);
+main .case-intro > picture img {
+  object-position: 64% 52%;
 }
 
 main .works-intro {
@@ -723,26 +785,36 @@ main .works-intro {
 }
 
 @media (max-width: 760px) {
-  main :is(.hero, .inner-hero, .rest-hero, .tucano-hero) {
-    grid-template-rows: auto auto;
+  main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture)) {
+    align-items: end;
+    min-block-size: 36rem;
+  }
+
+  main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::after,
+  :root[dir="rtl"] main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::after {
+    background: linear-gradient(
+      0deg,
+      rgb(11 11 13 / 0.96) 0%,
+      rgb(11 11 13 / 0.88) 50%,
+      rgb(11 11 13 / 0.35) 80%,
+      rgb(11 11 13 / 0.15) 100%
+    );
   }
 
   main :is(.hero-inner, .inner-hero-layout, .rest-hero > .wrap, .service-poster-layout, .tucano-hero-inner) {
-    grid-area: 1 / 1;
     padding-block: 2.75rem 2.5rem;
   }
 
-  main :is(.hero-art, .inner-hero-art, .service-banner-visual, .tucano-hero > picture) {
-    grid-area: 2 / 1;
-    justify-self: stretch;
-    inline-size: auto;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    margin: 0 var(--gutter) 3rem;
+  main :is(.hero-inner, .inner-hero-layout, .service-poster-layout, .tucano-hero-inner):not(.case-text-hero *) {
+    padding-block-start: clamp(9rem, 40vw, 13rem);
   }
 
-  main :is(.hero, .inner-hero, .service-poster, .case-image-hero, .tucano-hero:has(> picture)) :is(.hero-copy, .inner-hero-copy, .service-poster-layout > *, .tucano-hero-inner > *) {
-    max-inline-size: 100%;
+  main .hero > .hero-art {
+    inline-size: 100%;
+  }
+
+  main .tucano-hero > picture img {
+    object-position: 63% 48%;
   }
 
   main .tucano-hero > .tucano-hero-inner {
