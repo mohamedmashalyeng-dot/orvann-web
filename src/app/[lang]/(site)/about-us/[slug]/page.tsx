@@ -4,6 +4,7 @@ import { getContent, type SiteContent } from "@/content";
 import { contentFor } from "@/content/server";
 import { pageMetadata } from "@/lib/metadata";
 import { SiteShell } from "@/components/site/SiteShell";
+import { TitleText } from "@/components/site/TitleText";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -36,7 +37,9 @@ export default async function PublicationPage({ params }: Props) {
           <div className="wrap">
             <div className="rest-hero-copy">
               <p className="eyebrow">{publication.intro.label}</p>
-              <h1 id="page-title">{publication.intro.title}</h1>
+              <h1 id="page-title">
+                <TitleText>{publication.intro.title}</TitleText>
+              </h1>
               {publication.intro.lede && <p>{publication.intro.lede}</p>}
               <div className="actions">
                 <a className="button lime" href={publication.flipbookUrl} target="_blank" rel="noopener noreferrer">

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locale } from "@/content";
 import { flags } from "@/config/site";
+import { withTitleSquares } from "@/lib/headline";
 import manifest from "./pages/manifest.json";
 
 /**
@@ -49,23 +50,7 @@ export function sitePage(locale: Locale, key: string): SitePage {
   // While Our Work is hidden (flags.showWork), the solution pages drop their case studies,
   // the only links into it from the pages that are still built.
   if (!flags.showWork) html = withoutElement(html, '<div class="rest-section rest-service-examples">');
-  return { ...entry, key, html: withHeadlineDots(html) };
-}
-
-/**
- * ORVANN's headlines close on a full stop in ORVANN blue ("STRATEGY THAT MOVES."): a page or
- * section title that ends on a full stop gets it as <span class="dot">. Titles without one
- * stay as they are.
- */
-function withHeadlineDots(html: string) {
-  return html.replace(/(<h[12]\b[^>]*>)([\s\S]*?)(<\/h[12]>)/g, (_, open: string, text: string, close: string) => {
-    const trimmed = text.trimEnd();
-    if (trimmed.endsWith("<span>.</span>")) {
-      return open + trimmed.slice(0, -"<span>.</span>".length) + '<span class="dot">.</span>' + close;
-    }
-    if (trimmed.endsWith(".")) return open + trimmed.slice(0, -1) + '<span class="dot">.</span>' + close;
-    return open + text + close;
-  });
+  return { ...entry, key, html: withTitleSquares(html) };
 }
 
 /** `html` without the <div> that opens with `openTag` (and everything in it), if it has one. */

@@ -33,6 +33,10 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
   const other: Locale = locale === "ar" ? "en" : "ar";
   const nav = t.nav.filter((item) => isPublishedHref(item.href));
   const explore = t.footer.explore.links.filter((item) => isPublishedHref(item.href));
+  // Back goes to the page the visitor came from (PageCurtain); without one, to this page's parent.
+  const parentKey = pageKey.includes("/") ? pageKey.split("/").slice(0, -1).join("/") : "/";
+  const parent = localePath(locale, keyPath(parentKey));
+  const backHref = isPublishedHref(parent) ? parent : home;
 
   return (
     <div className={kindClass[kind]}>
@@ -53,7 +57,13 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
           </nav>
           <div className="header-actions">
             {flags.showArabic && (
-              <a className="language" href={localePath(other, keyPath(pageKey))} lang={other} hrefLang={other}>
+              <a
+                className="language"
+                href={localePath(other, keyPath(pageKey))}
+                lang={other}
+                hrefLang={other}
+                aria-label={t.languageName}
+              >
                 {t.language}
               </a>
             )}
@@ -64,6 +74,16 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
           </div>
         </div>
       </header>
+      {pageKey !== "/" && (
+        <div className="wrap page-back-bar">
+          <a className="page-back" href={backHref} data-back="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            {t.back}
+          </a>
+        </div>
+      )}
       {children}
       <footer className="site-footer">
         <div className="wrap">
@@ -90,11 +110,13 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
             </div>
             <div>
               <h2>{t.footer.follow.title}</h2>
-              {site.social.map((item) => (
-                <a key={item.id} href={item.href}>
-                  {t.footer.follow.labels[item.id]}
-                </a>
-              ))}
+              {site.social
+                .filter((item) => item.href)
+                .map((item) => (
+                  <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">
+                    {t.footer.follow.labels[item.id]}
+                  </a>
+                ))}
             </div>
           </div>
           <div className="footer-bottom">

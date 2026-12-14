@@ -3,6 +3,7 @@ import { lang } from "next/root-params";
 import { getContent, isLocale, localePath } from "@/content";
 import { site } from "@/config/site";
 import { SiteShell } from "@/components/site/SiteShell";
+import { TitleText } from "@/components/site/TitleText";
 import "@/styles/site";
 
 /** not-found receives no params; the language comes from the root segment instead. */
@@ -31,7 +32,9 @@ export default async function NotFound() {
           <div className="wrap">
             <div className="rest-hero-copy">
               <p className="eyebrow">{copy.label}</p>
-              <h1 id="page-title">{copy.title}</h1>
+              <h1 id="page-title">
+                <TitleText>{copy.title}</TitleText>
+              </h1>
               <p>{copy.text}</p>
               <div className="actions">
                 <a className="button lime" href={localePath(content.locale, "/")}>

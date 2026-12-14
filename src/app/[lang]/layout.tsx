@@ -5,6 +5,11 @@ import Script from "next/script";
 import { contentFor, type LangParams } from "@/content/server";
 import { analyticsId, flags, googleSiteVerification, publishedLocales, siteUrl } from "@/config/site";
 import { analyticsScript } from "@/lib/analytics";
+import { curtainScript } from "@/components/motion/curtain";
+import { Filmstrips } from "@/components/motion/Filmstrips";
+import { PageCurtain } from "@/components/motion/PageCurtain";
+import { Reveals } from "@/components/motion/Reveals";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { DEFAULT_THEME, themeScript } from "@/theme/theme";
 
 // English text and labels (ORVANN's new direction: Inter for body, subheadings and captions).
@@ -91,10 +96,14 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + curtainScript }} />
       </head>
       <body id="top" className="tone-base">
+        <PageCurtain mark="/assets/monogram.png" />
         {children}
+        <SmoothScroll />
+        <Reveals />
+        <Filmstrips />
         {analyticsId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />

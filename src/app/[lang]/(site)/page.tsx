@@ -26,7 +26,7 @@ function organizationJsonLd(locale: Locale) {
       addressLocality: site.address.locality,
       addressCountry: site.address.countryCode,
     },
-    sameAs: site.social.map((profile) => profile.href),
+    sameAs: site.social.filter((profile) => profile.href).map((profile) => profile.href),
   };
   // Escape "<" so the JSON can never close the script element.
   return JSON.stringify(data).replace(/</g, "\\u003c");

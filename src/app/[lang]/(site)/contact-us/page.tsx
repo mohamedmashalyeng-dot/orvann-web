@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { contentFor, type LangParams } from "@/content/server";
 import { sitePage } from "@/content/site-pages";
 import { SiteShell } from "@/components/site/SiteShell";
+import { TitleText } from "@/components/site/TitleText";
 import { sitePageMetadata } from "@/components/site/SitePageView";
 import { ProjectForm } from "@/components/page/ProjectForm";
 
@@ -28,13 +29,17 @@ export default async function ContactPage({ params }: LangParams) {
         <section className="rest-section rest-contact-area">
           <div className="wrap contact-grid">
             <article id="project-form" className="contact-card" aria-labelledby="discovery-title">
-              <h2 id="discovery-title">{copy.formTitle}</h2>
+              <h2 id="discovery-title">
+                <TitleText>{copy.formTitle}</TitleText>
+              </h2>
               <div className="form-scope">
                 <ProjectForm locale={content.locale} copy={content.pages.contact.form} />
               </div>
             </article>
             <article id="direct-contact" className="contact-card" aria-labelledby="direct-title">
-              <h2 id="direct-title">{copy.directTitle}</h2>
+              <h2 id="direct-title">
+                <TitleText>{copy.directTitle}</TitleText>
+              </h2>
               <div className="contact-links">
                 {copy.links.map((link) => (
                   <a key={link.href} href={link.href}>

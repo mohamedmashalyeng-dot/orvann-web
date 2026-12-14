@@ -9,15 +9,19 @@ export type Chrome = {
   skip: string;
   navLabel: string;
   menuLabel: string;
-  /** The other language's link text, as shown in the header. */
+  /** The other language's link text, as shown in the header ("Ar", "EN"). */
   language: string;
+  /** The other language's full name, read out by screen readers in place of the short link text. */
+  languageName: string;
   startProject: string;
+  /** The back button at the top of every page but the homepage. */
+  back: string;
   nav: { key: string; href: string; label: string }[];
   footer: {
     tagline: string;
     explore: { title: string; links: { href: string; label: string }[] };
     contact: { title: string; places: string };
-    follow: { title: string; labels: Record<"linkedin" | "instagram" | "facebook", string> };
+    follow: { title: string; labels: Record<"linkedin" | "instagram" | "facebook" | "tiktok", string> };
     copyright: string;
     privacy: string;
   };
@@ -27,7 +31,9 @@ const en: Chrome = {
   skip: "Skip to content",
   navLabel: "Main navigation",
   menuLabel: "Menu",
-  language: "عربي",
+  language: "Ar",
+  languageName: "العربية",
+  back: "Back",
   startProject: "Start a Project",
   nav: [
     { key: "home", href: "/", label: "Home" },
@@ -48,7 +54,7 @@ const en: Chrome = {
       ],
     },
     contact: { title: "Get in Touch", places: "Egypt & UAE" },
-    follow: { title: "Follow ORVANN", labels: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook" } },
+    follow: { title: "Follow ORVANN", labels: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } },
     copyright: "© 2026 ORVANN Integrated Solutions. All rights reserved.",
     privacy: "Privacy Policy",
   },
@@ -59,6 +65,8 @@ const ar: Chrome = {
   navLabel: "القائمة الرئيسية",
   menuLabel: "القائمة",
   language: "EN",
+  languageName: "English",
+  back: "رجوع",
   startProject: "ابدأ مشروعك",
   nav: [
     { key: "home", href: "/ar/", label: "الرئيسية" },
@@ -79,7 +87,7 @@ const ar: Chrome = {
       ],
     },
     contact: { title: "تواصل معنا", places: "مصر والإمارات" },
-    follow: { title: "تابع أورفان", labels: { linkedin: "لينكدإن", instagram: "إنستجرام", facebook: "فيسبوك" } },
+    follow: { title: "تابع أورفان", labels: { linkedin: "لينكدإن", instagram: "إنستجرام", facebook: "فيسبوك", tiktok: "تيك توك" } },
     copyright: "© 2026 أورفان للحلول المتكاملة. جميع الحقوق محفوظة.",
     privacy: "سياسة الخصوصية",
   },

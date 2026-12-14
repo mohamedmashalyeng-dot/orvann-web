@@ -1,0 +1,65 @@
+/* The curtain between pages (PageCurtain.tsx): ORVANN blue with the white monogram. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background-color: #145cff;
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.curtain[data-state="active"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mark {
+  inline-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+  block-size: auto;
+  opacity: 0;
+}
+
+/* A page reached through the curtain opens under it, then lifts it from its first paint:
+   no script needed, so the curtain can never stay down. */
+:global(html.curtain-in) .curtain {
+  visibility: visible;
+  animation: curtain-lift 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+:global(html.curtain-in) .mark {
+  opacity: 1;
+  animation: mark-out 320ms ease-out 120ms both;
+}
+
+@keyframes curtain-lift {
+  from {
+    transform: translateY(0%);
+  }
+
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes mark-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}
+
+@media print {
+  .curtain {
+    display: none;
+  }
+}
