@@ -14,6 +14,8 @@ export const site = {
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/orvann/" },
     { id: "instagram", label: "Instagram", href: "https://www.instagram.com/orvann.eg/" },
     { id: "facebook", label: "Facebook", href: "https://www.facebook.com/orvann.eg" },
+    // ORVANN's TikTok: shown in the footer once its address is filled in.
+    { id: "tiktok", label: "TikTok", href: "" },
   ],
   privacyPolicyUrl: "/privacy-policy/",
   address: { street: "Al-Haram St.", locality: "Giza", countryCode: "EG" },

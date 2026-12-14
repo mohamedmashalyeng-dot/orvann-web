@@ -64,8 +64,8 @@
   --od-label-tracking: 0.08em;
   --od-label-case: uppercase;
 
-  --od-h1: min(clamp(2.5rem, 1rem + 4vw, 4.75rem), 12vw);
-  --od-h2: min(clamp(1.75rem, 1.2rem + 1.9vw, 2.875rem), 10vw);
+  --od-h1: min(clamp(2.25rem, 1rem + 3.3vw, 4rem), 11vw);
+  --od-h2: min(clamp(1.6rem, 1.15rem + 1.5vw, 2.5rem), 9vw);
   --od-h3: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem);
   --od-lede: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
   --od-section: clamp(3.75rem, 2.25rem + 5vw, 7rem);
@@ -107,8 +107,8 @@
   --od-title-tracking: 0;
   --od-label-tracking: 0;
   --od-label-case: none;
-  --od-h1: min(clamp(2.25rem, 1rem + 3vw, 3.75rem), 11vw);
-  --od-h2: min(clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem), 9vw);
+  --od-h1: min(clamp(2rem, 1rem + 2.5vw, 3.25rem), 10vw);
+  --od-h2: min(clamp(1.45rem, 1.05rem + 1.3vw, 2.2rem), 8.5vw);
 }
 
 /* The colours a part of the page writes in: ink on cream and paper (the default), cream on
@@ -228,10 +228,15 @@ main h2 {
   font-size: var(--od-h2);
 }
 
-/* The full stop that closes a title, in ORVANN blue (src/content/site-pages.ts). */
+/* The small square that closes every title, in ORVANN blue (src/lib/headline.ts). It sits
+   on the baseline like a full stop, and never starts a line of its own. */
 .dot {
-  display: inline;
-  color: var(--od-accent);
+  display: inline-block;
+  inline-size: 0.16em;
+  block-size: 0.16em;
+  margin-inline-start: 0.07em;
+  background: var(--od-accent);
+  vertical-align: baseline;
 }
 
 /* Titles of cards and list items read as subheads: Inter, sentence case. */
@@ -269,8 +274,18 @@ main
   line-height: 1.4;
 }
 
-main :is(.gallery-caption, .tucano-feature-card, .rest-project-grid) .dot {
-  color: inherit;
+/* Card and list titles read as subheads, so they go without it. */
+main
+  :is(
+    .gallery-caption,
+    .tucano-feature-card,
+    .rest-project-grid,
+    .rest-policy-copy,
+    .rest-example,
+    .rest-case-services
+  )
+  .dot {
+  display: none;
 }
 
 /* Small capital labels with a blue square, as on ORVANN's boards. */
@@ -355,6 +370,69 @@ main :is(.text-button, .inner-service-link, .solution-card-cue, .tucano-feature-
 main :is(.text-button, .inner-service-link, .tucano-feature-cta, .rest-next-links a, .case-related a):hover,
 main .solution-card-link:hover .solution-card-cue {
   text-decoration: underline;
+}
+
+/* ---------- Back button ----------
+   At the top of every page but the homepage, over the banner's corner, in line with the
+   page's text (SiteShell). It takes no room of its own. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar {
+  position: relative;
+  z-index: 3;
+  block-size: 0;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.75rem;
+  border: 1px solid rgb(243 235 221 / 0.34);
+  border-radius: var(--brand-radius);
+  background: rgb(11 11 13 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--od-cream);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back:is(:hover, :focus-visible) {
+  border-color: var(--od-blue);
+  background: var(--od-blue);
+  color: var(--od-white);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[dir="rtl"] div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back svg {
+  transform: scaleX(-1);
+}
+
+/* Over a case study's design it would hide part of it: there it takes a thin ink strip above. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .tucano-hero > picture) {
+  block-size: auto;
+  padding-block: 0.75rem;
+  background: var(--od-ink);
+  box-shadow: 0 0 0 100vmax var(--od-ink);
+  clip-path: inset(0 -100vmax);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .tucano-hero > picture) .page-back {
+  position: static;
 }
 
 /* ---------- Header ---------- */
@@ -700,12 +778,34 @@ main .tucano-hero > .tucano-hero-inner {
   gap: 2.25rem;
 }
 
-/* A case study shows its image as the reference does: the way back at the top, the title at
-   the foot under a shade that rises from the bottom, so the picture stays clear above it. */
+/* A case study shows its design whole and writes under it: the image across the banner at
+   its own proportions, with nothing on it, then the way back, the label and the title on ink
+   below. Phones get the same, so the design is what is seen there too. */
+main section.tucano-hero:has(> picture) {
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  min-block-size: 0;
+}
+
+main .tucano-hero:has(> picture) > picture {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  grid-area: 1 / 1;
+  block-size: auto;
+}
+
+main .tucano-hero:has(> picture) > picture img {
+  block-size: auto;
+  max-block-size: min(46rem, 85svh);
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
 main .tucano-hero:has(> picture) > .tucano-hero-inner {
-  align-self: stretch;
-  justify-content: space-between;
-  padding-block: 1.75rem clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  grid-area: 2 / 1;
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
 }
 
 main .tucano-hero:has(> picture) > .tucano-hero-inner > div {
@@ -720,25 +820,14 @@ main .tucano-hero:has(> picture) h1 {
   max-inline-size: 30ch;
 }
 
-main .tucano-hero:has(> picture) :is(h1, .tucano-label) {
-  text-shadow: 0 1px 14px rgb(11 11 13 / 0.7);
-}
-
-main .tucano-hero:has(> picture) .tucano-label {
-  color: var(--od-cream);
-}
-
+/* No shade, since nothing sits on the design; the pattern keeps to the ink below it. */
 main .tucano-hero:has(> picture)::after,
 :root[dir="rtl"] main .tucano-hero:has(> picture)::after {
-  background:
-    linear-gradient(
-      0deg,
-      rgb(11 11 13 / 0.95) 0%,
-      rgb(11 11 13 / 0.8) 24%,
-      rgb(11 11 13 / 0.3) 50%,
-      transparent 68%
-    ),
-    linear-gradient(180deg, rgb(11 11 13 / 0.4), transparent 24%);
+  display: none;
+}
+
+main .tucano-hero:has(> picture)::before {
+  grid-area: 2 / 1;
 }
 
 /* A case study's way back to its solution. */
@@ -844,7 +933,7 @@ main .case-intro > picture img {
   }
 
   main :is(.hero-inner, .inner-hero-layout, .rest-hero > .wrap, .service-poster-layout, .tucano-hero-inner) {
-    padding-block: 2.75rem 2.5rem;
+    padding-block: 4.75rem 2.5rem;
   }
 
   main :is(.hero-inner, .inner-hero-layout, .service-poster-layout, .tucano-hero-inner):not(.case-text-hero *) {
@@ -944,8 +1033,10 @@ main :where(p + p) {
   color: var(--od-blue);
 }
 
-.orvann-home .service-thumb {
-  background: var(--od-ink-2);
+/* The list is names alone, without the reference's thumbnails. */
+.orvann-home .service-card summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-block-size: 4.25rem;
 }
 
 .orvann-home .plus {
@@ -1032,7 +1123,7 @@ main :is(.cta, .rest-service-action) :is(p, li) {
 }
 
 main :is(.cta, .rest-service-action) .dot {
-  color: inherit;
+  background: var(--od-blue-light);
 }
 
 /* ----- About ----- */
@@ -1365,9 +1456,100 @@ main .tucano-gallery {
   background: var(--od-paper);
 }
 
+/* The project's imagery scrolls sideways in one row, each picture at its own proportions,
+   starting in line with the page's text. Arrows beside the title move it a screen at a time
+   (src/components/motion/Filmstrips). */
+main .tucano-gallery > .wrap {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+main .tucano-filmstrip,
+main .case-filmstrip {
+  --strip-inset: max(var(--gutter), (100% - 82rem) / 2);
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  inline-size: auto;
+  margin: 0;
+  padding-inline: var(--strip-inset);
+  padding-block-end: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--strip-inset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-line-strong) transparent;
+}
+
+main .tucano-filmstrip figure {
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  block-size: clamp(15rem, 10rem + 18vw, 30rem);
+  max-inline-size: 85vw;
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--brand-radius);
+  scroll-snap-align: start;
+}
+
+main .tucano-filmstrip figure img {
+  position: static;
+  display: block;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 main .tucano-filmstrip figcaption {
+  position: absolute;
+  inset: auto 0 0;
   background: linear-gradient(transparent, rgb(11 11 13 / 0.9));
   color: var(--od-white);
+}
+
+main .filmstrip-controls {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+main .filmstrip-controls button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--od-line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--od-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+main .filmstrip-controls button:hover:not(:disabled) {
+  border-color: var(--od-blue);
+  background: var(--od-blue);
+  color: var(--od-white);
+}
+
+main .filmstrip-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+main .filmstrip-controls svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+/* The arrows point the way the row moves, so in Arabic they turn round. */
+:root[dir="rtl"] main .filmstrip-controls svg {
+  transform: scaleX(-1);
 }
 
 main .case-events {
@@ -1497,4 +1679,75 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom {
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom :is(p, a) {
   color: var(--od-graphite);
+}
+
+/* ---------- Motion, as on ORVANN's previous site ---------- */
+
+/* Each banner's copy steps in from first paint: label, title, text, then the actions. After
+   the curtain between pages (PageCurtain) it waits for the curtain to lift. */
+@media (prefers-reduced-motion: no-preference) {
+  main
+    :is(
+      .hero-copy,
+      .inner-hero-copy,
+      .rest-hero-copy,
+      .service-poster-layout > *,
+      .tucano-hero-inner > div,
+      .works-intro
+    )
+    > * {
+    animation: od-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--od-enter-after, 0ms) + 100ms);
+  }
+
+  main :is(.hero-copy, .inner-hero-copy, .rest-hero-copy, .service-poster-layout > *, .tucano-hero-inner > div, .works-intro) > :nth-child(2) {
+    animation-delay: calc(var(--od-enter-after, 0ms) + 180ms);
+  }
+
+  main :is(.hero-copy, .inner-hero-copy, .rest-hero-copy, .service-poster-layout > *, .tucano-hero-inner > div, .works-intro) > :nth-child(3) {
+    animation-delay: calc(var(--od-enter-after, 0ms) + 300ms);
+  }
+
+  main :is(.hero-copy, .inner-hero-copy, .rest-hero-copy, .service-poster-layout > *, .tucano-hero-inner > div, .works-intro) > :nth-child(n + 4) {
+    animation-delay: calc(var(--od-enter-after, 0ms) + 420ms);
+  }
+
+  html.curtain-in {
+    --od-enter-after: 380ms;
+  }
+
+  /* Blocks further down rise into view as they scroll in (src/components/motion/Reveals). */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+      opacity 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes od-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* A control that takes keyboard focus mid-entrance shows at once. */
+[data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* Printing never waits for a scroll. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
