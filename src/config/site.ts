@@ -12,10 +12,9 @@ export const site = {
   whatsapp: { display: "+20 109 777 2331", href: "https://wa.me/201097772331" },
   social: [
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/orvann/" },
-    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/orvann.eg/" },
-    { id: "facebook", label: "Facebook", href: "https://www.facebook.com/orvann.eg" },
-    // ORVANN's TikTok: shown in the footer once its address is filled in.
-    { id: "tiktok", label: "TikTok", href: "" },
+    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/orvann.integrated.solutions/" },
+    { id: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1J4qtEAmuL/" },
+    { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@orvann.co" },
   ],
   privacyPolicyUrl: "/privacy-policy/",
   address: { street: "Al-Haram St.", locality: "Giza", countryCode: "EG" },
