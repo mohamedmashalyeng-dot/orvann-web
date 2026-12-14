@@ -279,8 +279,9 @@ test("structured data is valid JSON with verified facts only", () => {
     assert.equal(data.address.addressCountry, "EG");
     assert.deepEqual(data.sameAs, [
       "https://www.linkedin.com/company/orvann/",
-      "https://www.instagram.com/orvann.eg/",
-      "https://www.facebook.com/orvann.eg",
+      "https://www.instagram.com/orvann.integrated.solutions/",
+      "https://www.facebook.com/share/1J4qtEAmuL/",
+      "https://www.tiktok.com/@orvann.co",
     ]);
     for (const key of ["aggregateRating", "review", "award", "numberOfEmployees", "foundingDate"]) {
       assert.ok(!(key in data), `${key} is not a verified fact`);
