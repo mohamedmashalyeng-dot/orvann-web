@@ -583,9 +583,13 @@ main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture)) {
 }
 
 /* The ORVANN pattern on every page's banner: the O and V of the monogram as a lattice
-   (public/brand/ov-pattern.svg), painted faintly in cream and fading out from the far top
-   corner. On a photo it sits under the shade, so it shows only beside the copy. The tile is
-   the logo, so it never mirrors; only the fade moves to the other side in Arabic. */
+   (public/brand/ov-pattern.svg) over a fine square grid (the previous site's drafting grid),
+   painted faintly in cream and fading out from the far top corner. The grid's cells are half
+   a tile, so each O and V sits in a square of its own. On a photo it sits under the shade, so
+   it shows only beside the copy. The tile is the logo, so it never mirrors; only the fade
+   moves to the other side in Arabic.
+   Mask layers, top first: the fade, intersected with (the lattice + the grid's rows + its
+   columns). */
 main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
 main .works-intro::before {
   content: "";
@@ -602,24 +606,25 @@ main .works-intro::before {
   box-shadow: none;
   background: var(--od-cream);
   opacity: 0.1;
-  -webkit-mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
-  -webkit-mask-size: 7.5rem 7.5rem, 100% 100%;
-  -webkit-mask-repeat: repeat, no-repeat;
-  -webkit-mask-position: 0 0, 0 0;
-  -webkit-mask-composite: source-in;
-  mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
-  mask-size: 7.5rem 7.5rem, 100% 100%;
-  mask-repeat: repeat, no-repeat;
-  mask-position: 0 0, 0 0;
-  mask-composite: intersect;
+  --od-grid-line: rgb(0 0 0 / 0.85);
+  -webkit-mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
+  -webkit-mask-size: 100% 100%, 7.5rem 7.5rem, 3.75rem 3.75rem, 3.75rem 3.75rem;
+  -webkit-mask-repeat: no-repeat, repeat, repeat, repeat;
+  -webkit-mask-position: 0 0;
+  -webkit-mask-composite: source-in, source-over, source-over, source-over;
+  mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
+  mask-size: 100% 100%, 7.5rem 7.5rem, 3.75rem 3.75rem, 3.75rem 3.75rem;
+  mask-repeat: no-repeat, repeat, repeat, repeat;
+  mask-position: 0 0;
+  mask-composite: intersect, add, add, add;
   transform: none;
   pointer-events: none;
 }
 
 :root[dir="rtl"] main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
 :root[dir="rtl"] main .works-intro::before {
-  -webkit-mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
-  mask-image: url("/brand/ov-pattern.svg"), radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
 }
 
 /* On phones the copy runs the full width, so the pattern always sits behind some of it: fainter. */
@@ -1637,12 +1642,22 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid {
   padding-block: clamp(3rem, 2rem + 3vw, 5rem) 3rem;
 }
 
+/* The slogan sits centred under the logo: the two share one axis, at the start of the column. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  align-self: start;
+  text-align: center;
+}
+
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand img {
   inline-size: 7rem;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand p {
-  margin-block-start: 1rem;
+  margin-block-start: 0.75rem;
   color: var(--od-graphite);
 }
 
