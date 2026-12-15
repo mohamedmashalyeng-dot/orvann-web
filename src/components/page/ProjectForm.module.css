@@ -295,6 +295,7 @@
 
 .footerFull .note {
   max-width: none;
+  font-style: normal;
 }
 
 /* The line under the button: the session is free, with no obligation. */

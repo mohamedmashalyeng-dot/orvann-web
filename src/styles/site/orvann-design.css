@@ -1561,40 +1561,237 @@ main .case-events {
   background: var(--od-cream);
 }
 
-/* ----- Contact ----- */
+/* ----- Contact -----
+   The simpler layout ORVANN asked for (Dec 2026): a light page on a faint square grid, the
+   invitation and the direct channels on one side and the form in a white card on the other.
+   On phones: the invitation, the form, then the channels, centred. */
 
-main .rest-contact-area {
-  background: var(--od-paper);
+main .contact-page {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.75rem, 3.5rem + 4vw, 7.5rem) clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  background: var(--od-cream);
+  color: var(--od-ink);
 }
 
-main .rest-contact-area .contact-card {
+/* The grid: hairlines on half-tile squares, like the banners', melting out toward the foot. */
+main .contact-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(11 11 13 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(11 11 13 / 0.045) 1px, transparent 1px);
+  background-size: 3.75rem 3.75rem;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+}
+
+main .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "form" "direct";
+  gap: 2.5rem;
+}
+
+main .contact-intro {
+  grid-area: intro;
+}
+
+main .contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--od-blue-ink);
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.15rem);
+  font-weight: 500;
+}
+
+main .contact-kicker::before {
+  content: "";
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  background: var(--od-blue);
+}
+
+main .contact-intro h1 {
+  max-inline-size: 20ch;
+  margin: 1rem 0 0;
+  color: var(--od-ink);
+  font-family: var(--od-title);
+  font-size: var(--od-h1);
+  font-weight: var(--od-title-weight);
+  font-stretch: calc(var(--od-title-width) * 1%);
+  line-height: var(--od-title-leading);
+  letter-spacing: var(--od-title-tracking);
+  text-transform: var(--od-title-case);
+}
+
+main .contact-lede {
+  max-inline-size: 30rem;
+  margin: 1.25rem 0 0;
+  color: var(--od-graphite);
+  font-size: var(--od-lede);
+  line-height: 1.65;
+}
+
+main .contact-form-card {
+  grid-area: form;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   border: 1px solid var(--od-line);
+  border-radius: 0.75rem;
   background: var(--od-white);
+  box-shadow: 0 1px 2px rgb(11 11 13 / 0.04), 0 18px 40px -24px rgb(11 11 13 / 0.25);
+}
+
+main .contact-form-card h2 {
+  margin: 0;
   color: var(--od-ink);
+  font-family: var(--od-title);
+  font-size: min(clamp(1.5rem, 1.15rem + 1.1vw, 2.1rem), 8vw);
+  font-weight: var(--od-title-weight);
+  font-stretch: calc(var(--od-title-width) * 1%);
+  line-height: 1.15;
+  letter-spacing: var(--od-title-tracking);
+  text-transform: var(--od-title-case);
 }
 
-main .rest-contact-area .contact-card:first-child {
-  border-block-start: 2px solid var(--od-blue);
-  background: var(--od-white);
+/* The form, lighter and closer-set than elsewhere: white fields with a soft edge. */
+main .contact-form-card .form-scope {
+  --space-6: 1.25rem;
+  --line-strong: rgb(11 11 13 / 0.2);
+  --surface-raised: var(--od-white);
+  --radius-md: 0.5rem;
+  --weight-medium: 600;
+  margin-block-start: 1.5rem;
 }
 
-main .rest-contact-area .contact-card h2 {
-  font-size: min(clamp(1.75rem, 1rem + 2vw, 2.75rem), 10vw);
+main .contact-form-card :is(input, textarea, select) {
+  min-block-size: 3rem;
+  font-size: 0.95rem;
 }
 
-main .rest-contact-area .contact-links a {
-  border-block-end: 1px solid var(--od-line);
+main .contact-form-card :is(input, textarea)::placeholder {
+  color: var(--od-mist);
+  opacity: 1;
+}
+
+main .contact-direct {
+  grid-area: direct;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* A short rule before the channels, as in the layout ORVANN supplied. */
+main .contact-direct::before {
+  content: "";
+  inline-size: 3rem;
+  block-size: 1px;
+  margin-block-end: 0.5rem;
+  background: rgb(11 11 13 / 0.3);
+}
+
+main .contact-direct h2 {
+  margin: 0;
   color: var(--od-ink);
+  font-family: var(--od-sans);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+main .contact-direct ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .contact-direct li + li {
+  border-inline-start: 1px solid var(--od-line);
+}
+
+main .contact-direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  color: var(--od-blue-ink);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
+  font-weight: 500;
   text-decoration: none;
 }
 
-main .rest-contact-area .contact-links span {
-  color: var(--od-graphite);
+main .contact-direct a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-main .rest-contact-area .contact-links bdi {
-  color: var(--od-blue-ink);
-  font-weight: 500;
+main .contact-direct svg {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+main .contact-direct svg .glyph {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Wide screens: the invitation and the channels on one side, the form beside them. */
+@media (min-width: 62rem) {
+  main .contact-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "intro form" "direct form";
+    column-gap: clamp(3rem, 6vw, 7rem);
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  main .contact-intro {
+    padding-block-start: 1.5rem;
+  }
+
+  main .contact-direct {
+    justify-items: start;
+    text-align: start;
+  }
+
+  main .contact-direct ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  main .contact-direct li + li {
+    border: 0;
+  }
+
+  main .contact-direct a {
+    padding-inline: 0;
+  }
+}
+
+/* The back button sits on the light page here: ink on a pale chip. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .contact-page) .page-back:not(:hover, :focus-visible) {
+  border-color: rgb(11 11 13 / 0.2);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--od-ink);
 }
 
 /* ----- Privacy ----- */

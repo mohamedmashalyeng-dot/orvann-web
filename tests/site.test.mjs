@@ -340,9 +340,9 @@ test("every page sits in the site's frame and marks its place; standalone pages 
       assert.equal(tab, section(path), "the current tab is another section");
     }
     // Every page opens with a banner that names it (its one h1).
-    // (Our Work's banner is its title block; Contact's sits in a wrapper beside the form.)
+    // (Our Work's banner is its title block; Contact opens on its light page, title beside the form.)
     assert.ok(
-      /<main\b[^>]*>\s*(<div style="display:contents">\s*)?<(section|header) class="[^"]*(hero|works-intro)[^"]*"/.test(html),
+      /<main\b[^>]*>\s*(<div style="display:contents">\s*)?<(section|header) class="[^"]*(hero|works-intro|contact-page)[^"]*"/.test(html),
       "the page does not open with its banner",
     );
   });

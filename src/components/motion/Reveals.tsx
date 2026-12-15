@@ -26,7 +26,7 @@ const TARGETS = [
   "main .tucano-feature-card",
   "main .gallery-project",
   "main .tucano-filmstrip",
-  "main .contact-card",
+  "main .contact-direct",
   "main .cta-inner > *",
   "main figure",
 ].join(", ");
