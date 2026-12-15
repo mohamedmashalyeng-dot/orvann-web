@@ -920,28 +920,15 @@ main .case-intro > picture img {
   object-position: 64% 52%;
 }
 
-/* WEST's picture is shown whole, never cropped (ORVANN, Dec 2026): it keeps its proportions
-   at the banner's height and is centred; where the screen is wider, the same picture,
-   blurred and dimmed, fills the sides. */
-main .case-west > picture {
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--od-ink);
+/* A chapter picture shown whole, never cropped (WEST's, as ORVANN asked, Dec 2026): the
+   frame takes the picture's own proportions instead of the usual 16:10. */
+main .tucano-chapter figure.case-figure-whole {
+  aspect-ratio: auto;
+  align-self: center;
 }
 
-main .case-west > picture::before {
-  content: "";
-  position: absolute;
-  inset: -3rem;
-  z-index: -1;
-  background: url("/assets/west-development.webp") center / cover no-repeat;
-  filter: blur(28px) brightness(0.5) saturate(1.1);
-}
-
-main .tucano-hero.case-west > picture img {
-  inline-size: auto;
-  max-inline-size: 100%;
-  margin-inline: auto;
+main .tucano-chapter figure.case-figure-whole img {
+  block-size: auto;
   object-fit: contain;
 }
 
