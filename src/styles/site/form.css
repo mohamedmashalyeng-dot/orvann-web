@@ -51,7 +51,3 @@
   font-family: inherit;
 }
 
-/* The form card is taller than the direct channels beside it: each keeps its own height. */
-.rest-contact-area .contact-grid {
-  align-items: start;
-}

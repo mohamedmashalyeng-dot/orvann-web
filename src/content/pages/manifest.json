@@ -152,18 +152,13 @@
         "kind": "rest",
         "mainClass": "",
         "contact": {
-          "formTitle": "Tell Us About Your Business",
+          "formTitle": "Request Your Free Session",
           "directTitle": "Prefer to Get in Touch Directly?",
           "links": [
             {
               "label": "WhatsApp",
               "value": "+20 109 777 2331",
               "href": "https://wa.me/201097772331"
-            },
-            {
-              "label": "Call Us",
-              "value": "+20 109 777 2331",
-              "href": "tel:+201097772331"
             },
             {
               "label": "Email",
@@ -313,18 +308,13 @@
         "kind": "rest",
         "mainClass": "",
         "contact": {
-          "formTitle": "أخبرنا عن أعمالك",
+          "formTitle": "اطلب جلستك المجانية",
           "directTitle": "تفضّل التواصل المباشر؟",
           "links": [
             {
               "label": "واتساب",
               "value": "+20 109 777 2331",
               "href": "https://wa.me/201097772331"
-            },
-            {
-              "label": "اتصال هاتفي",
-              "value": "+20 109 777 2331",
-              "href": "tel:+201097772331"
             },
             {
               "label": "البريد الإلكتروني",
