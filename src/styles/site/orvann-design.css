@@ -922,7 +922,7 @@ main .case-intro > picture img {
 
 /* WEST's case study, as on the reference (Dec 2026). Its chapter pictures are shown whole,
    never cropped, each frame taking the picture's own proportions instead of the usual 16:10,
-   with a short caption beneath; the banner notes that its picture is illustrative. */
+   with a short caption beneath; its banner keeps the carved WEST mark centred. */
 main .tucano-chapter figure.west-chapter-visual {
   aspect-ratio: auto;
   align-self: center;
@@ -945,10 +945,8 @@ main .west-chapter-visual figcaption {
   line-height: 1.5;
 }
 
-main .case-west .west-hero-note {
-  margin: 0.75rem 0 0;
-  color: rgb(255 255 255 / 0.62);
-  font-size: 0.875rem;
+main .case-west > picture img {
+  object-position: 50% 50%;
 }
 
 @media (max-width: 760px) {
