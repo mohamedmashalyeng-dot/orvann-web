@@ -79,6 +79,18 @@
 .orvann-home .hero-copy > p.hero-sub { color: #f3f5fd; }
 .orvann-home .hero .glass { background: #0b101c8a; border-color: #69748e; }
 .orvann-home .hero .glass:hover { background: #19264d; }
+/* The blue liquid the pointer stirs (BlueLiquid.tsx), in every footer: over the dark
+   background and the pattern, under the links. Black where there is no ink, screen-blended,
+   so only the ink shows. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer > .blue-liquid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 @keyframes artwork-settle {
   from { transform: scale(1.045); }
   to { transform: scale(1); }
@@ -219,6 +231,45 @@
 }
 .arc-large { width: 57%; inset-inline-start: -10%; inset-block-start: 24%; }
 .arc-small { width: 39%; inset-inline-start: 25%; inset-block-end: 43%; }
+
+/* The monogram as two pieces, the O and the V, each drawn on the full canvas so that laid
+   on one another they make the mark. VisionMerge.tsx sets --merge from 0 (apart) to 1
+   (joined) as the band scrolls in; without it they stay joined. */
+.orvann-home .vision-art { overflow: visible; }
+.vision-mark {
+  --merge: 1;
+  --apart: 62%;
+  display: grid;
+  direction: ltr;
+}
+.vision-mark img {
+  grid-area: 1 / 1;
+  will-change: transform, opacity;
+  /* Trails the scroll a little, so the pieces glide rather than jump. */
+  transition: transform 600ms cubic-bezier(.22,1,.36,1), opacity 600ms ease-out;
+}
+.vision-mark .mark-o {
+  transform: translateX(calc((var(--merge) - 1) * var(--apart))) rotate(calc((1 - var(--merge)) * -14deg));
+  opacity: calc(.25 + var(--merge) * .75);
+}
+.vision-mark .mark-v {
+  transform: translateX(calc((1 - var(--merge)) * var(--apart))) translateY(calc((1 - var(--merge)) * -8%));
+  opacity: calc(.25 + var(--merge) * .75);
+}
+/* The moment they meet: a small press, as if they clicked into place. */
+.vision-mark.is-joined { animation: vision-snap 520ms cubic-bezier(.2,1.6,.4,1); }
+@keyframes vision-snap {
+  0% { transform: scale(1); }
+  35% { transform: scale(.94); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 760px) {
+  .vision-mark { --apart: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vision-mark { --merge: 1 !important; }
+  .vision-mark.is-joined { animation: none; }
+}
 .orvann-home .about-item p { color: #f1f4ff; }
 .orvann-home .about-item + .about-item { border-color: #b6c6ff66; }
 .orvann-home .philosophy {

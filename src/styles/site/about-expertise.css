@@ -1,0 +1,284 @@
+/* About: "Diverse expertise, one shared goal". The section sits on ink under a soft blue glow,
+   its copy in cream, and the nine solutions become numbered cards: each one's border lights up
+   where the pointer passes (CapabilityGlow.tsx hands it --x/--y), and on hover only its arrow
+   changes: the circle turns blue and the arrow turns to point the way in.
+   Loaded after orvann-design.css. */
+
+.orvann-inner .inner-expertise {
+  --od-text: var(--od-cream);
+  --od-on-text: var(--od-ink);
+  --od-muted: rgb(243 235 221 / 0.7);
+  --od-rule: rgb(243 235 221 / 0.14);
+  --od-accent: var(--od-blue-light);
+  --od-accent-text: var(--od-blue-light);
+  --glow-start: 0%;
+  --glow-end: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 55% 45% at var(--glow-start) 0%, rgb(20 92 255 / 0.26), transparent 72%),
+    radial-gradient(ellipse 45% 40% at var(--glow-end) 100%, rgb(20 92 255 / 0.14), transparent 72%),
+    var(--od-ink);
+  color: var(--od-text);
+}
+
+:root[dir="rtl"] .orvann-inner .inner-expertise {
+  --glow-start: 100%;
+  --glow-end: 0%;
+}
+
+/* A faint field of dots, fading out toward the cards. */
+.orvann-inner .inner-expertise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(243 235 221 / 0.12) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  pointer-events: none;
+}
+
+/* ----- The title and its copy ----- */
+
+.orvann-inner .inner-expertise .inner-split {
+  align-items: end;
+}
+
+.orvann-inner .inner-expertise h2 {
+  color: var(--od-text);
+  max-inline-size: 14ch;
+}
+
+:lang(ar) .orvann-inner .inner-expertise h2 {
+  max-inline-size: 16ch;
+}
+
+.orvann-inner .inner-expertise .inner-split p {
+  color: var(--od-muted);
+  line-height: 1.75;
+}
+
+.orvann-inner .inner-expertise .inner-split p:first-child {
+  color: var(--od-text);
+  font-size: var(--od-lede);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ----- The nine solutions ----- */
+
+.orvann-inner .inner-expertise .inner-capabilities {
+  counter-reset: capability;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+  margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
+  border: 0;
+}
+
+.orvann-inner .inner-expertise .inner-capabilities li {
+  --x: -100vmax;
+  --y: -100vmax;
+  counter-increment: capability;
+  position: relative;
+  border-radius: var(--brand-radius);
+  background:
+    radial-gradient(320px circle at var(--x) var(--y), rgb(106 152 255 / 0.1), transparent 70%),
+    rgb(243 235 221 / 0.03);
+}
+
+/* Its border, drawn over the hover's circle, lit up under the pointer. */
+.orvann-inner .inner-expertise .inner-capabilities li::after {
+  --ring: var(--od-rule);
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(220px circle at var(--x) var(--y), rgb(106 152 255 / 0.95), transparent 70%),
+    linear-gradient(var(--ring), var(--ring));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.orvann-inner .inner-expertise .inner-capabilities a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  min-block-size: clamp(10rem, 15vw, 12.5rem);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+  color: var(--od-text);
+  background: none;
+  text-decoration: none;
+}
+
+.orvann-inner .inner-expertise .inner-capabilities a:hover {
+  background: none;
+  color: var(--od-white);
+  text-decoration: none;
+}
+
+.orvann-inner .inner-expertise .inner-capabilities a:focus-visible {
+  outline: 2px solid var(--od-blue-light);
+  outline-offset: 3px;
+  border-radius: var(--brand-radius);
+}
+
+/* Its number. */
+.orvann-inner .inner-expertise .inner-capabilities a::before {
+  content: counter(capability, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--od-blue-light);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+:root[dir="rtl"] .orvann-inner .inner-expertise .inner-capabilities a::before {
+  content: counter(capability, od-arabic-pad);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+/* Its arrow: up and out at rest, pointing the way in on hover. */
+.orvann-inner .inner-expertise .inner-capabilities a::after {
+  --flip: 1;
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid var(--od-rule);
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3ebdd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / 1.05rem no-repeat;
+  transform: scaleX(var(--flip)) rotate(-45deg);
+}
+
+:root[dir="rtl"] .orvann-inner .inner-expertise .inner-capabilities a::after {
+  --flip: -1;
+}
+
+.orvann-inner .inner-expertise .inner-capabilities span {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  max-inline-size: 18ch;
+  font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+:lang(ar) .orvann-inner .inner-expertise .inner-capabilities span {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Hover and keyboard focus: the card stays as it is; only its arrow's circle turns blue and
+   the arrow swings round to point the way in. */
+.orvann-inner .inner-expertise .inner-capabilities li:is(:hover, :focus-within) a::after {
+  border-color: var(--od-blue);
+  background-color: var(--od-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 0.3rem rgb(20 92 255 / 0.18);
+  transform: scaleX(var(--flip)) rotate(0deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orvann-inner .inner-expertise .inner-capabilities a::before,
+  .orvann-inner .inner-expertise .inner-capabilities a::after {
+    transition:
+      color 0.35s ease,
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities a {
+    transition: color 0.45s ease;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities span {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities li:is(:hover, :focus-within) span {
+    transform: translateY(-0.35rem);
+  }
+
+  /* The cards rise in across each row, one column after the other (Reveals.tsx marks them). */
+  .orvann-inner .inner-expertise .inner-capabilities li {
+    --card-delay: 0ms;
+    transition:
+      opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay),
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay);
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities li:nth-child(3n + 2) {
+    --card-delay: 110ms;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities li:nth-child(3n) {
+    --card-delay: 220ms;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities li[data-reveal=""] {
+    transform: translateY(48px) scale(0.97);
+  }
+}
+
+@media (max-width: 900px) {
+  .orvann-inner .inner-expertise .inner-split {
+    align-items: start;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .orvann-inner .inner-expertise .inner-capabilities {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    align-items: center;
+    min-block-size: 0;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities a::after {
+    grid-column: 3;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+  }
+
+  .orvann-inner .inner-expertise .inner-capabilities span {
+    grid-column: 2;
+    grid-row: 1;
+    max-inline-size: none;
+    font-size: 1.05rem;
+  }
+}

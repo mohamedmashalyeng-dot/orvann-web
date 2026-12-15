@@ -10,12 +10,12 @@ const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 /**
  * Page transitions, as on ORVANN's previous site: a click on a link to another page of the
- * site drops a curtain in ORVANN blue with the monogram, and the next page opens by lifting
+ * site drops a curtain in ORVANN blue with a loader, and the next page opens by lifting
  * it. The page loads in full behind it (the site is static files, and the language switch
  * changes the document's lang and dir). Without JavaScript, with reduced motion, modifier
  * keys, new-tab targets or links within the same page, links behave as they always do.
  */
-export function PageCurtain({ mark }: { mark: string }) {
+export function PageCurtain() {
   const curtainRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,18 +36,8 @@ export function PageCurtain({ mark }: { mark: string }) {
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      // The back button returns to the page the visitor came from, when it was on this site.
-      const back =
-        anchor.hasAttribute("data-back") &&
-        window.history.length > 1 &&
-        document.referrer.startsWith(window.location.origin + "/");
-      if (back && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        event.preventDefault();
-        window.history.back();
-        return;
-      }
       // Same page (#section links included): the browser scrolls there itself.
-      if (!back && url.pathname === window.location.pathname) return;
+      if (url.pathname === window.location.pathname) return;
       // Files rather than pages (the company profile's PDF, images) open as they are.
       if (/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith(".html")) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -76,8 +66,7 @@ export function PageCurtain({ mark }: { mark: string }) {
           try {
             sessionStorage.setItem(CURTAIN_KEY, "1");
           } catch {}
-          if (back) window.history.back();
-          else window.location.assign(url.href);
+          window.location.assign(url.href);
         })
         .catch(reset);
     };
@@ -102,8 +91,12 @@ export function PageCurtain({ mark }: { mark: string }) {
 
   return (
     <div ref={curtainRef} className={styles.curtain} data-state="idle" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element -- a static export serves images as they are */}
-      <img className={styles.mark} data-curtain-mark="" src={mark} alt="" aria-hidden="true" width="475" height="411" />
+      {/* From Uiverse.io by Codecite - https://uiverse.io/Codecite/witty-falcon-85
+          MIT License, Copyright (c) Codecite ( Codecite) */}
+      <div className={styles.mark} data-curtain-mark="">
+        <div />
+        <div />
+      </div>
     </div>
   );
 }

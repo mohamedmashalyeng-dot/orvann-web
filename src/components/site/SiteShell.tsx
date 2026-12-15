@@ -34,10 +34,6 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
   const other: Locale = locale === "ar" ? "en" : "ar";
   const nav = t.nav.filter((item) => isPublishedHref(item.href));
   const explore = t.footer.explore.links.filter((item) => isPublishedHref(item.href));
-  // Back goes to the page the visitor came from (PageCurtain); without one, to this page's parent.
-  const parentKey = pageKey.includes("/") ? pageKey.split("/").slice(0, -1).join("/") : "/";
-  const parent = localePath(locale, keyPath(parentKey));
-  const backHref = isPublishedHref(parent) ? parent : home;
 
   return (
     <div className={kindClass[kind]} id="top">
@@ -47,7 +43,7 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
       <header className="site-header">
         <div className="wrap header-inner">
           <a className="brand" href={home} aria-label="ORVANN">
-            <img src="/brand/orvann-logo-name-black.png" alt="ORVANN" />
+            <img src="/brand/orvann-logo-name-white.png" alt="ORVANN" />
           </a>
           <nav className="nav" id="primary-menu" aria-label={t.navLabel}>
             {nav.map((item) => (
@@ -75,16 +71,6 @@ export function SiteShell({ locale, kind, pageKey, children }: Props) {
           </div>
         </div>
       </header>
-      {pageKey !== "/" && (
-        <div className="wrap page-back-bar">
-          <a className="page-back" href={backHref} data-back="">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-            {t.back}
-          </a>
-        </div>
-      )}
       {children}
       {/* The footer: the brand, the site's sections, the ways to reach ORVANN and its
           channels, on ink; under a rule, the legal line, the privacy policy and a way back up. */}

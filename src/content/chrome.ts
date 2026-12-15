@@ -14,8 +14,6 @@ export type Chrome = {
   /** The other language's full name, read out by screen readers in place of the short link text. */
   languageName: string;
   startProject: string;
-  /** The back button at the top of every page but the homepage. */
-  back: string;
   nav: { key: string; href: string; label: string }[];
   footer: {
     tagline: string;
@@ -34,7 +32,6 @@ const en: Chrome = {
   menuLabel: "Menu",
   language: "Ar",
   languageName: "العربية",
-  back: "Back",
   startProject: "Start a Project",
   nav: [
     { key: "home", href: "/", label: "Home" },
@@ -68,7 +65,6 @@ const ar: Chrome = {
   menuLabel: "القائمة",
   language: "EN",
   languageName: "English",
-  back: "رجوع",
   startProject: "ابدأ مشروعك",
   nav: [
     { key: "home", href: "/ar/", label: "الرئيسية" },

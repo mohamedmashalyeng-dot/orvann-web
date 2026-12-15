@@ -112,7 +112,10 @@
 }
 
 /* The colours a part of the page writes in: ink on cream and paper (the default), cream on
-   ink, white on the blue and dark bands. */
+   ink, white on the blue and dark bands.
+   A part that sets --od-text must set --od-on-text with it (the colour that reads ON --od-text):
+   a button's hover circle is --od-text and its words turn --od-on-text, so leaving it out makes
+   cream words on a cream circle and the button looks empty. */
 div:is(.orvann-home, .orvann-inner, .orvann-rest) {
   --od-text: var(--od-ink);
   --od-on-text: var(--od-cream);
@@ -316,27 +319,113 @@ main .tucano-label span {
 
 /* ---------- Buttons ---------- */
 
+/* A pill. On hover a circle grows out of the point where the pointer comes in, with rings
+   around it like the brand's, until it fills the button; the text changes colour over it, the
+   button lifts, and the primary action's arrow shoots forward and comes back in from behind.
+   The secondary action is a quiet outline; the primary action is ORVANN blue with a soft glow.
+   --button-fill and --button-on-fill colour the circle and the text over it. */
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .button {
-  gap: 0.75rem;
+  --button-fill: var(--od-text);
+  --button-on-fill: var(--od-on-text);
+  --button-flip: 1;
+  position: relative;
+  gap: 0.6rem;
   min-block-size: 3.25rem;
-  padding: 0.75rem clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--od-text);
+  padding: 0.8rem clamp(1.4rem, 3.5vw, 1.9rem);
+  border: 1px solid color-mix(in srgb, var(--od-text) 38%, transparent);
+  border-radius: 999px;
   background: transparent;
   color: var(--od-text);
   font-family: var(--od-sans);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    border-color 0.45s ease,
+    color 0.45s ease,
+    box-shadow 0.55s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:hover {
-  border-color: var(--od-text);
-  background: var(--od-text);
-  color: var(--od-on-text);
+:lang(ar) div:is(.orvann-home, .orvann-inner, .orvann-rest) .button {
+  --button-flip: -1;
+}
+
+/* The circle hover, on the buttons and the form's send button. ButtonHover
+   (src/components/motion) sets where the circle starts (--hover-x, --hover-y) and how wide it
+   must grow (--hover-size); without it, it grows from the centre. */
+:is(
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:not(.text-button),
+  .form-scope button[type="submit"]
+) {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:is(
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:not(.text-button),
+  .form-scope button[type="submit"]:not(:disabled)
+)::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: var(--hover-x, 50%);
+  top: var(--hover-y, 50%);
+  z-index: -1;
+  inline-size: var(--hover-size, 300%);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--button-fill);
+  box-shadow:
+    0 0 0 0.3rem color-mix(in srgb, var(--button-fill) 32%, transparent),
+    0 0 0 0.75rem color-mix(in srgb, var(--button-fill) 14%, transparent);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+  animation: none;
+}
+
+:is(
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:not(.text-button),
+  .form-scope button[type="submit"]:not(:disabled)
+):is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:not(.text-button):hover {
+  border-color: var(--button-fill);
+  color: var(--button-on-fill);
+  transform: translateY(-2px);
+  box-shadow: 0 0.9rem 1.8rem -0.9rem color-mix(in srgb, var(--button-fill) 70%, transparent);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:not(.text-button):focus-visible {
+  border-color: var(--button-fill);
+  color: var(--button-on-fill);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:focus-visible {
+  outline: 2px solid var(--od-blue-light);
+  outline-offset: 3px;
+}
+
+/* A text button is a link in words: no frame and no circle, an underline on hover. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button.text-button {
+  min-block-size: 2.75rem;
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .button.text-button:hover {
+  text-decoration: underline;
 }
 
 /* The primary action: ORVANN blue, with its arrow. */
@@ -344,19 +433,58 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inne
   border-color: var(--od-blue);
   background: var(--od-blue);
   color: var(--od-white);
+  box-shadow: 0 0.5rem 1.4rem -0.6rem rgb(20 92 255 / 0.65);
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):hover {
-  border-color: var(--od-ink);
-  background: var(--od-ink);
-  color: var(--od-cream);
+/* On a banner and the dark band the circle is cream, and the blue button's words turn ORVANN blue
+   on it, so they stay clear. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.hero, .inner-hero, .rest-hero, .tucano-hero, .cta, .rest-service-action) :is(.button.lime, .button.inner-button:not(.inner-button--hero)) {
+  --button-on-fill: var(--od-blue);
 }
 
-/* On a banner and the dark band the primary action turns cream on hover, as ink would vanish there. */
-div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.hero, .inner-hero, .rest-hero, .tucano-hero, .cta, .rest-service-action) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):hover {
-  border-color: var(--od-cream);
-  background: var(--od-cream);
-  color: var(--od-ink);
+div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):is(:hover, :focus-visible) {
+  border-color: var(--button-fill);
+  color: var(--button-on-fill);
+  box-shadow: 0 1rem 2.2rem -0.7rem rgb(20 92 255 / 0.85);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):not(.header-actions .button)::after {
+  content: "";
+  flex: none;
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scaleX(var(--button-flip));
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button.lime, .button.inner-button:not(.inner-button--hero)):not(.header-actions .button):hover::after {
+  animation: od-button-arrow 0.75s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes od-button-arrow {
+  0% { transform: scaleX(var(--button-flip)) translateX(0); opacity: 1; }
+  45% { transform: scaleX(var(--button-flip)) translateX(0.9rem); opacity: 0; }
+  46% { transform: scaleX(var(--button-flip)) translateX(-0.9rem); opacity: 0; }
+  100% { transform: scaleX(var(--button-flip)) translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button,
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button::before,
+  .form-scope button[type="submit"]::before,
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a,
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a::before {
+    transition-duration: 0.01s;
+  }
+
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.button, .site-footer .footer-social a):hover {
+    transform: none;
+  }
+
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .button:hover::after {
+    animation: none !important;
+  }
 }
 
 /* Text links take the accent colour and underline on hover. */
@@ -372,77 +500,15 @@ main .solution-card-link:hover .solution-card-cue {
   text-decoration: underline;
 }
 
-/* ---------- Back button ----------
-   At the top of every page but the homepage, over the banner's corner, in line with the
-   page's text (SiteShell). It takes no room of its own. */
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar {
-  position: relative;
-  z-index: 3;
-  block-size: 0;
-}
-
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back {
-  position: absolute;
-  inset-block-start: 1.25rem;
-  inset-inline-start: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.9rem 0.5rem 0.75rem;
-  border: 1px solid rgb(243 235 221 / 0.34);
-  border-radius: var(--brand-radius);
-  background: rgb(11 11 13 / 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--od-cream);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back:is(:hover, :focus-visible) {
-  border-color: var(--od-blue);
-  background: var(--od-blue);
-  color: var(--od-white);
-}
-
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back svg {
-  inline-size: 1rem;
-  block-size: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-:root[dir="rtl"] div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back svg {
-  transform: scaleX(-1);
-}
-
-/* Over a case study's design it would hide part of it: there it takes a thin ink strip above. */
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .tucano-hero > picture) {
-  block-size: auto;
-  padding-block: 0.75rem;
-  background: var(--od-ink);
-  box-shadow: 0 0 0 100vmax var(--od-ink);
-  clip-path: inset(0 -100vmax);
-}
-
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .tucano-hero > picture) .page-back {
-  position: static;
-}
-
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   On ink like the footer: the white logo, the sections in cream, under a faint cream hairline. */
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-header {
-  background: color-mix(in srgb, var(--od-cream) 92%, transparent);
+  background: color-mix(in srgb, var(--od-ink) 96%, transparent);
   -webkit-backdrop-filter: saturate(1.2) blur(12px);
   backdrop-filter: saturate(1.2) blur(12px);
-  border-block-end: 1px solid var(--od-line);
-  color: var(--od-ink);
+  border-block-end: 1px solid rgb(243 235 221 / 0.1);
+  color: var(--od-cream);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .header-inner {
@@ -454,20 +520,20 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-header .brand img {
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.nav a, .language) {
-  color: var(--od-graphite);
+  color: rgb(243 235 221 / 0.72);
   font-size: 0.9375rem;
   font-weight: 500;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) :is(.nav a:hover, .nav a[aria-current], .language:hover) {
-  color: var(--od-ink);
+  color: var(--od-cream);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .nav a[aria-current]::after {
   inset-inline: 0;
   bottom: 1.45rem;
   height: 1px;
-  background: var(--od-ink);
+  background: var(--od-cream);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .header-actions {
@@ -482,17 +548,21 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .header-actions .button.lime {
   color: var(--od-white);
   font-size: 0.875rem;
   font-weight: 500;
+  box-shadow: none;
+  --button-fill: var(--od-cream);
+  --button-on-fill: var(--od-ink);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .header-actions .button.lime:hover {
-  border-color: var(--od-ink);
-  background: var(--od-ink);
-  color: var(--od-cream);
+  border-color: var(--od-cream);
+  color: var(--od-ink);
+  box-shadow: none;
+  transform: none;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .menu-toggle {
-  border: 1px solid var(--od-line-strong);
-  color: var(--od-ink);
+  border: 1px solid rgb(243 235 221 / 0.45);
+  color: var(--od-cream);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .skip {
@@ -512,15 +582,15 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .skip {
   }
 
   div:is(.orvann-home, .orvann-inner, .orvann-rest) .nav {
-    background: var(--od-cream);
-    border-block-end: 1px solid var(--od-line);
+    background: var(--od-ink);
+    border-block-end: 1px solid rgb(243 235 221 / 0.1);
     padding-block: 0.5rem 1rem;
   }
 
   div:is(.orvann-home, .orvann-inner, .orvann-rest) .nav a {
     font-size: 1rem;
     padding-block: 0.75rem;
-    border-block-end: 1px solid var(--od-line);
+    border-block-end: 1px solid rgb(243 235 221 / 0.1);
   }
 
   div:is(.orvann-home, .orvann-inner, .orvann-rest) .nav a[aria-current]::after {
@@ -528,7 +598,7 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .skip {
     inline-size: 2rem;
     bottom: 0.37rem;
     height: 2px;
-    background: var(--od-ink);
+    background: var(--od-cream);
 }
 
 }
@@ -627,6 +697,15 @@ main .works-intro::before {
   mask-image: radial-gradient(ellipse 60% 90% at 0% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
 }
 
+/* The homepage's pattern is a little stronger than the other banners'. */
+main .hero::before { opacity: 0.16; }
+
+/* The Arabic homepage keeps its pattern on the right, behind the copy, clear of the spiral. */
+:root[dir="rtl"] main .hero::before {
+  -webkit-mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, rgb(0 0 0 / 0.5) 40%, transparent 72%), url("/brand/ov-pattern.svg"), linear-gradient(var(--od-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--od-grid-line) 1px, transparent 1px);
+}
+
 /* On phones the copy runs the full width, so the pattern always sits behind some of it: fainter. */
 @media (max-width: 760px) {
   main :is(.hero, .inner-hero, .rest-hero, .tucano-hero)::before,
@@ -711,6 +790,11 @@ main :is(.hero, .inner-hero, .service-poster, .tucano-hero:has(> picture))::afte
     ),
     linear-gradient(0deg, rgb(11 11 13 / 0.45), transparent 40%);
 }
+
+/* On the homepage the pattern sits over the shade, so it shows beside the copy:
+   spiral, then shade, then pattern. */
+main .hero > .hero-art { z-index: -3; }
+main .hero::after { z-index: -2; }
 
 /* The copy */
 main :is(.hero-inner, .inner-hero-layout, .rest-hero > .wrap, .service-poster-layout, .tucano-hero-inner) {
@@ -848,12 +932,43 @@ main .tucano-back {
 
 main .tucano-back:is(:hover, :focus-visible) {
   border-color: var(--od-blue);
-  background: var(--od-blue);
+  background: rgb(11 11 13 / 0.72);
   color: var(--od-white);
 }
 
 main .tucano-label {
   margin-block-end: 1.25rem;
+}
+
+/* Under a case study's image, the way back, the label and the title sit on the page's
+   cream, not on ink, and write in ink. */
+main .tucano-hero:has(> picture) {
+  --od-text: var(--od-ink);
+  --od-muted: rgb(11 11 13 / 0.68);
+  --od-on-text: var(--od-cream);
+  --od-rule: rgb(11 11 13 / 0.14);
+  --od-rule-strong: rgb(11 11 13 / 0.5);
+  --od-accent: var(--od-blue);
+  --od-accent-text: var(--od-blue);
+  background: var(--od-cream);
+}
+
+main .tucano-hero:has(> picture)::before {
+  background: var(--od-ink);
+  opacity: 0.07;
+}
+
+main .tucano-hero:has(> picture) .tucano-back {
+  border-color: rgb(11 11 13 / 0.3);
+  background: transparent;
+  color: var(--od-ink);
+}
+
+main .tucano-hero:has(> picture) .tucano-back:is(:hover, :focus-visible) {
+  border-color: var(--od-blue);
+  background: transparent;
+  color: var(--od-white);
+  transition: color 0.3s ease;
 }
 
 main .service-poster .service-poster-label {
@@ -901,7 +1016,16 @@ main :is(.hero-art, .inner-hero-art, .service-banner-visual, .tucano-hero > pict
 /* The homepage's spiral keeps to the far side, clear of the copy. */
 main .hero > .hero-art {
   inset-inline-start: auto;
-  inline-size: 72%;
+  inset-inline-end: -6%;
+  inline-size: 64%;
+  /* Its edge facing the copy fades into the banner, so no seam shows. */
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 92%);
+  mask-image: linear-gradient(to left, #000 30%, transparent 92%);
+}
+
+:root[dir="rtl"] main .hero > .hero-art {
+  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 92%);
+  mask-image: linear-gradient(to right, #000 30%, transparent 92%);
 }
 
 main .inner-hero-art img {
@@ -974,8 +1098,12 @@ main .case-west > picture img {
     padding-block-start: clamp(9rem, 40vw, 13rem);
   }
 
-  main .hero > .hero-art {
+  main .hero > .hero-art,
+  :root[dir="rtl"] main .hero > .hero-art {
+    inset-inline-end: 0;
     inline-size: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   main .tucano-hero > picture img {
@@ -1051,9 +1179,10 @@ main :where(p + p) {
 
 .orvann-home .service-card summary {
   padding-inline: 0.75rem;
+  background: transparent;
 }
 
-.orvann-home .service-card summary:hover,
+/* A row fills with cream on hover (fill-hover.css), and stays cream while open. */
 .orvann-home .service-card details[open] {
   background: var(--od-cream);
 }
@@ -1076,6 +1205,71 @@ main :where(p + p) {
 .orvann-home .plus {
   border: 1px solid var(--od-line-strong);
   color: var(--od-blue);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+/* The services list: a row's height slides open (components/motion/AccordionMotion.tsx), its
+   text rises in after it, and the plus turns into a minus as its upright bar folds down. */
+.orvann-home .service-card details {
+  transition: background-color 0.45s ease;
+}
+
+.orvann-home .service-card details[open][data-closing] {
+  background: transparent;
+}
+
+.orvann-home .service-card details[open][data-closing] h3 {
+  color: var(--od-text);
+}
+
+.orvann-home .service-card h3 {
+  transition: color 0.35s ease;
+}
+
+.orvann-home .service-card .plus::after {
+  display: block;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orvann-home .service-card details[open]:not([data-closing]) .plus {
+  transform: rotate(180deg);
+}
+
+.orvann-home .service-card details[open]:not([data-closing]) .plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.orvann-home .service-card details[open] .service-content {
+  animation: service-copy-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.orvann-home .service-card details[open] .service-content .actions {
+  animation: service-copy-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.orvann-home .service-card details[data-closing] .service-content {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-0.35rem);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+@keyframes service-copy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvann-home .service-card details[open] .service-content,
+  .orvann-home .service-card details[open] .service-content .actions {
+    animation: none;
+  }
 }
 
 .orvann-home .service-content .button {
@@ -1103,9 +1297,45 @@ main :where(p + p) {
   line-height: 1.55;
 }
 
-/* Philosophy: four cards. */
+/* Philosophy: four numbered cards, under a soft field of dots in the empty space beside
+   the title. Arabic numbers its cards in Arabic digits (٠١، ٠٢…). */
+@counter-style od-arabic-pad {
+  system: extends arabic-indic;
+  pad: 2 "٠";
+}
+
+.orvann-home .philosophy {
+  overflow: hidden;
+}
+
+.orvann-home .philosophy .wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.orvann-home .philosophy .wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(var(--od-section) * -0.6);
+  inset-inline-end: -1.5rem;
+  inline-size: min(38rem, 58%);
+  block-size: calc(var(--od-section) * 0.6 + 7.5rem);
+  background-image: radial-gradient(circle, rgb(20 92 255 / 0.42) 1.3px, transparent 1.8px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+:root[dir="rtl"] .orvann-home .philosophy .wrap::before {
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+}
+
 .orvann-home .philosophy-grid {
   gap: 1.25rem;
+  counter-reset: philosophy;
 }
 
 .orvann-home .philosophy-grid article {
@@ -1113,6 +1343,24 @@ main :where(p + p) {
   border: 0;
   border-block-start: 2px solid var(--od-blue);
   background: transparent;
+  counter-increment: philosophy;
+}
+
+.orvann-home .philosophy-grid article::before {
+  content: counter(philosophy, decimal-leading-zero);
+  display: block;
+  margin-block-end: 1rem;
+  color: var(--od-blue);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+:root[dir="rtl"] .orvann-home .philosophy-grid article::before {
+  content: counter(philosophy, od-arabic-pad);
+  letter-spacing: 0;
 }
 
 .orvann-home .philosophy-grid h3 {
@@ -1377,6 +1625,7 @@ main.works-index {
 
 main .works-intro {
   --od-text: var(--od-cream);
+  --od-on-text: var(--od-ink);
   --od-muted: rgb(243 235 221 / 0.84);
   margin-block-end: clamp(2.5rem, 5vw, 4.5rem);
   padding-block: clamp(3.5rem, 2rem + 5vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
@@ -1477,53 +1726,63 @@ main .tucano-gallery {
   background: var(--od-paper);
 }
 
-/* The project's imagery scrolls sideways in one row, each picture at its own proportions,
-   starting in line with the page's text. Arrows beside the title move it a screen at a time
-   (src/components/motion/Filmstrips). */
+/* The project's imagery: four equal portrait cards in one row, in line with the page's text,
+   every picture cropped to 5:8 (800 × 1280 px at source), two to a row on phones. A row that
+   ever outgrows the page still gets its arrows (src/components/motion/Filmstrips). */
 main .tucano-gallery > .wrap {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+main .tucano-gallery > .wrap h2 {
+  margin: 0;
 }
 
 main .tucano-filmstrip,
 main .case-filmstrip {
-  --strip-inset: max(var(--gutter), (100% - 82rem) / 2);
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  inline-size: auto;
-  margin: 0;
-  padding-inline: var(--strip-inset);
-  padding-block-end: 1rem;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
-  scroll-padding-inline: var(--strip-inset);
-  scrollbar-width: thin;
-  scrollbar-color: var(--od-line-strong) transparent;
+  inline-size: min(calc(100% - 2 * var(--gutter)), 82rem);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
 }
 
 main .tucano-filmstrip figure {
   position: relative;
-  flex: 0 0 auto;
   display: block;
-  block-size: clamp(15rem, 10rem + 18vw, 30rem);
-  max-inline-size: 85vw;
-  aspect-ratio: auto;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: none;
+  aspect-ratio: 5 / 8;
   margin: 0;
   overflow: hidden;
   border-radius: var(--brand-radius);
-  scroll-snap-align: start;
+  background: var(--od-cream);
 }
 
 main .tucano-filmstrip figure img {
-  position: static;
+  position: absolute;
+  inset: 0;
   display: block;
-  inline-size: auto;
+  inline-size: 100%;
   max-inline-size: none;
   block-size: 100%;
   object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  main .tucano-filmstrip,
+  main .case-filmstrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 main .tucano-filmstrip figcaption {
@@ -1554,7 +1813,6 @@ main .filmstrip-controls button {
 
 main .filmstrip-controls button:hover:not(:disabled) {
   border-color: var(--od-blue);
-  background: var(--od-blue);
   color: var(--od-white);
 }
 
@@ -1600,8 +1858,8 @@ main .contact-page::before {
     linear-gradient(rgb(11 11 13 / 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgb(11 11 13 / 0.045) 1px, transparent 1px);
   background-size: 3.75rem 3.75rem;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image: linear-gradient(#000 55%, transparent);
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 92%);
+  mask-image: linear-gradient(#000 30%, transparent 92%);
   pointer-events: none;
 }
 
@@ -1693,6 +1951,31 @@ main .contact-form-card :is(input, textarea, select) {
 main .contact-form-card :is(input, textarea)::placeholder {
   color: var(--od-mist);
   opacity: 1;
+}
+
+/* The form's send button: ORVANN blue, filled with ink by the circle hover (see Buttons). */
+.form-scope button[type="submit"] {
+  --button-fill: var(--od-ink);
+  position: relative;
+  font-weight: 600;
+  box-shadow: 0 0.5rem 1.4rem -0.6rem rgb(20 92 255 / 0.65);
+  transition:
+    color 0.45s ease,
+    box-shadow 0.55s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.form-scope button[type="submit"]:not(:disabled):hover {
+  opacity: 1;
+  border-color: var(--od-ink);
+  color: var(--od-cream);
+  transform: translateY(-2px);
+  box-shadow: 0 1rem 2.2rem -0.7rem rgb(11 11 13 / 0.45);
+}
+
+.form-scope button[type="submit"]:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
 }
 
 main .contact-direct {
@@ -1801,13 +2084,6 @@ main .contact-direct svg .glyph {
   main .contact-direct a {
     padding-inline: 0;
   }
-}
-
-/* The back button sits on the light page here: ink on a pale chip. */
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .page-back-bar:has(+ main > .contact-page) .page-back:not(:hover, :focus-visible) {
-  border-color: rgb(11 11 13 / 0.2);
-  background: rgb(255 255 255 / 0.7);
-  color: var(--od-ink);
 }
 
 /* ----- Privacy ----- */
@@ -1959,7 +2235,7 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-place {
   font-size: 0.95rem;
   line-height: 1.4;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
 /* The number keeps its dialing order in its own isolate (<bdi>); the icon keeps the page's side. */
@@ -1970,9 +2246,8 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-place {
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-col a:is(:hover, :focus-visible) {
   color: var(--od-white);
-  text-decoration: underline;
-  text-decoration-color: var(--od-blue-light);
-  text-underline-offset: 0.3em;
+  text-decoration: none;
+  text-shadow: 0 0 0.9em rgb(255 255 255 / 0.35);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-icon {
@@ -1990,7 +2265,8 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-contact .footer-icon {
   color: var(--od-blue-light);
 }
 
-/* The channels: round icon buttons that fill with ORVANN blue. */
+/* The channels: round icon buttons with the buttons' hover, the circle in ORVANN blue
+   (see Buttons, "The circle hover"). */
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer ul.footer-social {
   display: flex;
   flex-wrap: wrap;
@@ -2003,15 +2279,54 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a 
   block-size: 2.75rem;
   border: 1px solid rgb(243 235 221 / 0.22);
   border-radius: 50%;
+  --button-fill: var(--od-blue);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   color: var(--od-cream);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    border-color 0.45s ease,
+    color 0.45s ease,
+    box-shadow 0.55s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a::before {
+  content: "";
+  position: absolute;
+  left: var(--hover-x, 50%);
+  top: var(--hover-y, 50%);
+  z-index: -1;
+  inline-size: var(--hover-size, 300%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--button-fill);
+  box-shadow:
+    0 0 0 0.3rem color-mix(in srgb, var(--button-fill) 32%, transparent),
+    0 0 0 0.75rem color-mix(in srgb, var(--button-fill) 14%, transparent);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a:is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(1);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a:is(:hover, :focus-visible) {
-  border-color: var(--od-blue);
-  background: var(--od-blue);
+  border-color: var(--button-fill);
   color: var(--od-white);
   text-decoration: none;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.9rem 1.8rem -0.9rem color-mix(in srgb, var(--button-fill) 70%, transparent);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social .footer-icon {
@@ -2053,8 +2368,8 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-bottom a 
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-bottom a:is(:hover, :focus-visible) {
   color: var(--od-white);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-decoration: none;
+  text-shadow: 0 0 0.9em rgb(255 255 255 / 0.35);
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-top-link .footer-icon {
@@ -2140,6 +2455,51 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer :focus-visible {
     opacity: 1;
     transform: none;
   }
+
+  /* Cards that take their turn (SEQUENCES in Reveals): each card shows as the page scrolls to
+     it. Its line draws across from the reading side, then its number, title and text rise in. */
+  [data-sequence] > * {
+    position: relative;
+    border-block-start-color: transparent !important;
+  }
+
+  [data-sequence] > *::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline: 0;
+    block-size: 2px;
+    background: var(--od-blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1) var(--seq-at, 0ms);
+  }
+
+  :root[dir="rtl"] [data-sequence] > *::after {
+    transform-origin: right center;
+  }
+
+  [data-sequence] > * > *,
+  [data-sequence] > *::before {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 750ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--seq-at, 0ms) + var(--seq-part-at, 120ms)),
+      transform 750ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--seq-at, 0ms) + var(--seq-part-at, 120ms));
+  }
+
+  [data-sequence] > * > :nth-child(1) { --seq-part-at: 200ms; }
+  [data-sequence] > * > :nth-child(n + 2) { --seq-part-at: 300ms; }
+
+  [data-sequence] > [data-step="in"]::after {
+    transform: scaleX(1);
+  }
+
+  [data-sequence] > [data-step="in"] > *,
+  [data-sequence] > [data-step="in"]::before {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes od-enter {
@@ -2157,6 +2517,21 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer :focus-visible {
 
 /* Printing never waits for a scroll. */
 @media print {
+  [data-sequence] > *,
+  [data-sequence] > * > *,
+  [data-sequence] > *::before {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-sequence] > * {
+    border-block-start-color: var(--od-blue) !important;
+  }
+
+  [data-sequence] > *::after {
+    display: none;
+  }
+
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;

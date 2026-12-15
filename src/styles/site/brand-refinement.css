@@ -173,7 +173,7 @@ div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta .heading { margin: 0; }
 div:is(.orvann-home,.orvann-inner,.orvann-rest) .cta p { color: #e7efff; }
 div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer { background: var(--brand-ink); border-top: 1px solid #23324c; }
 div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer p,div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer a:not(.brand) { color: #c4cee1; }
-div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .23em; }
+div:is(.orvann-home,.orvann-inner,.orvann-rest) .site-footer a:hover { color: #fff; text-decoration: none; }
 div:is(.orvann-home,.orvann-inner,.orvann-rest) .footer-bottom { border-color: #2b3b59; }
 
 @media(max-width:850px) {

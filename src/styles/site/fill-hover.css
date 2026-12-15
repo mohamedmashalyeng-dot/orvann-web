@@ -1,0 +1,94 @@
+/* The circle hover, on everything else that fills when hovered: the same circle as the buttons
+   (orvann-design.css, "The circle hover"). It grows, ringed like the brand's mark, out of the
+   point where the pointer comes in until it covers the whole block, and shrinks back into the
+   point where the pointer leaves; ButtonHover (src/components/motion) tells it where that point
+   is and how far to grow. Each block names its circle's colour in --button-fill and sets its
+   own colours over it. Loaded last. */
+
+:is(
+  .orvann-inner .inner-commitments-grid article,
+  .orvann-home .service-card summary,
+  main .tucano-back,
+  main .filmstrip-controls button
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:is(
+  .orvann-inner .inner-commitments-grid article,
+  .orvann-home .service-card summary,
+  main .tucano-back,
+  main .filmstrip-controls button:not(:disabled)
+)::before {
+  content: "";
+  position: absolute;
+  left: var(--hover-x, 50%);
+  top: var(--hover-y, 50%);
+  z-index: -1;
+  inline-size: var(--hover-size, 300%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--button-fill);
+  box-shadow:
+    0 0 0 0.3rem color-mix(in srgb, var(--button-fill) 32%, transparent),
+    0 0 0 0.75rem color-mix(in srgb, var(--button-fill) 14%, transparent);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.orvann-inner .inner-commitments-grid article:is(:hover, :focus-within)::before,
+:is(
+  .orvann-home .service-card summary,
+  main .tucano-back,
+  main .filmstrip-controls button:not(:disabled)
+):is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+      .orvann-inner .inner-commitments-grid article,
+    .orvann-home .service-card summary,
+    main .tucano-back,
+    main .filmstrip-controls button
+  )::before {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ----- Each block's colours ----- */
+
+/* About, our commitments: blue, words in white. The cards are far bigger than a button, so the
+   same circle grows a little slower and softer here to feel as calm as it does on a button. */
+.orvann-inner .inner-commitments-grid article {
+  --button-fill: var(--od-blue);
+}
+
+.orvann-inner section.inner-commitments .inner-commitments-grid article::before {
+  transition: transform 1.15s cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+.orvann-inner .inner-commitments-grid :is(h3, p) {
+  transition: color 0.7s ease 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvann-inner section.inner-commitments .inner-commitments-grid article::before,
+  .orvann-inner .inner-commitments-grid :is(h3, p) {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
+
+/* Home, the services list: cream, as an open row. */
+.orvann-home .service-card summary {
+  --button-fill: var(--od-cream);
+}
+
+/* A case study's way back, and the arrows of the picture strips: blue, words in white. */
+main :is(.tucano-back, .filmstrip-controls button) {
+  --button-fill: var(--od-blue);
+}

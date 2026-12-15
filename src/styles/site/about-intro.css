@@ -1,0 +1,394 @@
+/* About: the introduction under the banner, as one editorial spread. The statement sits beside
+   its picture, and the two ideas below share one slab: how we start (light) and the value
+   ORVANN adds (ink), each with its number, so the second reads as the answer to the first.
+   Loaded after orvann-design.css, which it overrides. */
+
+.orvann-inner .inner-about-intro {
+  padding-block: var(--od-section);
+}
+
+/* ----- The statement and its picture ----- */
+
+.orvann-inner .approach-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-block-end: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* The statement closes its own section; Our Vision follows it, then the two ideas. */
+.orvann-inner .approach-feature:last-child {
+  margin-block-end: 0;
+}
+
+.orvann-inner .approach-feature .inner-statement {
+  padding-inline-start: clamp(1.1rem, 2vw, 1.75rem);
+  border-inline-start: 3px solid var(--od-blue);
+}
+
+.orvann-inner .approach-feature .inner-statement p:first-child {
+  color: var(--od-ink);
+  font-size: clamp(1.45rem, 1rem + 1.5vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+:lang(ar) .orvann-inner .approach-feature .inner-statement p:first-child {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.orvann-inner .approach-feature .inner-statement p + p {
+  max-inline-size: 52ch;
+  margin-block-start: 1.5rem;
+  color: var(--od-graphite);
+  font-size: var(--od-lede);
+  line-height: 1.75;
+}
+
+.orvann-inner .approach-feature-art img {
+  aspect-ratio: 1.5;
+}
+
+/* ----- The two ideas, on one slab ----- */
+
+.orvann-inner .inner-about-intro .inner-approach {
+  counter-reset: approach;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--od-line);
+  border-radius: var(--brand-radius);
+  background: var(--od-white);
+}
+
+.orvann-inner .inner-about-intro .inner-approach article {
+  counter-increment: approach;
+  padding: clamp(1.75rem, 4.2vw, 3.75rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.orvann-inner .inner-about-intro .inner-approach article::before {
+  content: counter(approach, decimal-leading-zero);
+  display: block;
+  margin-block-end: clamp(1.25rem, 2.6vw, 2.25rem);
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--od-rule);
+  color: var(--od-blue);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+:root[dir="rtl"] .orvann-inner .inner-about-intro .inner-approach article::before {
+  content: counter(approach, od-arabic-pad);
+  letter-spacing: 0;
+}
+
+.orvann-inner .inner-about-intro .inner-approach h2 {
+  margin-block-end: 1.5rem;
+}
+
+.orvann-inner .inner-about-intro .inner-approach p {
+  max-inline-size: 58ch;
+  line-height: 1.75;
+}
+
+.orvann-inner .inner-about-intro .inner-approach p + p {
+  margin-block-start: 0.85rem;
+}
+
+.orvann-inner .inner-about-intro .inner-approach .approach-card-lead {
+  color: var(--od-text);
+  font-size: var(--od-lede);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* The value ORVANN adds: ink, with its key line set large in light blue between two rules. */
+.orvann-inner .inner-about-intro .inner-approach article + article {
+  --od-text: var(--od-cream);
+  --od-on-text: var(--od-ink);
+  --od-muted: rgb(243 235 221 / 0.72);
+  --od-rule: rgb(243 235 221 / 0.16);
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgb(20 92 255 / 0.28), transparent 70%),
+    var(--od-ink);
+  color: var(--od-text);
+}
+
+:root[dir="rtl"] .orvann-inner .inner-about-intro .inner-approach article + article {
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgb(20 92 255 / 0.28), transparent 70%),
+    var(--od-ink);
+}
+
+.orvann-inner .inner-about-intro .inner-approach article + article::before {
+  color: var(--od-blue-light);
+}
+
+.orvann-inner .inner-about-intro .inner-approach .approach-card-highlight {
+  margin-block: 1.5rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--od-rule);
+  color: var(--od-blue-light);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.orvann-inner .inner-about-intro .inner-approach .approach-card-highlight + p {
+  margin-block-start: 0;
+}
+
+.orvann-inner .inner-about-intro .inner-approach .button {
+  margin-block-start: auto;
+}
+
+/* On the ink card the hover circle is cream, so the blue button's words turn ORVANN blue on it.
+   Set on the button itself: .button sets --button-on-fill of its own, so a value on the card
+   never reaches it. */
+.orvann-inner .inner-about-intro .inner-approach article + article .button {
+  --button-on-fill: var(--od-blue);
+}
+
+.orvann-inner .inner-about-intro .inner-approach p:has(+ .button) {
+  margin-block-end: 2rem;
+}
+
+/* The first card ends on an arrow pointing to the second, beside it (the buttons' arrow), which
+   nudges toward it now and then. */
+.orvann-inner .inner-about-intro .inner-approach article:first-child::after {
+  content: "";
+  align-self: flex-end;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  margin-block-start: auto;
+  background: var(--od-blue);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: approach-arrow-nudge 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.orvann-inner .inner-about-intro .inner-approach article:first-child p:last-of-type {
+  margin-block-end: 2rem;
+}
+
+@keyframes approach-arrow-nudge {
+  0%, 55%, 100% { transform: translateX(0); }
+  75% { transform: translateX(0.45rem); }
+}
+
+@keyframes approach-arrow-nudge-rtl {
+  0%, 55%, 100% { transform: scaleX(-1) translateX(0); }
+  75% { transform: scaleX(-1) translateX(0.45rem); }
+}
+
+:root[dir="rtl"] .orvann-inner .inner-about-intro .inner-approach article:first-child::after {
+  transform: scaleX(-1);
+  animation-name: approach-arrow-nudge-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvann-inner .inner-about-intro .inner-approach article:first-child::after {
+    animation: none;
+  }
+}
+
+/* ----- The two ideas unfolding (ApproachUnfold.tsx) ----- */
+/* The second card starts hidden under the first, both in the middle of the slab, and as the
+   slab rises up the screen --unfold runs from 0 to 1: it slides out from under the first to
+   its own side, the first easing to its own, until they lie joined as one slab. The page keeps
+   its length; nothing is pinned. Each card carries its own surface meanwhile, with its
+   corners rounded; the inner ones square off as they meet. */
+
+.orvann-inner .approach-stage .inner-approach {
+  position: relative;
+}
+
+.orvann-inner .approach-stage[data-unfold] .inner-approach {
+  --unfold: 0;
+  --unfold-rest: calc(1 - var(--unfold));
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.orvann-inner .approach-stage[data-unfold] .inner-approach article {
+  position: relative;
+  border-radius: var(--brand-radius);
+  will-change: transform;
+}
+
+.orvann-inner .approach-stage[data-unfold] .inner-approach article:first-child {
+  z-index: 2;
+  border: 1px solid var(--od-line);
+  border-inline-end-color: color-mix(in srgb, var(--od-line) calc(var(--unfold-rest) * 100%), transparent);
+  border-start-end-radius: calc(var(--brand-radius) * var(--unfold-rest));
+  border-end-end-radius: calc(var(--brand-radius) * var(--unfold-rest));
+  background: var(--od-white);
+  box-shadow: 0 2.5rem 4.5rem -2.25rem rgb(9 12 19 / calc(0.32 * var(--unfold-rest)));
+  transform: translateX(calc(var(--unfold-a1) * var(--unfold-rest)));
+}
+
+.orvann-inner .approach-stage[data-unfold] .inner-approach article + article {
+  z-index: 1;
+  border-start-start-radius: calc(var(--brand-radius) * var(--unfold-rest));
+  border-end-start-radius: calc(var(--brand-radius) * var(--unfold-rest));
+  transform-origin: 50% 100%;
+  transform:
+    translate(calc(var(--unfold-a2) * var(--unfold-rest)), calc(1.1rem * var(--unfold-rest)))
+    scale(calc(var(--unfold-s0) + (1 - var(--unfold-s0)) * var(--unfold)));
+}
+
+@media (max-width: 720px) {
+  .orvann-inner .approach-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .orvann-inner .inner-about-intro .inner-approach {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked, the second card is below the first: no arrow pointing beside it. */
+  .orvann-inner .inner-about-intro .inner-approach article:first-child::after {
+    display: none;
+  }
+
+  .orvann-inner .inner-about-intro .inner-approach article:first-child p:last-of-type {
+    margin-block-end: 0;
+  }
+}
+
+/* ----- Our commitments: one block split into four ----- */
+/* Each quarter is only as tall as its words. On hover it fills with blue, in the buttons'
+   circle (fill-hover.css), and its words turn white. The lines between the quarters are drawn
+   under that circle, not left as gaps, so when the pointer moves from one quarter to the next
+   the blue runs on across the line instead of being cut by it. */
+
+/* Behind the block, the homepage philosophy section's light touch (orvann-design.css), placed
+   the same way: a field of blue dots at the content's top end corner, the block's own corner,
+   reaching up into the section's padding and fading out from that corner. The block stays
+   white over it, so the dots show around its edge. */
+.orvann-inner .inner-commitments {
+  overflow: hidden;
+}
+
+.orvann-inner .inner-commitments .wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.orvann-inner .inner-commitments .wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(var(--od-section) * -0.85);
+  inset-inline-end: -5rem;
+  inline-size: min(40rem, 60%);
+  block-size: calc(var(--od-section) * 0.85 + 14rem);
+  background-image: radial-gradient(circle, rgb(20 92 255 / 0.42) 1.3px, transparent 1.8px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+:root[dir="rtl"] .orvann-inner .inner-commitments .wrap::before {
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+}
+
+@media print {
+  .orvann-inner .inner-commitments .wrap::before {
+    display: none;
+  }
+}
+
+.orvann-inner .inner-commitments .inner-split {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+}
+
+.orvann-inner .inner-commitments-grid {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--od-line);
+  border-radius: var(--brand-radius);
+  background: var(--od-white);
+}
+
+/* Each quarter reaches one pixel past its end and bottom edges and draws its line there; the
+   next quarter, or the frame at the outer edges, sits over that pixel. */
+.orvann-inner .inner-commitments-grid article {
+  margin-inline-end: -1px;
+  margin-block-end: -1px;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  border: 0;
+  background: transparent;
+  transition:
+    opacity 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.orvann-inner .inner-commitments-grid article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-inline-end: 1px solid var(--od-line);
+  border-block-end: 1px solid var(--od-line);
+  pointer-events: none;
+}
+
+.orvann-inner .inner-commitments-grid h3,
+.orvann-inner .inner-commitments-grid p {
+  transition: color 450ms ease 120ms;
+}
+
+.orvann-inner .inner-commitments-grid h3 {
+  color: var(--od-ink);
+}
+
+.orvann-inner .inner-commitments-grid p {
+  margin: 0;
+  color: var(--od-graphite);
+}
+
+@media (hover: hover) {
+  .orvann-inner .inner-commitments-grid article:is(:hover, :focus-within) h3 {
+    color: var(--od-white);
+  }
+
+  .orvann-inner .inner-commitments-grid article:is(:hover, :focus-within) p {
+    color: color-mix(in srgb, var(--od-white) 84%, var(--od-blue));
+  }
+}
+
+@media (max-width: 950px) {
+  .orvann-inner .inner-commitments .inner-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orvann-inner .inner-commitments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .orvann-inner .inner-commitments-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvann-inner .inner-commitments-grid article,
+  .orvann-inner .inner-commitments-grid h3,
+  .orvann-inner .inner-commitments-grid p {
+    transition-duration: 1ms;
+  }
+}

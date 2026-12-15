@@ -13,3 +13,6 @@ import "./tucano-case.css";
 import "./form.css";
 import "./extra.css";
 import "./orvann-design.css";
+import "./about-intro.css";
+import "./about-expertise.css";
+import "./fill-hover.css";

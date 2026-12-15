@@ -6,10 +6,16 @@ import { contentFor, type LangParams } from "@/content/server";
 import { analyticsId, flags, googleSiteVerification, publishedLocales, siteUrl } from "@/config/site";
 import { analyticsScript } from "@/lib/analytics";
 import { curtainScript } from "@/components/motion/curtain";
+import { AccordionMotion } from "@/components/motion/AccordionMotion";
+import { ButtonHover } from "@/components/motion/ButtonHover";
 import { Filmstrips } from "@/components/motion/Filmstrips";
+import { BlueLiquid } from "@/components/motion/BlueLiquid";
+import { CapabilityGlow } from "@/components/motion/CapabilityGlow";
 import { PageCurtain } from "@/components/motion/PageCurtain";
 import { Reveals } from "@/components/motion/Reveals";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { VisionMerge } from "@/components/motion/VisionMerge";
+import { ApproachUnfold } from "@/components/motion/ApproachUnfold";
 import { DEFAULT_THEME, themeScript } from "@/theme/theme";
 
 // English text and labels (ORVANN's new direction: Inter for body, subheadings and captions).
@@ -99,11 +105,17 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
         <script dangerouslySetInnerHTML={{ __html: themeScript + curtainScript }} />
       </head>
       <body id="top" className="tone-base">
-        <PageCurtain mark="/assets/monogram.png" />
+        <PageCurtain />
         {children}
         <SmoothScroll />
         <Reveals />
         <Filmstrips />
+        <ButtonHover />
+        <AccordionMotion />
+        <VisionMerge />
+        <ApproachUnfold />
+        <CapabilityGlow />
+        <BlueLiquid />
         {analyticsId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />
