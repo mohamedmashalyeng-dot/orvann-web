@@ -920,16 +920,35 @@ main .case-intro > picture img {
   object-position: 64% 52%;
 }
 
-/* A chapter picture shown whole, never cropped (WEST's, as ORVANN asked, Dec 2026): the
-   frame takes the picture's own proportions instead of the usual 16:10. */
-main .tucano-chapter figure.case-figure-whole {
+/* WEST's case study, as on the reference (Dec 2026). Its chapter pictures are shown whole,
+   never cropped, each frame taking the picture's own proportions instead of the usual 16:10,
+   with a short caption beneath; the banner notes that its picture is illustrative. */
+main .tucano-chapter figure.west-chapter-visual {
   aspect-ratio: auto;
   align-self: center;
+  overflow: visible;
 }
 
-main .tucano-chapter figure.case-figure-whole img {
+main .tucano-chapter figure.west-chapter-visual img {
+  display: block;
+  inline-size: 100%;
   block-size: auto;
+  aspect-ratio: auto;
   object-fit: contain;
+  border-radius: var(--brand-radius);
+}
+
+main .west-chapter-visual figcaption {
+  margin-block-start: 0.75rem;
+  color: var(--od-graphite);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+main .case-west .west-hero-note {
+  margin: 0.75rem 0 0;
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.875rem;
 }
 
 @media (max-width: 760px) {
@@ -1393,19 +1412,6 @@ main .gallery-caption h2 {
 
 main .gallery-caption p {
   color: var(--od-graphite);
-}
-
-main .gallery-west-art {
-  background: var(--od-ink);
-}
-
-main .gallery-west-art span {
-  background: var(--od-blue);
-}
-
-main .gallery-west-art span + span {
-  background: var(--od-blue-ink);
-  opacity: 0.85;
 }
 
 @media (hover: hover) {
