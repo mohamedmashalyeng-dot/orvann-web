@@ -1827,20 +1827,54 @@ main .editorial a {
   color: var(--od-blue-ink);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer ----------
+   On ink, under a hairline: the white logo with its slogan centred beneath it, the site's
+   sections, the ways to reach ORVANN (with line icons) and its channels as round icon buttons;
+   the monogram lattice faint in the far corner. Under a rule: the legal line, the privacy
+   policy and a way back to the top. */
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer {
-  background: var(--od-paper);
-  border-block-start: 1px solid var(--od-line);
-  color: var(--od-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block-start: 1px solid rgb(243 235 221 / 0.1);
+  background: var(--od-ink);
+  color: var(--od-cream);
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--od-cream);
+  opacity: 0.05;
+  -webkit-mask-image: radial-gradient(ellipse 45% 85% at 100% 0%, #000, transparent 75%), url("/brand/ov-pattern.svg");
+  -webkit-mask-size: 100% 100%, 7.5rem 7.5rem;
+  -webkit-mask-repeat: no-repeat, repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 45% 85% at 100% 0%, #000, transparent 75%), url("/brand/ov-pattern.svg");
+  mask-size: 100% 100%, 7.5rem 7.5rem;
+  mask-repeat: no-repeat, repeat;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+:root[dir="rtl"] div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer::before {
+  -webkit-mask-image: radial-gradient(ellipse 45% 85% at 0% 0%, #000, transparent 75%), url("/brand/ov-pattern.svg");
+  mask-image: radial-gradient(ellipse 45% 85% at 0% 0%, #000, transparent 75%), url("/brand/ov-pattern.svg");
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid {
-  padding-block: clamp(3rem, 2rem + 3vw, 5rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.75rem 1.5rem;
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) clamp(2.75rem, 2rem + 2vw, 4rem);
 }
 
 /* The slogan sits centred under the logo: the two share one axis, at the start of the column. */
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1850,47 +1884,196 @@ div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand {
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand img {
-  inline-size: 7rem;
+  inline-size: 8rem;
+  block-size: auto;
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand p {
-  margin-block-start: 0.75rem;
-  color: var(--od-graphite);
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-brand p {
+  margin: 0.85rem 0 0;
+  color: rgb(243 235 221 / 0.62);
+  font-size: 0.95rem;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-col {
+  min-inline-size: 0;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid h2 {
-  margin-block-end: 1rem;
-  color: var(--od-graphite);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  color: rgb(243 235 221 / 0.55);
   font-family: var(--od-sans);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: var(--od-label-tracking);
   text-transform: var(--od-label-case);
+}
+
+/* The brand's small blue square, before each column's name. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid h2::before {
+  content: "";
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex: none;
+  background: var(--od-blue);
 }
 
 :lang(ar) div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid h2 {
   font-size: 0.875rem;
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer :is(.footer-grid a:not(.brand), .footer-grid p:not(.footer-brand p)) {
-  margin-block-start: 0.5rem;
-  color: var(--od-ink);
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-col ul {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer a:not(.brand):hover {
-  color: var(--od-blue-ink);
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-col a,
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: rgb(243 235 221 / 0.86);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* The number keeps its dialing order in its own isolate (<bdi>); the icon keeps the page's side. */
+:root[dir="rtl"] div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-contact a[href^="tel:"] {
+  direction: rtl;
+  text-align: start;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-col a:is(:hover, :focus-visible) {
+  color: var(--od-white);
   text-decoration: underline;
-  text-underline-offset: 0.23em;
+  text-decoration-color: var(--od-blue-light);
+  text-underline-offset: 0.3em;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-icon {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-contact .footer-icon {
+  color: var(--od-blue-light);
+}
+
+/* The channels: round icon buttons that fill with ORVANN blue. */
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer ul.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a {
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid rgb(243 235 221 / 0.22);
+  border-radius: 50%;
+  color: var(--od-cream);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social a:is(:hover, :focus-visible) {
+  border-color: var(--od-blue);
+  background: var(--od-blue);
+  color: var(--od-white);
+  text-decoration: none;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-social .footer-icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
 }
 
 div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom {
-  border-block-start: 1px solid var(--od-line);
-  color: var(--od-graphite);
-  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid rgb(243 235 221 / 0.12);
+  color: rgb(243 235 221 / 0.55);
+  font-size: 0.85rem;
 }
 
-div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom :is(p, a) {
-  color: var(--od-graphite);
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-bottom p {
+  margin: 0;
+  color: inherit;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgb(243 235 221 / 0.75);
+  text-decoration: none;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-bottom a:is(:hover, :focus-visible) {
+  color: var(--od-white);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer .footer-top-link .footer-icon {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}
+
+div:is(.orvann-home, .orvann-inner, .orvann-rest) .site-footer :focus-visible {
+  outline: 2px solid var(--od-blue-light);
+  outline-offset: 3px;
+}
+
+/* Tablets and up: the brand beside three columns. */
+@media (min-width: 48rem) {
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-grid {
+    /* The channels' column is never narrower than its four buttons in a row. */
+    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)) minmax(13rem, 1fr);
+    column-gap: 2rem;
+  }
+
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* Phones: the channels' column runs the full width under the other two. */
+@media (max-width: 47.99rem) {
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  div:is(.orvann-home, .orvann-inner, .orvann-rest) .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* ---------- Motion, as on ORVANN's previous site ---------- */

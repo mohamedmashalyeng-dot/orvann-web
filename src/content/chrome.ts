@@ -24,6 +24,7 @@ export type Chrome = {
     follow: { title: string; labels: Record<"linkedin" | "instagram" | "facebook" | "tiktok", string> };
     copyright: string;
     privacy: string;
+    backToTop: string;
   };
 };
 
@@ -57,6 +58,7 @@ const en: Chrome = {
     follow: { title: "Follow ORVANN", labels: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } },
     copyright: "© 2026 ORVANN Integrated Solutions. All rights reserved.",
     privacy: "Privacy Policy",
+    backToTop: "Back to top",
   },
 };
 
@@ -90,6 +92,7 @@ const ar: Chrome = {
     follow: { title: "تابع أورفان", labels: { linkedin: "لينكدإن", instagram: "إنستجرام", facebook: "فيسبوك", tiktok: "تيك توك" } },
     copyright: "© 2026 أورفان للحلول المتكاملة. جميع الحقوق محفوظة.",
     privacy: "سياسة الخصوصية",
+    backToTop: "العودة للأعلى",
   },
 };
 
