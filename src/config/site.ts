@@ -115,6 +115,17 @@ export const flags = {
  * Google Search Console verification token. The live site carries one in a meta tag;
  * set it here at cut-over if Search Console ownership relies on that tag (not DNS).
  */
+/**
+ * Publications archived for a while: their content stays in src/content, but they are
+ * neither built nor listed, and public/.htaccess sends their addresses to About. The company
+ * profile is archived until its new edition is ready (16 Dec 2026); take its slug off this
+ * list to publish it again.
+ */
+export const archivedPublications: readonly string[] = ["company-profile"];
+
+/** Whether a publication is on the site (not archived). */
+export const isPublishedPublication = (slug: string) => !archivedPublications.includes(slug);
+
 /** The languages that are built and linked: English, plus Arabic when it is switched on. */
 export const publishedLocales: readonly Locale[] = flags.showArabic ? ["en", "ar"] : ["en"];
 

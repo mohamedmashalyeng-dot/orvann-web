@@ -70,7 +70,7 @@ const eachPage = (check) => {
 };
 
 test("the build contains every published page, in every published language", () => {
-  const published = ["/", "/services/", ...Object.values(servicePages).map(([path]) => path), "/about-us/", "/about-us/company-profile/", "/careers/", "/contact-us/", "/privacy-policy/"];
+  const published = ["/", "/services/", ...Object.values(servicePages).map(([path]) => path), "/about-us/", "/careers/", "/contact-us/", "/privacy-policy/"];
   if (work) published.push("/our-projects/", "/our-projects/tucano-2/");
   for (const path of published) {
     assert.ok(pages.has(path), `${path} was not prerendered`);
@@ -85,6 +85,17 @@ test("the build contains every published page, in every published language", () 
   const english = [...pages.keys()].filter((path) => localeOf(path) === "en");
   const arabicPages = [...pages.keys()].filter((path) => localeOf(path) === "ar");
   assert.deepEqual(arabic ? english.map(otherPath).sort() : [], arabicPages.sort());
+});
+
+test("the archived company profile is neither built nor listed, and its address goes to About", () => {
+  for (const path of inBuiltLocales(["/about-us/company-profile/", "/ar/about-us/company-profile/"])) {
+    assert.ok(!pages.has(path), `${path} is archived but was built`);
+  }
+  assert.ok(!read("sitemap.xml").includes("/about-us/company-profile/"), "the sitemap lists the archived company profile");
+  const htaccess = read(".htaccess");
+  assert.ok(htaccess.includes("RewriteRule ^about-us/company-profile/?$ /about-us/ [R=302,L]"), "the company profile's address must go to About");
+  assert.ok(htaccess.includes("RewriteRule ^ar/about-us/company-profile/?$ /ar/about-us/ [R=302,L]"), "the Arabic company profile's address must go to About");
+  eachPage((html) => assert.ok(!/\/about-us\/company-profile\//.test(html), "links to the archived company profile"));
 });
 
 test("a hidden part leaves no links behind", () => {
