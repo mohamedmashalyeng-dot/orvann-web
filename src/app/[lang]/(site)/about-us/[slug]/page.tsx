@@ -3,19 +3,24 @@ import { notFound } from "next/navigation";
 import { getContent, type SiteContent } from "@/content";
 import { contentFor } from "@/content/server";
 import { pageMetadata } from "@/lib/metadata";
+import { isPublishedPublication } from "@/config/site";
 import { SiteShell } from "@/components/site/SiteShell";
 import { TitleText } from "@/components/site/TitleText";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
-// The publications are fixed; any other slug under /about-us/ is a 404.
+// The publications are fixed; any other slug under /about-us/ is a 404, and so is an archived
+// one (src/config/site.ts), which is not built.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getContent().pages.publications.map((publication) => ({ slug: publication.slug }));
+  return getContent()
+    .pages.publications.filter((publication) => isPublishedPublication(publication.slug))
+    .map((publication) => ({ slug: publication.slug }));
 }
 
-const findPublication = (content: SiteContent, slug: string) => content.pages.publications.find((item) => item.slug === slug);
+const findPublication = (content: SiteContent, slug: string) =>
+  isPublishedPublication(slug) ? content.pages.publications.find((item) => item.slug === slug) : undefined;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const content = await contentFor(params);
