@@ -47,12 +47,11 @@ RewriteRule ^(ar/)?our-projects/(sami-alsalmi-law-office|rgc-brokerage|al-marefa
 # Plaza Gardens left Our Work with the reference site (Dec 2026).
 RewriteRule ^(ar/)?our-projects/plaza-garden-real-estate-development/?$ /$1our-projects/ [R=301,L]
 
-# Archived publications (archivedPublications in src/config/site.ts) are not built: while one
-# is missing, its address goes to About. The company profile is archived until its new
-# edition (16 Dec 2026); the rules need no change when it comes back. Temporary (302).
-RewriteCond %{DOCUMENT_ROOT}/en/about-us/company-profile/index.html !-f
+# Archived publications (archivedPublications in src/config/site.ts) go to About. They are
+# not built, but the upload never deletes, so their old pages stay on the server: these rules
+# send the addresses on whatever is there. The company profile is archived until its new
+# edition (16 Dec 2026); remove its two rules when it is published again. Temporary (302).
 RewriteRule ^about-us/company-profile/?$ /about-us/ [R=302,L]
-RewriteCond %{DOCUMENT_ROOT}/ar/about-us/company-profile/index.html !-f
 RewriteRule ^ar/about-us/company-profile/?$ /ar/about-us/ [R=302,L]
 
 # Parts that can be hidden (flags.showWork and flags.showArabic in src/config/site.ts). A
