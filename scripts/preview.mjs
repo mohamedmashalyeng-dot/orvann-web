@@ -45,7 +45,7 @@ createServer((request, response) => {
   if (/^\/our-projects(\/|$)/.test(path) && !isFile("/en/our-projects/index.html")) return redirect("/", 302);
   // The archived company profile goes to About, as public/.htaccess sends it.
   const profile = path.match(/^(\/ar)?\/about-us\/company-profile\/?$/);
-  if (profile && !isFile(`${profile[1] === "/ar" ? "/ar" : "/en"}/about-us/company-profile/index.html`)) return redirect(`${profile[1] ?? ""}/about-us/`, 302);
+  if (profile) return redirect(`${profile[1] ?? ""}/about-us/`, 302);
   if (!isFile(path) && !/(\/|\.[^/]*)$/.test(path)) return redirect(`${path}/`);
   if (!/^\/(ar|_next)(\/|$)/.test(path) && !isFile(path)) path = `/en${path}`;
   if (path.endsWith("/")) path += "index.html";

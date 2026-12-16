@@ -117,9 +117,10 @@ export const flags = {
  */
 /**
  * Publications archived for a while: their content stays in src/content, but they are
- * neither built nor listed, and public/.htaccess sends their addresses to About. The company
- * profile is archived until its new edition is ready (16 Dec 2026); take its slug off this
- * list to publish it again.
+ * neither built nor listed, and public/.htaccess sends their addresses to About (the upload
+ * never deletes, so the old pages stay on the server behind those rules). The company profile
+ * is archived until its new edition is ready (16 Dec 2026); to publish it again, take its
+ * slug off this list and remove its rules from public/.htaccess.
  */
 export const archivedPublications: readonly string[] = ["company-profile"];
 
