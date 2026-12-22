@@ -2,7 +2,7 @@
  * The footer's line icons, drawn on a 24-unit grid in the text colour (stroke, no fill), after
  * the Lucide set (ISC licence). Decorative: each sits beside, or inside, a link that names it.
  */
-export type FooterIconName = "mail" | "phone" | "pin" | "linkedin" | "instagram" | "facebook" | "tiktok" | "up";
+export type FooterIconName = "mail" | "phone" | "pin" | "linkedin" | "instagram" | "facebook" | "up";
 
 const paths: Record<FooterIconName, React.ReactNode> = {
   mail: (
@@ -35,12 +35,6 @@ const paths: Record<FooterIconName, React.ReactNode> = {
     </>
   ),
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
-  tiktok: (
-    <>
-      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
-      <path d="M14 3c.4 2.7 2.3 4.6 5 4.8" />
-    </>
-  ),
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
 };
 

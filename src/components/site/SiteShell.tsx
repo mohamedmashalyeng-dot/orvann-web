@@ -29,7 +29,10 @@ type Props = {
  */
 export function SiteShell({ locale, kind, pageKey, children }: Props) {
   const t = chrome[locale];
-  const section = pageKey === "/" ? "home" : pageKey.split("/")[0];
+  const page = pageKey === "/" ? "home" : pageKey.split("/")[0];
+  // While the Our Work page is hidden, a case study belongs to Integrated Solutions, whose
+  // pages lead to it.
+  const section = page === "our-projects" && !flags.showWorkPage ? "services" : page;
   const home = localePath(locale, "/");
   const other: Locale = locale === "ar" ? "en" : "ar";
   const nav = t.nav.filter((item) => isPublishedHref(item.href));

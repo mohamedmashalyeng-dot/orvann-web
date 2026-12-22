@@ -19,7 +19,7 @@ export type Chrome = {
     tagline: string;
     explore: { title: string; links: { href: string; label: string }[] };
     contact: { title: string; places: string };
-    follow: { title: string; labels: Record<"linkedin" | "instagram" | "facebook" | "tiktok", string> };
+    follow: { title: string; labels: Record<"linkedin" | "instagram" | "facebook", string> };
     copyright: string;
     privacy: string;
     backToTop: string;
@@ -52,7 +52,7 @@ const en: Chrome = {
       ],
     },
     contact: { title: "Get in Touch", places: "Egypt & UAE" },
-    follow: { title: "Follow ORVANN", labels: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } },
+    follow: { title: "Follow ORVANN", labels: { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook" } },
     copyright: "© 2026 ORVANN Integrated Solutions. All rights reserved.",
     privacy: "Privacy Policy",
     backToTop: "Back to top",
@@ -85,7 +85,7 @@ const ar: Chrome = {
       ],
     },
     contact: { title: "تواصل معنا", places: "مصر والإمارات" },
-    follow: { title: "تابع أورفان", labels: { linkedin: "لينكدإن", instagram: "إنستجرام", facebook: "فيسبوك", tiktok: "تيك توك" } },
+    follow: { title: "تابع أورفان", labels: { linkedin: "لينكدإن", instagram: "إنستجرام", facebook: "فيسبوك" } },
     copyright: "© 2026 أورفان للحلول المتكاملة. جميع الحقوق محفوظة.",
     privacy: "سياسة الخصوصية",
     backToTop: "العودة للأعلى",

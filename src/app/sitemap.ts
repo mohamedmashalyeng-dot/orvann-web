@@ -8,9 +8,9 @@ export const dynamic = "force-static";
 
 /**
  * Every real, indexable route in each published language (with trailing slashes, as
- * next.config.ts serves them), leaving out Our Work while it is hidden and any archived
- * publication. Each entry lists
- * its other-language versions as hreflang alternates.
+ * next.config.ts serves them), leaving out Our Work while it is hidden (its own page, or all
+ * of it) and any archived publication. Each entry lists its other-language versions as
+ * hreflang alternates.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const content = getContent();
@@ -19,12 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/", 1],
     ["/services/", 0.9],
     ...serviceSlugs.map((slug): [string, number] => [`/services/${slug}/`, 0.8]),
-    ...(flags.showWork
-      ? [
-          ["/our-projects/", 0.9] as [string, number],
-          ...projectSlugs.map((slug): [string, number] => [`/our-projects/${slug}/`, 0.7]),
-        ]
-      : []),
+    ...(flags.showWork && flags.showWorkPage ? [["/our-projects/", 0.9] as [string, number]] : []),
+    ...(flags.showWork ? projectSlugs.map((slug): [string, number] => [`/our-projects/${slug}/`, 0.7]) : []),
     ["/about-us/", 0.8],
     ...content.pages.publications
       .filter((publication) => isPublishedPublication(publication.slug))
