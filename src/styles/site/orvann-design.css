@@ -1045,8 +1045,9 @@ main .case-intro > picture img {
 }
 
 /* WEST's case study, as on the reference (Dec 2026). Its chapter pictures are shown whole,
-   never cropped, each frame taking the picture's own proportions instead of the usual 16:10,
-   with a short caption beneath; its banner keeps the carved WEST mark centred. */
+   never cropped, each frame taking the picture's own proportions instead of the usual 16:10
+   (no captions since ORVANN's website review, Dec 2026); its banner keeps the carved WEST
+   mark centred. */
 main .tucano-chapter figure.west-chapter-visual {
   aspect-ratio: auto;
   align-self: center;
@@ -1060,13 +1061,6 @@ main .tucano-chapter figure.west-chapter-visual img {
   aspect-ratio: auto;
   object-fit: contain;
   border-radius: var(--brand-radius);
-}
-
-main .west-chapter-visual figcaption {
-  margin-block-start: 0.75rem;
-  color: var(--od-graphite);
-  font-size: 0.875rem;
-  line-height: 1.5;
 }
 
 main .case-west > picture img {
@@ -1726,9 +1720,12 @@ main .tucano-gallery {
   background: var(--od-paper);
 }
 
-/* The project's imagery: four equal portrait cards in one row, in line with the page's text,
-   every picture cropped to 5:8 (800 × 1280 px at source), two to a row on phones. A row that
-   ever outgrows the page still gets its arrows (src/components/motion/Filmstrips). */
+/* The project's imagery (also the supply page's products): one row of equal portrait cards,
+   every picture cropped to 5:8 (800 × 1280 px at source), that scrolls sideways. It starts in
+   line with the page's text and runs on to the screen's edge, so the next picture shows.
+   Touch and trackpads swipe it; arrows beside the title move it while there is more to see
+   (src/components/motion/Filmstrips). No captions (ORVANN's website review, Dec 2026): each
+   picture's description is its alt text. */
 main .tucano-gallery > .wrap {
   display: flex;
   align-items: center;
@@ -1743,22 +1740,26 @@ main .tucano-gallery > .wrap h2 {
 
 main .tucano-filmstrip,
 main .case-filmstrip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-flow: row;
-  grid-auto-columns: auto;
+  /* Where the page's text starts: the gutter, or the margin beside the 82rem column. */
+  --strip-inset: max(var(--gutter), (100% - 82rem) / 2);
+  display: flex;
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  inline-size: min(calc(100% - 2 * var(--gutter)), 82rem);
-  margin: 0 auto;
-  padding: 0;
-  overflow: visible;
-  scroll-snap-type: none;
+  inline-size: auto;
+  margin: 0;
+  padding: 0 var(--strip-inset) 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--strip-inset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--od-line-strong) transparent;
 }
 
 main .tucano-filmstrip figure {
   position: relative;
   display: block;
-  inline-size: 100%;
+  flex: 0 0 clamp(12.5rem, 62vw, 19rem);
+  inline-size: auto;
   block-size: auto;
   max-inline-size: none;
   aspect-ratio: 5 / 8;
@@ -1766,6 +1767,7 @@ main .tucano-filmstrip figure {
   overflow: hidden;
   border-radius: var(--brand-radius);
   background: var(--od-cream);
+  scroll-snap-align: start;
 }
 
 main .tucano-filmstrip figure img {
@@ -1778,24 +1780,27 @@ main .tucano-filmstrip figure img {
   object-fit: cover;
 }
 
-@media (max-width: 760px) {
-  main .tucano-filmstrip,
-  main .case-filmstrip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* The Airshow's two bags are a wide picture: its portrait card shows the white bag whole
+   instead of cutting through both. */
+main .tucano-filmstrip img[src$="/airshow-bags-1.webp"] {
+  object-position: 6% 50%;
 }
 
-main .tucano-filmstrip figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  background: linear-gradient(transparent, rgb(11 11 13 / 0.9));
-  color: var(--od-white);
+/* The supply page's products follow its case study on the same paper, so the two sections'
+   space is not doubled between them. */
+main .rest-service-examples + .supply-gallery {
+  padding-block-start: 0;
 }
 
 main .filmstrip-controls {
   display: flex;
   flex: none;
   gap: 0.5rem;
+}
+
+/* A row with nothing more to show has no arrows (the script marks them hidden). */
+main .filmstrip-controls[hidden] {
+  display: none;
 }
 
 main .filmstrip-controls button {

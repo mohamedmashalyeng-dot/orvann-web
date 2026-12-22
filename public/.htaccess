@@ -54,6 +54,13 @@ RewriteRule ^(ar/)?our-projects/plaza-garden-real-estate-development/?$ /$1our-p
 RewriteRule ^about-us/company-profile/?$ /about-us/ [R=302,L]
 RewriteRule ^ar/about-us/company-profile/?$ /ar/about-us/ [R=302,L]
 
+# The Our Work page is hidden (flags.showWorkPage in src/config/site.ts) since ORVANN's website
+# review (22 Dec 2026): its address goes home, and its case studies stay. The upload never
+# deletes, so the page stays on the server behind these rules: remove them when it is
+# published again. Temporary (302).
+RewriteRule ^our-projects/?$ / [R=302,L]
+RewriteRule ^ar/our-projects/?$ /ar/ [R=302,L]
+
 # Parts that can be hidden (flags.showWork and flags.showArabic in src/config/site.ts). A
 # hidden part is not built, so these rules test for its files: they only act while it is
 # hidden, and need no change when it comes back. The redirects are temporary (302).

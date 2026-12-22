@@ -29,10 +29,12 @@ const pages = new Map(
     .map((file) => [toPath(file), { html: read(file), locale: file.split("/")[0] }]),
 );
 const localeOf = (path) => (path === "/ar/" || path.startsWith("/ar/") ? "ar" : "en");
-// Arabic and Our Work can be switched off (flags in src/config/site.ts): the checks follow
-// what was built, and make sure a hidden part leaves nothing behind.
+// Arabic and Our Work can be switched off, and the Our Work page alone (flags in
+// src/config/site.ts): the checks follow what was built, and make sure a hidden part leaves
+// nothing behind.
 const arabic = pages.has("/ar/");
-const work = pages.has("/our-projects/");
+const work = pages.has("/our-projects/tucano-2/");
+const workPage = pages.has("/our-projects/");
 const builtLocales = arabic ? ["en", "ar"] : ["en"];
 const inBuiltLocales = (paths) => paths.filter((path) => arabic || localeOf(path) === "en");
 // Standalone pages (outside src/app/[lang]/(site)) have no header, footer or launch intro.
@@ -71,15 +73,15 @@ const eachPage = (check) => {
 
 test("the build contains every published page, in every published language", () => {
   const published = ["/", "/services/", ...Object.values(servicePages).map(([path]) => path), "/about-us/", "/careers/", "/contact-us/", "/privacy-policy/"];
-  if (work) published.push("/our-projects/", "/our-projects/tucano-2/");
+  if (work) published.push("/our-projects/tucano-2/");
+  if (workPage) published.push("/our-projects/");
   for (const path of published) {
     assert.ok(pages.has(path), `${path} was not prerendered`);
     if (arabic) assert.ok(pages.has(otherPath(path)), `${otherPath(path)} was not prerendered`);
   }
   for (const prefix of inBuiltLocales(["/our-projects/", "/ar/our-projects/"])) {
     const studies = [...pages.keys()].filter((path) => path.startsWith(prefix) && path !== prefix);
-    // Six on the Our Work page, and the craft collection and the airshow supply, which the
-    // solution pages link to.
+    // Each one is linked from the page of a solution it shows.
     assert.equal(studies.length, work ? 8 : 0, `${prefix}: expected ${work ? 8 : "no"} case studies`);
   }
   const english = [...pages.keys()].filter((path) => localeOf(path) === "en");
@@ -96,6 +98,41 @@ test("the archived company profile is neither built nor listed, and its address 
   assert.ok(htaccess.includes("RewriteRule ^about-us/company-profile/?$ /about-us/ [R=302,L]"), "the company profile's address must go to About");
   assert.ok(htaccess.includes("RewriteRule ^ar/about-us/company-profile/?$ /ar/about-us/ [R=302,L]"), "the Arabic company profile's address must go to About");
   eachPage((html) => assert.ok(!/\/about-us\/company-profile\//.test(html), "links to the archived company profile"));
+});
+
+test("the hidden Our Work page is neither built, listed nor linked, its case studies still are, and its address goes home", () => {
+  const htaccess = read(".htaccess");
+  const rules = ["RewriteRule ^our-projects/?$ / [R=302,L]", "RewriteRule ^ar/our-projects/?$ /ar/ [R=302,L]"];
+  if (workPage) {
+    // Published again: its rules must go, or they would still send it home.
+    for (const rule of rules) assert.ok(!htaccess.includes(rule), `the Our Work page is published, but .htaccess still has ${rule}`);
+    return;
+  }
+  for (const rule of rules) assert.ok(htaccess.includes(rule), `the hidden Our Work page's address must go home: ${rule} is missing`);
+  assert.ok(!/\/our-projects\/<\/loc>/.test(read("sitemap.xml")), "the sitemap lists the hidden Our Work page");
+  // Anywhere in the page, the data for client components included ("/our-projects/" in JSON).
+  eachPage((html) => assert.ok(!/\/our-projects\/(#[^"\\]*)?\\?"/.test(html), "links to the hidden Our Work page"));
+  for (const prefix of inBuiltLocales(work ? ["/our-projects/", "/ar/our-projects/"] : [])) {
+    for (const study of [...pages.keys()].filter((path) => path.startsWith(prefix) && path !== prefix)) {
+      // From a page outside the case studies (each one's other-language version links to it too).
+      const linked = [...pages].some(([path, { html }]) => !path.startsWith(prefix) && html.includes(`href="${study}"`));
+      assert.ok(linked, `${study}: no page leads to this case study`);
+    }
+  }
+});
+
+test("pictures carry no captions: what each one shows is its alt text", () => {
+  eachPage((html) => assert.ok(!/<figcaption\b/.test(html), "a picture has a caption"));
+});
+
+test("the supply page shows the products ORVANN supplied, the prayer beads without a name", () => {
+  for (const path of inBuiltLocales(["/services/import-export-supply/", "/ar/services/import-export-supply/"])) {
+    const strip = pages.get(path).html.match(/<div class="tucano-filmstrip"[\s\S]*?<\/div>/)?.[0] ?? "";
+    for (const name of ["supply-amaris-keyring", "supply-prayer-beads-box", "supply-prayer-beads-detail"]) {
+      assert.ok(strip.includes(`src="/assets/${name}.webp"`), `${path}: ${name} is not in its pictures`);
+    }
+  }
+  eachPage((html) => assert.ok(!/supply-prayer-beads-(engraved|case)\.webp/.test(html), "shows the prayer beads engraved with a name"));
 });
 
 test("a hidden part leaves no links behind", () => {
@@ -292,7 +329,6 @@ test("structured data is valid JSON with verified facts only", () => {
       "https://www.linkedin.com/company/orvann/",
       "https://www.instagram.com/orvann.integrated.solutions/",
       "https://www.facebook.com/share/1J4qtEAmuL/",
-      "https://www.tiktok.com/@orvann.co",
     ]);
     for (const key of ["aggregateRating", "review", "award", "numberOfEmployees", "foundingDate"]) {
       assert.ok(!(key in data), `${key} is not a verified fact`);
@@ -335,7 +371,11 @@ test("the homepage follows ORVANN's reference site: nine solutions, no logo stri
 });
 
 test("every page sits in the site's frame and marks its place; standalone pages have no frame", () => {
-  const section = (path) => path.replace(/^\/ar/, "").split("/")[1] || "";
+  const section = (path) => {
+    const first = path.replace(/^\/ar/, "").split("/")[1] || "";
+    // While the Our Work page is hidden, its case studies belong to Integrated Solutions.
+    return first === "our-projects" && !workPage ? "services" : first;
+  };
   eachPage((html, path) => {
     if (standalone(path)) {
       assert.ok(!/<header\b[^>]*site-header|class="site-footer"/.test(html), "site chrome on a standalone page");

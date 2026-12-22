@@ -33,6 +33,14 @@ const isFile = (urlPath) => {
     return false;
   }
 };
+const exists = (urlPath) => {
+  try {
+    statSync(fileFor(urlPath));
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 createServer((request, response) => {
   const url = new URL(request.url, "http://localhost");
@@ -40,9 +48,16 @@ createServer((request, response) => {
   const redirect = (to, status = 301) => response.writeHead(status, { Location: to + url.search }).end();
 
   if (/^\/en(\/|$)/.test(path)) return redirect(path.slice("/en".length) || "/");
-  // Hidden parts (not built) go on as public/.htaccess sends them: Arabic to English, Our Work home.
+  // Hidden parts (not built) go on as public/.htaccess sends them: Arabic to English, Our Work
+  // home (all of it, or only its own page while its case studies stay).
   if (/^\/ar(\/|$)/.test(path) && !isFile("/ar/index.html")) return redirect(path.slice("/ar".length) || "/", 302);
-  if (/^\/our-projects(\/|$)/.test(path) && !isFile("/en/our-projects/index.html")) return redirect("/", 302);
+  const work = path.match(/^(\/ar)?\/our-projects(\/|$)/);
+  if (work) {
+    const home = `${work[1] ?? ""}/`;
+    if (!exists("/en/our-projects/")) return redirect(home, 302);
+    const page = /\/our-projects\/?$/.test(path);
+    if (page && !isFile(`${work[1] ?? "/en"}/our-projects/index.html`)) return redirect(home, 302);
+  }
   // The archived company profile goes to About, as public/.htaccess sends it.
   const profile = path.match(/^(\/ar)?\/about-us\/company-profile\/?$/);
   if (profile) return redirect(`${profile[1] ?? ""}/about-us/`, 302);

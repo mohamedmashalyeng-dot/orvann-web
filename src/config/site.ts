@@ -14,7 +14,6 @@ export const site = {
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/orvann/" },
     { id: "instagram", label: "Instagram", href: "https://www.instagram.com/orvann.integrated.solutions/" },
     { id: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1J4qtEAmuL/" },
-    { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@orvann.co" },
   ],
   privacyPolicyUrl: "/privacy-policy/",
   address: { street: "Al-Haram St.", locality: "Giza", countryCode: "EG" },
@@ -101,6 +100,17 @@ export const flags = {
    */
   showWork: process.env.ORVANN_SHOW_WORK !== "false",
   showArabic: process.env.ORVANN_SHOW_ARABIC !== "false",
+  /**
+   * The Our Work page itself (/our-projects/, the list of case studies): hidden since ORVANN's
+   * website review (22 Dec 2026) unless switched on with "true". Its code and content stay,
+   * and the case studies stay published: the solution pages link to them, and the header marks
+   * Integrated Solutions on them. Hidden, the page is neither published (scripts/
+   * hide-unpublished.mjs takes it out of out/) nor linked, and two rules in public/.htaccess
+   * send its address home. They act whatever is on the server, because the upload never
+   * deletes the page already there: remove them when it is published again (the tests fail
+   * while the page is built and the rules are still there).
+   */
+  showWorkPage: process.env.ORVANN_SHOW_WORK_PAGE === "true",
   /** Show "Proposed copy" tags on sections whose wording still needs sign-off. */
   reviewMode: process.env.ORVANN_REVIEW_MODE === "true",
   /**
@@ -130,8 +140,15 @@ export const isPublishedPublication = (slug: string) => !archivedPublications.in
 /** The languages that are built and linked: English, plus Arabic when it is switched on. */
 export const publishedLocales: readonly Locale[] = flags.showArabic ? ["en", "ar"] : ["en"];
 
-/** Whether a link may be shown: links into Our Work disappear while it is hidden. */
-export const isPublishedHref = (href: string) => flags.showWork || !/^(\/ar)?\/our-projects\//.test(href);
+/**
+ * Whether a link may be shown: links into Our Work disappear while it is hidden, and links to
+ * the Our Work page itself while that page is.
+ */
+export const isPublishedHref = (href: string) => {
+  if (!/^(\/ar)?\/our-projects\//.test(href)) return true;
+  if (!flags.showWork) return false;
+  return flags.showWorkPage || !/^(\/ar)?\/our-projects\/(#.*)?$/.test(href);
+};
 
 export const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION || undefined;
 

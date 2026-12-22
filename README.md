@@ -11,8 +11,8 @@ English keeps the URLs it has on orvann.com today; Arabic is the same page under
 | `/` | Homepage (ORVANN's copy of 20 Nov 2026): hero, UAE launch bar and intro, the nine integrated solutions and how ORVANN works, Selected Work, vision & mission, ORVANN's philosophy, closing call to action |
 | `/services/` | Integrated Solutions (ORVANN's copy of 25 Nov 2026): how the solutions work together, then the nine solutions (anchors `#strategy`, `#projects`, `#marketing`, `#digital`, `#representation`, `#supply`, `#ecommerce`, `#events`, `#craft`), each linking to its page |
 | `/services/<service>/` | One page per solution (`business-strategy-development`, `project-management-launch`, `marketing-advertising`, `software-digital-solutions`, `business-representation-brokerage`, `import-export-supply`, `e-commerce`, `exhibitions-conferences-events`, `bespoke-craftsmanship`): the offer, how ORVANN delivers it, client stories with pictures from the case studies, and a free discovery session button that opens the form on the matching topic (`/contact-us/?need=<topic>#project-form`) |
-| `/our-projects/` | The six projects ORVANN keeps (Tucano, Eagles, Intro, Roshan Masr, Al Nour, Plaza Garden), filterable by the solutions they include |
-| `/our-projects/<slug>/` | Case study: services, the challenge, ORVANN's role, execution, outcome, images from the work, next project |
+| `/our-projects/` | Our Work, the projects ORVANN keeps, filterable by the solutions they include. Hidden since ORVANN's website review (22 Dec 2026): kept in the code but not published, and its address redirects home (`ORVANN_SHOW_WORK_PAGE` below) |
+| `/our-projects/<slug>/` | Case study, reached from its solution's page: the challenge, ORVANN's role, execution, outcome, and a row of pictures from the work that scrolls sideways |
 | `/about-us/` | ORVANN's copy of 25 Nov 2026: who ORVANN is, its approach, where it adds value, its expertise (linking each solution), vision & mission, its commitments, closing call to action |
 | `/about-us/<slug>/` | Publications (company profile, summer giveaway, VIP gifts) as flipbooks |
 | `/careers/` | Careers & Internships: the application form only (`#application-form`, with optional CV and portfolio uploads), on a standalone page with no header, footer or launch bar (it sits outside `src/app/[lang]/(site)/`, the group whose layout holds them) |
@@ -141,6 +141,7 @@ for orvann.com, open to search engines. **Staging and preview builds must set
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and structured data (default `https://orvann.com`). |
 | `ORVANN_ALLOW_INDEXING` | `false` on staging and previews: robots.txt blocks crawling and pages carry `noindex, nofollow`. Otherwise (the default, since 24 Oct 2026) robots.txt allows crawling and lists the sitemap, and pages carry `index, follow`. |
 | `ORVANN_SHOW_WORK` | `false` hides Our Work (`/our-projects/` and the case studies): not published, not linked, its URLs redirect (302) to the homepage. Published by default. |
+| `ORVANN_SHOW_WORK_PAGE` | `true` publishes the Our Work page (`/our-projects/`), hidden since ORVANN's website review (22 Dec 2026): not published, not linked, its address redirects (302) home, while its case studies stay. Publishing it again also needs its two rules taken out of `public/.htaccess`. |
 | `ORVANN_SHOW_ARABIC` | `false` hides the Arabic site under `/ar/`: not built, no language switch, `/ar/…` redirects (302) to the same English page. Published by default. |
 | `ORVANN_REVIEW_MODE` | `true` shows dashed “Proposed copy” tags on wording that still needs sign-off. |
 | `GOOGLE_SITE_VERIFICATION` | Search Console token, if ownership is verified by meta tag. |
